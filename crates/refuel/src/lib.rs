@@ -37,6 +37,7 @@ pub mod budget;
 pub mod chargers;
 pub mod export;
 pub mod fillups;
+pub mod find;
 pub mod fuel;
 pub mod geo;
 pub mod history;

@@ -8,6 +8,8 @@
 //! - [`act`]: the changes people make, Undo and the bin.
 //! - [`refresh`]: a refresh: the sources due, the history, the NSW budget, alerts and big changes.
 //! - [`views`]: what each screen shows.
+//! - [`server`]: the household's server's prices and chargers (`refuel-prices`, `refuel-chargers`).
+//! - [`sync`]: Plenty Connect's round; [`devices`]: Other ways to sync; [`data`]: Your data and Backups.
 
 #![cfg_attr(
     test,
@@ -20,11 +22,15 @@
 )]
 
 pub mod act;
+pub mod data;
+pub mod devices;
 pub mod keep;
 pub mod pages;
 pub mod phone;
 pub mod plan;
 pub mod refresh;
+pub mod server;
+pub mod sync;
 pub mod views;
 
 /// The app colour (handover §3): ocean blue.

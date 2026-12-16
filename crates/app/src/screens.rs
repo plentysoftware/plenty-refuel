@@ -62,6 +62,8 @@ const CHIPS: i32 = 2;
 const SWITCH: i32 = 3;
 const NOTE: i32 = 4;
 const SEGMENTED: i32 = 5;
+/// A date and a time, each picked with Plenty Core's pickers (value `2026-12-09 07:40`).
+const PICK: i32 = 6;
 
 fn field(kind: i32, key: &str, label: &str, value: &str) -> Field {
     Field {
@@ -344,13 +346,16 @@ pub fn pill_tapped(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, i: usi
             let has_car = st.k.current_car().is_some();
             if has_car && i == 0 {
                 if cars.len() > 1 && st.k.settings.bool("cars.switch_on_nearby") {
-                    let at = cars
-                        .iter()
-                        .position(|c| Some(&c.id) == st.k.current_car().map(|x| x.id).as_ref())
-                        .unwrap_or(0);
-                    let next = cars.get((at + 1) % cars.len()).map(|c| c.id.clone());
-                    st.k.state.car = next.unwrap_or_default();
-                    let _ = st.k.save();
+                    let now = st.k.current_car().map(|x| x.id).unwrap_or_default();
+                    let charging = act::chosen(&st.k).charging();
+                    st.choosing = "car".into();
+                    win.set_choice_title(w("rf_choose_car").into());
+                    win.set_choice_options(strings(
+                        cars.iter().map(|c| c.pill(charging)).collect(),
+                    ));
+                    win.set_choice_index(cars.iter().position(|c| c.id == now).unwrap_or(0) as i32);
+                    win.set_dialog(1);
+                    return;
                 }
             } else {
                 st.choosing = "radius".into();
@@ -398,6 +403,12 @@ pub fn chose(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, i: i32) {
             act::set(&mut st.k, phone, "list.radius_km", serde_json::json!(km));
         }
     }
+    if what == "car" {
+        if let Some(c) = st.k.cars().get(i as usize) {
+            st.k.state.car = c.id.clone();
+            let _ = st.k.save();
+        }
+    }
     crate::show_tab(win, st, phone);
 }
 
@@ -417,6 +428,15 @@ fn go_page(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, kind: PageKind
 
 /// A card was tapped: a station, a charger, a fill-up (its form), or a saved place (Nearby there).
 pub fn card_tapped(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
+    if !st.selected.is_empty() && win.get_tab() == tab::SAVED && win.get_screen() == screen::TABS {
+        if st.selected.iter().any(|s| s == id) {
+            st.selected.retain(|s| s != id);
+        } else {
+            st.selected.push(id.to_string());
+        }
+        crate::show_tab(win, st, phone);
+        return;
+    }
     if let Some(f) = id.strip_prefix("fillup:") {
         open_form(win, st, phone, "fillup", Some(f));
         return;
@@ -434,20 +454,85 @@ pub fn card_tapped(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
     }
 }
 
-/// Holding a card on Saved: remove it, with Undo.
-pub fn card_held(win: &RefuelWindow, st: &mut Ui, id: &str) {
-    if win.get_tab() != tab::SAVED {
+/// Holding a card on Saved chooses it (§5.11): the bar then offers Delete to bin, Move earlier and Move later.
+pub fn card_held(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
+    if win.get_tab() != tab::SAVED || saved_record(st, id).is_none() {
         return;
     }
-    let rec = act::saved_id(&st.k, id).or_else(|| st.k.record(id).map(|_| id.to_string()));
-    let Some(rec) = rec else { return };
-    st.asking = format!("unsave:{rec}");
-    win.set_ask_title(w("rf_remove_saved").into());
-    win.set_ask_text(w("rf_remove_saved_line").into());
-    win.set_ask_yes(w("plenty_bin").into());
-    win.set_ask_no(w("cancel").into());
-    win.set_ask_danger(true);
-    win.set_dialog(9);
+    if !st.selected.iter().any(|s| s == id) {
+        st.selected.push(id.to_string());
+    }
+    crate::show_tab(win, st, phone);
+}
+
+/// A Saved card's own record (a station or charger card's id is its source's).
+fn saved_record(st: &Ui, id: &str) -> Option<String> {
+    act::saved_id(&st.k, id).or_else(|| st.k.record(id).map(|_| id.to_string()))
+}
+
+/// Stops choosing on Saved.
+pub fn select_close(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    st.selected.clear();
+    crate::show_tab(win, st, phone);
+}
+
+/// Move earlier or Move later: the chosen saved ones, each one place, keeping their order.
+pub fn select_move(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, earlier: bool) {
+    let order: Vec<String> = st.k.places().into_iter().map(|p| p.id).collect();
+    let mut ids: Vec<String> = st
+        .selected
+        .iter()
+        .filter_map(|id| saved_record(st, id))
+        .collect();
+    ids.sort_by_key(|id| order.iter().position(|o| o == id).unwrap_or(usize::MAX));
+    if !earlier {
+        ids.reverse();
+    }
+    for id in ids {
+        act::move_place(&mut st.k, phone, &id, earlier);
+    }
+    crate::show_tab(win, st, phone);
+}
+
+/// Delete to bin: the chosen saved ones go to the bin (Undo brings back the last).
+pub fn select_delete(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    let ids: Vec<String> = st
+        .selected
+        .iter()
+        .filter_map(|id| saved_record(st, id))
+        .collect();
+    st.selected.clear();
+    for id in &ids {
+        act::delete(&mut st.k, phone, id);
+    }
+    if let Some(last) = ids.last() {
+        st.undo = (ids.len() == 1).then(|| (last.clone(), true));
+        say(win, &w("rf_removed_undo"), ids.len() == 1);
+    }
+    refresh(win, st, phone);
+}
+
+/// Map's search, on the phone (§5.1): a saved place, a station, or a suburb or postcode from the stations'
+/// addresses. The map goes there; a station found is chosen. Nothing typed or found is sent anywhere.
+pub fn map_search(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, text: &str) {
+    let saved: Vec<(String, f64, f64)> =
+        st.k.places()
+            .into_iter()
+            .filter_map(|p| Some((p.name.clone(), p.lat?, p.lon?)))
+            .collect();
+    let Some(f) = refuel::find::place(text, &saved, &st.k.stations()) else {
+        return;
+    };
+    let key = format!("{}|{}|{}", f.name, f.lat, f.lon);
+    if key == st.found {
+        return;
+    }
+    st.found = key;
+    if let Some(id) = f.station {
+        st.pin = id;
+    }
+    phone.map_go((f.lat, f.lon), 13.0);
+    let _ = win;
 }
 
 /// The button on an empty list.
@@ -1085,7 +1170,7 @@ pub fn open_form(
                     .map(|z| z.strftime("%Y-%m-%d %H:%M").to_string())
                     .unwrap_or_default()
             };
-            fields.push(field(TEXT, "when", &w("rf_f_when"), &when));
+            fields.push(when_field(&w("rf_f_when"), &when, h24(st, phone)));
             let amount = if f.amount > 0 {
                 refuel::money::amount(f.amount)
             } else {
@@ -1566,6 +1651,9 @@ pub fn form_back(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone) {
 /// The question's answer.
 pub fn asked(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, yes: bool) {
     let what = std::mem::take(&mut st.asking);
+    if crate::more::asked(win, phone, &what, yes) {
+        return;
+    }
     if what == "leave_form" {
         if yes {
             save_form(win, st, phone);
@@ -1697,6 +1785,14 @@ pub fn opened(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, place: &str
             win.set_screen(screen::TABS);
             win.set_tab(tab::NEARBY);
         }
+        "saved" => {
+            win.set_screen(screen::TABS);
+            win.set_tab(tab::SAVED);
+        }
+        "fillup" => {
+            open_form(win, st, phone, "fillup", None);
+            return;
+        }
         "calculator" => {
             open_calc(win, st, phone, None);
             return;
@@ -1712,4 +1808,114 @@ pub fn opened(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, place: &str
         _ => {}
     }
     refresh(win, st, phone);
+}
+
+/// Whether times show on a 24-hour clock (Format).
+fn h24(st: &Ui, phone: &dyn AppPhone) -> bool {
+    plenty_ui::region::Region::new(st.shared.region.clone(), &phone.country(), None, None)
+        .use_24_hour()
+}
+
+fn parse_when(value: &str) -> Option<jiff::civil::DateTime> {
+    jiff::civil::DateTime::strptime("%Y-%m-%d %H:%M", value.trim()).ok()
+}
+
+/// The When field: its value `2026-12-09 07:40`, and the date and the time in words on its two buttons.
+fn when_field(label: &str, value: &str, h24: bool) -> Field {
+    let mut f = field(PICK, "when", label, value);
+    if let Some(d) = parse_when(value) {
+        let date =
+            plenty_ui::pick::Date::new(i32::from(d.year()), d.month() as u32, d.day() as u32);
+        let time = plenty_ui::pick::Time::new(d.hour() as u32, d.minute() as u32);
+        f.options = vec![date.shown().words, time.shown(h24).words];
+    } else {
+        f.options = vec![w("rf_pick_date"), w("rf_pick_time")];
+    }
+    f
+}
+
+fn show_date(win: &RefuelWindow, d: &plenty_ui::pick::Date) {
+    let s = d.shown();
+    win.set_dp_day(s.day.into());
+    win.set_dp_month(s.month.into());
+    win.set_dp_year(s.year.into());
+    win.set_dp_words(s.words.into());
+}
+
+fn show_time(win: &RefuelWindow, t: &plenty_ui::pick::Time, h24: bool) {
+    let s = t.shown(h24);
+    win.set_tp_hour(s.hour.into());
+    win.set_tp_minute(s.minute.into());
+    win.set_tp_pm(s.pm);
+    win.set_tp_words(s.words.into());
+}
+
+/// A When button: the date picker or the time picker, from the field's value.
+pub fn pick_open(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, i: usize, time: bool) {
+    let Some(f) = st.form.fields.get(i) else {
+        return;
+    };
+    let now = jiff::Timestamp::from_millisecond(phone.now())
+        .map(|t| t.to_zoned(refuel_logic::phone::tz(phone)).datetime())
+        .unwrap_or_default();
+    let d = parse_when(&f.value).unwrap_or(now);
+    let date = plenty_ui::pick::Date::new(i32::from(d.year()), d.month() as u32, d.day() as u32);
+    let clock = plenty_ui::pick::Time::new(d.hour() as u32, d.minute() as u32);
+    st.picking = Some((i, date, clock));
+    let h = h24(st, phone);
+    win.set_tp_h24(h);
+    if time {
+        show_time(win, &clock, h);
+        win.set_dialog(14);
+    } else {
+        let region =
+            plenty_ui::region::Region::new(st.shared.region.clone(), &phone.country(), None, None);
+        let order = plenty_ui::pick::date_order(&region.date_format());
+        win.set_dp_order(model(order.to_vec()));
+        show_date(win, &date);
+        win.set_dialog(13);
+    }
+}
+
+/// A picker's arrows.
+pub fn pick_step(win: &RefuelWindow, st: &mut Ui, time: bool, part: i32, by: i32) {
+    let h = win.get_tp_h24();
+    if let Some((_, date, clock)) = st.picking.as_mut() {
+        if time {
+            clock.step(part, by);
+            show_time(win, clock, h);
+        } else {
+            date.step(part, by);
+            show_date(win, date);
+        }
+    }
+}
+
+/// The time picker's am or pm.
+pub fn pick_half(win: &RefuelWindow, st: &mut Ui, pm: bool) {
+    let h = win.get_tp_h24();
+    if let Some((_, _, clock)) = st.picking.as_mut() {
+        clock.set_pm(pm);
+        show_time(win, clock, h);
+    }
+}
+
+/// Use (or Cancel) on a picker: the field takes the date and time.
+pub fn pick_done(win: &RefuelWindow, st: &mut Ui, yes: bool) {
+    let Some((i, date, clock)) = st.picking.take() else {
+        return;
+    };
+    if !yes {
+        return;
+    }
+    let value = format!(
+        "{:04}-{:02}-{:02} {:02}:{:02}",
+        date.year, date.month, date.day, clock.hour, clock.minute
+    );
+    let h = win.get_tp_h24();
+    if let Some(f) = st.form.fields.get_mut(i) {
+        *f = when_field(&f.label.clone(), &value, h);
+        st.form.changed = true;
+    }
+    show_form(win, st);
 }

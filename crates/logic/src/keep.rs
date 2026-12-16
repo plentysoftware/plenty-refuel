@@ -110,6 +110,18 @@ pub struct Asked {
     /// The last sync's problem in plain words.
     #[serde(default)]
     pub sync_problem: String,
+    /// The states the household's server has prices for (`qld`, `wa`…), as it last said.
+    #[serde(default)]
+    pub server_has: Vec<String>,
+    /// Each state's last answer time from the server (`QLD`, ms): the next asks only for what changed since.
+    #[serde(default)]
+    pub server_since: Vec<(String, i64)>,
+    /// The day WA's tomorrow prices were last said (`2026-12-17`, WA's date).
+    #[serde(default)]
+    pub wa_said: String,
+    /// When Remind me to log a fill-up last said so (ms).
+    #[serde(default)]
+    pub remind_said: i64,
 }
 
 impl Asked {

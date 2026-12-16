@@ -136,6 +136,41 @@ pub fn worked_out(amount: Milli, price: crate::money::Tenths) -> Cents {
     crate::money::cost_cents(price, amount)
 }
 
+const DAY_MS: i64 = 24 * 60 * 60_000;
+
+/// How long a person usually goes between fill-ups (ms): the average of the last six gaps, kept between 3 and 30
+/// days; a week until there are two fill-ups.
+pub fn usual_gap(all: &[Fillup]) -> i64 {
+    let mut at: Vec<i64> = all
+        .iter()
+        .filter_map(|f| when(f).map(|z| z.timestamp().as_millisecond()))
+        .collect();
+    at.sort_unstable();
+    let gaps: Vec<i64> = at
+        .windows(2)
+        .filter_map(|w| Some(w.get(1)? - w.first()?))
+        .filter(|g| *g > 0)
+        .collect();
+    let last: Vec<i64> = gaps.iter().rev().take(6).copied().collect();
+    if last.is_empty() {
+        return 7 * DAY_MS;
+    }
+    (last.iter().sum::<i64>() / last.len() as i64).clamp(3 * DAY_MS, 30 * DAY_MS)
+}
+
+/// Remind me to log a fill-up (Settings › Fill-ups, §7.3): due once the usual gap has passed since the last fill-up
+/// and since the last reminder (`said`, ms; 0 for never). Nothing before the first fill-up.
+pub fn remind_due(all: &[Fillup], said: i64, now: i64) -> bool {
+    let Some(last) = all
+        .iter()
+        .filter_map(|f| when(f).map(|z| z.timestamp().as_millisecond()))
+        .max()
+    else {
+        return false;
+    };
+    now - last.max(said) >= usual_gap(all)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -236,5 +271,26 @@ mod tests {
         let dec = Date::new(2026, 12, 1).unwrap();
         assert!(this_month(&fills, dec, &perth).is_empty());
         assert_eq!(this_month(&fills, dec, &bris).len(), 1);
+    }
+
+    #[test]
+    fn a_reminder_comes_after_the_usual_gap_once() {
+        let all = sample();
+        let gap = usual_gap(&all);
+        assert!((3 * DAY_MS..=30 * DAY_MS).contains(&gap));
+        let last = all
+            .iter()
+            .filter_map(|f| when(f).map(|z| z.timestamp().as_millisecond()))
+            .max()
+            .unwrap();
+        assert!(!remind_due(&all, 0, last + gap - 1));
+        assert!(remind_due(&all, 0, last + gap));
+        assert!(!remind_due(&all, last + gap, last + gap + 1), "said once");
+        assert!(
+            remind_due(&all, last + gap, last + 2 * gap),
+            "again a gap later"
+        );
+        assert!(!remind_due(&[], 0, last), "nothing before the first");
+        assert_eq!(usual_gap(&all[..1]), 7 * DAY_MS);
     }
 }

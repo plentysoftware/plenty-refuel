@@ -21,6 +21,7 @@ use serde_json::Value;
 use crate::keep::{cache, Asked, Kept};
 use crate::phone::{key_name, Notice, Phone};
 use crate::plan::{steps, Facts, Step};
+use crate::server::{self, Server};
 
 /// What a refresh did.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -278,6 +279,35 @@ pub fn run(
     server_has: &[String],
     here: Option<(f64, f64)>,
 ) -> Report {
+    run_inner(k, phone, None, server_has, here)
+}
+
+/// A refresh with the household's server: with **Use the server's prices first** on, the states the server has come
+/// from it, and the phone calls only the others it has keys for (§8.10).
+pub fn run_with(
+    k: &mut Kept,
+    phone: &dyn Phone,
+    server: &dyn Server,
+    here: Option<(f64, f64)>,
+) -> Report {
+    let mut asked = k.asked();
+    let first = k.settings.bool("connect.server_prices_first") && k.settings.bool("online.connect");
+    let has = if first {
+        server::states(server, &mut asked)
+    } else {
+        Vec::new()
+    };
+    let _ = k.cache(cache::ASKED, &asked);
+    run_inner(k, phone, Some(server), &has, here)
+}
+
+fn run_inner(
+    k: &mut Kept,
+    phone: &dyn Phone,
+    server: Option<&dyn Server>,
+    server_has: &[String],
+    here: Option<(f64, f64)>,
+) -> Report {
     let f = facts(k, phone, server_has);
     let plan = steps(&f);
     let mut asked = k.asked();
@@ -297,11 +327,18 @@ pub fn run(
         budget: k.nsw_budget(),
     };
     for step in plan {
-        let Step::Source(id) = step else {
-            continue;
-        };
         let now = phone.now();
-        match ask(&mut ctx, &id) {
+        let (id, got) = match &step {
+            Step::Source(id) => (id.clone(), ask(&mut ctx, id)),
+            Step::Server(ids) => match server {
+                Some(srv) => (
+                    "server".to_string(),
+                    server::fetch(srv, ctx.asked, ids, now),
+                ),
+                None => continue,
+            },
+        };
+        match got {
             Ok((s, p)) => {
                 for x in p.iter().filter(|x| x.day != Day::Tomorrow && !x.out) {
                     if history.see(&x.station, x.fuel, x.price, x.at) {
@@ -326,7 +363,7 @@ pub fn run(
                         .iter()
                         .find(|s| s.id == id)
                         .map(|s| refuel::words::w(s.name))
-                        .unwrap_or_else(|| id.clone());
+                        .unwrap_or_else(|| crate::w("plenty_connect"));
                     phone.show(&Notice {
                         id: note_id(&format!("source:{id}")),
                         channel: "refuel.source_problem".into(),
@@ -353,8 +390,91 @@ pub fn run(
     let _ = k.cache(cache::ASKED, &asked);
     report.said += alerts(k, phone, &stations, &prices, here);
     report.said += big_changes(k, phone, &before, &prices);
+    report.said += wa_tomorrow(k, phone, &stations, &prices);
+    report.said += fillup_reminder(k, phone);
     phone.widgets_changed();
     report
+}
+
+/// WA's tomorrow prices (Notifications › WA's tomorrow prices, off unless chosen): once a day, after FuelWatch
+/// publishes them (about 2:30 pm WA time), tomorrow's price at each saved WA station for the main car's fuel.
+fn wa_tomorrow(k: &Kept, phone: &dyn Phone, stations: &[Station], prices: &[Price]) -> usize {
+    if !k.settings.bool("notify.wa_tomorrow") || quiet_now(k, phone) {
+        return 0;
+    }
+    let fuel = k.main_car().and_then(|c| c.fuel).unwrap_or(Fuel::U91);
+    let Ok(ts) = jiff::Timestamp::from_millisecond(phone.now()) else {
+        return 0;
+    };
+    let wa_day = ts
+        .to_zoned(jiff::tz::TimeZone::get("Australia/Perth").unwrap_or(jiff::tz::TimeZone::UTC))
+        .date()
+        .to_string();
+    let mut asked = k.asked();
+    if asked.wa_said == wa_day {
+        return 0;
+    }
+    let mut lines = Vec::new();
+    for p in k.places().iter().filter(|p| p.kind == PlaceType::Station) {
+        for sid in p.source_ids.iter().filter(|s| s.starts_with("wa:")) {
+            let at = |day: Day| {
+                prices
+                    .iter()
+                    .find(|x| &x.station == sid && x.fuel == fuel && x.day == day && !x.out)
+            };
+            let Some(t) = at(Day::Tomorrow) else {
+                continue;
+            };
+            let name = stations
+                .iter()
+                .find(|s| &s.id == sid)
+                .map(|s| s.name.clone())
+                .unwrap_or_else(|| p.name.clone());
+            let change = at(Day::Today)
+                .map(|n| format!(" ({})", change_words(t.price - n.price)))
+                .unwrap_or_default();
+            lines.push(format!("{name}: {}{change}", refuel::money::price(t.price)));
+        }
+    }
+    if lines.is_empty() {
+        return 0;
+    }
+    phone.show(&Notice {
+        id: note_id("wa_tomorrow"),
+        channel: "refuel.wa_tomorrow".into(),
+        title: refuel::words::fill("rf_n_wa_title", &[fuel.name()]),
+        text: lines.join(" · "),
+        open: "saved".into(),
+    });
+    asked.wa_said = wa_day;
+    let _ = k.cache(cache::ASKED, &asked);
+    1
+}
+
+/// Remind me to log a fill-up (Settings › Fill-ups, and Notifications › Fill-up reminders): once the person's usual
+/// gap between fill-ups has passed since the last one, and again a gap later if still none.
+fn fillup_reminder(k: &Kept, phone: &dyn Phone) -> usize {
+    if !k.settings.bool("fillups.remind")
+        || !k.settings.bool("notify.fillup_reminder")
+        || quiet_now(k, phone)
+    {
+        return 0;
+    }
+    let mut asked = k.asked();
+    let now = phone.now();
+    if !refuel::fillups::remind_due(&k.fillups(), asked.remind_said, now) {
+        return 0;
+    }
+    phone.show(&Notice {
+        id: note_id("fillup_reminder"),
+        channel: "refuel.fillup_reminder".into(),
+        title: refuel::words::w("rf_n_remind_title"),
+        text: refuel::words::w("rf_n_remind_text"),
+        open: "fillup".into(),
+    });
+    asked.remind_said = now;
+    let _ = k.cache(cache::ASKED, &asked);
+    1
 }
 
 /// The cheapest price of `fuel` within `radius_km` of a point (discounts not taken off: alerts are on pump prices).
@@ -565,6 +685,18 @@ fn charger_every(k: &Kept) -> i64 {
 /// (with a key), OpenStreetMap (each square at most once a month, §11 Q2) and the government lists. Gives the
 /// sources that failed.
 pub fn chargers(k: &mut Kept, phone: &dyn Phone, at: (f64, f64), radius_km: f64) -> Vec<String> {
+    chargers_with(k, phone, None, at, radius_km)
+}
+
+/// [`chargers`] with the household's server: when it offers `refuel-chargers` and has a list for the states around
+/// the point, those lists (merged on the server) are used and the phone asks no grid square itself.
+pub fn chargers_with(
+    k: &mut Kept,
+    phone: &dyn Phone,
+    server: Option<&dyn Server>,
+    at: (f64, f64),
+    radius_km: f64,
+) -> Vec<String> {
     let now = phone.now();
     let every = charger_every(k);
     let mut asked = k.asked();
@@ -586,8 +718,34 @@ pub fn chargers(k: &mut Kept, phone: &dyn Phone, at: (f64, f64), radius_km: f64)
         asked.squares.retain(|(sq, _, _)| sq != key);
         asked.squares.push((key.to_string(), String::new(), now));
     };
+    let mut from_server = false;
+    if let Some(srv) = server
+        .filter(|srv| k.settings.bool("online.connect") && server::offers(*srv, server::CHARGERS))
+    {
+        for state in refuel::geo::State::near(at.0, at.1) {
+            let key = format!("server:{}", state.code());
+            if !due(&asked, &key, every) {
+                from_server |= raw.iter().any(|(rk, _)| *rk == key);
+                continue;
+            }
+            match server::chargers(srv, state.code()) {
+                Ok(Some(v)) => {
+                    put(&mut raw, key.clone(), v);
+                    note(&mut asked, &key);
+                    from_server = true;
+                }
+                Ok(None) => {}
+                Err(_) => failed.push("server".to_string()),
+            }
+        }
+    }
     let ocm_key = phone_key(phone, "ocm");
-    for sq in Square::around(at.0, at.1, radius_km) {
+    let squares = if from_server {
+        Vec::new()
+    } else {
+        Square::around(at.0, at.1, radius_km)
+    };
+    for sq in squares {
         if s.bool("chargers.ocm") && s.bool("online.ocm") && !ocm_key.is_empty() {
             let key = format!("ocm:{}", sq.key());
             if due(&asked, &key, every) {
@@ -616,7 +774,7 @@ pub fn chargers(k: &mut Kept, phone: &dyn Phone, at: (f64, f64), radius_km: f64)
             }
         }
     }
-    if s.bool("chargers.gov") && due(&asked, "gov", every) {
+    if s.bool("chargers.gov") && !from_server && due(&asked, "gov", every) {
         let reqs = gov::requests();
         let mut ok = true;
         if let Some(r) = reqs.first() {
@@ -651,9 +809,10 @@ pub fn chargers(k: &mut Kept, phone: &dyn Phone, at: (f64, f64), radius_km: f64)
     let all: Vec<Site> = raw
         .iter()
         .filter(|(key, _)| {
-            (s.bool("chargers.ocm") || !key.starts_with("ocm:"))
-                && (s.bool("chargers.osm") || !key.starts_with("osm:"))
-                && (s.bool("chargers.gov") || !key.starts_with("gov:"))
+            key.starts_with("server:")
+                || (s.bool("chargers.ocm") || !key.starts_with("ocm:"))
+                    && (s.bool("chargers.osm") || !key.starts_with("osm:"))
+                    && (s.bool("chargers.gov") || !key.starts_with("gov:"))
         })
         .flat_map(|(_, v)| v.iter().cloned())
         .collect();

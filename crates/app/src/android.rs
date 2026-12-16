@@ -4,13 +4,16 @@
 
 use std::path::PathBuf;
 use std::rc::Rc;
-use std::sync::Mutex;
+use std::sync::atomic::AtomicBool;
+use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
 use plenty_shell::phone::Phone as ShellPhone;
 use plenty_sync::calendar_bridge::Zone as _;
+use plenty_sync::{AppInfo, Client, SystemClock};
 use refuel_logic::keep::Kept;
 use refuel_logic::phone::{jobs, Notice, Phone};
+use refuel_logic::server::Server;
 use refuel_logic::{views, w};
 use slint::ComponentHandle as _;
 
@@ -18,6 +21,68 @@ use crate::RefuelWindow;
 
 /// One hook at a time (a refresh and a widget's redraw never write the caches together).
 static HOOKS: Mutex<()> = Mutex::new(());
+
+/// Plenty Connect's client, made once.
+static CLIENT: OnceLock<Option<Arc<Client>>> = OnceLock::new();
+
+/// The client: its details in a store in the app's own folder (`connect`), signing with a Keystore key.
+fn client(p: &ShellPhone) -> Option<Arc<Client>> {
+    CLIENT
+        .get_or_init(|| {
+            let files = p.files()?;
+            let store = Arc::new(plenty_store::Store::open(&files.join("connect")).ok()?);
+            let key = plenty_shell::android::KeystoreKey::for_phone(
+                p,
+                &plenty_shell::key_alias(refuel_logic::APP),
+            )
+            .ok()?;
+            let info = AppInfo {
+                app: refuel_logic::APP.into(),
+                version: refuel_logic::VERSION.into(),
+                group: plenty_shell::phone::group(p),
+                install: plenty_shell::phone::install(p),
+            };
+            Some(Arc::new(Client::new(
+                info,
+                Arc::new(plenty_sync::http::UreqHttp::new()),
+                Arc::new(key),
+                store,
+                Arc::new(SystemClock),
+            )))
+        })
+        .clone()
+}
+
+/// The household's server for a refresh: Plenty Connect's signed link, with what the server offers.
+struct Connect {
+    client: Arc<Client>,
+    features: Vec<String>,
+}
+
+impl Server for Connect {
+    fn features(&self) -> Vec<String> {
+        self.features.clone()
+    }
+    fn get(&self, path: &str) -> Result<serde_json::Value, String> {
+        self.client.call("GET", path, None).map_err(|e| e.message)
+    }
+}
+
+/// The server, when this phone is joined and the server answers hello.
+fn connect(p: &ShellPhone) -> Option<Connect> {
+    let client = client(p).filter(|c| c.is_joined())?;
+    let hello = client.hello().ok()?;
+    let features = hello
+        .get("features")
+        .and_then(serde_json::Value::as_array)
+        .map(|a| {
+            a.iter()
+                .filter_map(|v| v.as_str().map(str::to_string))
+                .collect()
+        })
+        .unwrap_or_default();
+    Some(Connect { client, features })
+}
 
 const CHEAPEST: &str = "org.plentysoftware.refuel.CheapestWidget";
 const SAVED: &str = "org.plentysoftware.refuel.SavedWidget";
@@ -242,28 +307,304 @@ impl crate::AppPhone for Android<'static> {
     fn map_event(&self) -> Option<String> {
         plenty_shell::map::event(self.0)
     }
+    fn client(&self) -> Option<Arc<Client>> {
+        client(self.0)
+    }
+    fn device_name(&self) -> String {
+        plenty_shell::phone::device_name(self.0)
+    }
+    fn backup_to_folder(&self, k: &Kept, tree: &str) -> Result<(), String> {
+        backup_to_tree(self.0, k, tree)
+    }
+    fn share_files(&self, files: &[(String, String, Vec<u8>)]) -> Result<(), String> {
+        let mut paths = Vec::new();
+        for (name, mime, bytes) in files {
+            let path = plenty_shell::files::shared_file(self.0, name)
+                .ok_or_else(|| w("plenty_move_failed"))?;
+            std::fs::write(&path, bytes).map_err(|_| w("plenty_move_failed"))?;
+            paths.push((path, mime.clone()));
+        }
+        plenty_shell::files::share_files(self.0, &paths, "Plenty Refuel")
+    }
+    fn pick_file(&self, mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
+        let p: &'static ShellPhone = self.0;
+        let _ = plenty_shell::files::pick(
+            p,
+            &plenty_shell::files::Pick::Open(mime.into()),
+            move |got| {
+                then(
+                    got.and_then(|address| plenty_shell::files::read(p, &address).ok())
+                        .filter(|b| b.len() < 64 * 1024 * 1024),
+                );
+            },
+        );
+    }
+    fn pick_folder(&self, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        let _ = plenty_shell::files::pick(self.0, &plenty_shell::files::Pick::Folder, move |got| {
+            then(got)
+        });
+    }
+    fn scan_code(&self, prompt: &str, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        let _ = plenty_shell::files::pick(
+            self.0,
+            &plenty_shell::files::Pick::Code(prompt.into()),
+            then,
+        );
+    }
+    fn other_sync_status(&self) -> Option<plenty_ui::settings::OtherSync> {
+        let keep = sync_keep(self.0)?;
+        let now = crate::now_ms();
+        let s = keep.status();
+        let paired = keep
+            .pairs(now)
+            .into_iter()
+            .map(|p| plenty_ui::settings::Paired {
+                last: s.pair_sync.get(&p.id).copied().unwrap_or(0),
+                problem: s.pair_problem.get(&p.id).cloned(),
+                name: p.name,
+            })
+            .collect();
+        Some(plenty_ui::settings::OtherSync {
+            app: w("app_name"),
+            phone: true,
+            folder: false,
+            paired,
+            running: plenty_sync::phone::runner::running(&keep),
+            folder_name: None,
+            lock: keep.lock().name().into(),
+            folder_last: 0,
+            folder_problem: None,
+            every: 60,
+            now,
+        })
+    }
+    fn pair(
+        &self,
+        scanned: Option<String>,
+        show: Box<dyn Fn(String) + Send + Sync>,
+        check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        stop: Arc<AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, String>) + Send>,
+    ) {
+        use plenty_sync::phone::runner::{pair_scan, pair_show, PairProblem};
+        let p: &'static ShellPhone = self.0;
+        std::thread::spawn(move || {
+            let (Some(keep), Ok(wifi)) = (sync_keep(p), plenty_shell::nearby::Wifi::new(p)) else {
+                then(Err(w("plenty_sync_no_wifi")));
+                return;
+            };
+            let name = plenty_shell::phone::device_name(p);
+            let ask = |n: &str, c: &str| check(n.to_string(), c.to_string());
+            let now = crate::now_ms;
+            let r = match scanned {
+                Some(text) => pair_scan(
+                    &keep,
+                    refuel_logic::devices::APP,
+                    &name,
+                    &wifi,
+                    &text,
+                    &ask,
+                    &now,
+                ),
+                None => pair_show(
+                    &keep,
+                    refuel_logic::devices::APP,
+                    &name,
+                    &wifi,
+                    &|l| show(l.to_string()),
+                    &ask,
+                    &stop,
+                    &now,
+                ),
+            };
+            then(
+                r.map(|n| {
+                    if n.is_empty() {
+                        w("plenty_sync_phone")
+                    } else {
+                        n
+                    }
+                })
+                .map_err(|e| match e {
+                    PairProblem::NoWifi => w("plenty_sync_no_wifi"),
+                    PairProblem::NotACode => w("plenty_sync_not_a_code"),
+                    PairProblem::OtherApp(a) => refuel_logic::fill("plenty_sync_other_app", &[&a]),
+                    PairProblem::CantConnect => w("plenty_sync_cant_connect"),
+                    PairProblem::Itself => w("plenty_sync_itself"),
+                    PairProblem::Stopped => String::new(),
+                    PairProblem::NotPaired => w("plenty_sync_not_paired"),
+                }),
+            );
+        });
+    }
+    fn other_sync(&self, manual: bool, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        let p: &'static ShellPhone = self.0;
+        std::thread::spawn(move || {
+            let ran = other_sync_here(
+                p,
+                if manual {
+                    plenty_sync::phone::runner::NOW_MS
+                } else {
+                    plenty_sync::phone::runner::BACKGROUND_MS
+                },
+                manual,
+            );
+            then(ran.problem);
+        });
+    }
+    fn unpair(&self, row: usize) {
+        if let Some(keep) = sync_keep(self.0) {
+            if let Some(p) = keep.pairs(crate::now_ms()).into_iter().nth(row) {
+                keep.remove_pair(&p.id, true, crate::now_ms());
+            }
+        }
+    }
 }
 
 fn kept(p: &ShellPhone) -> Option<Kept> {
     Kept::open(&p.files()?.join("rust")).ok()
 }
 
-/// Background work: a refresh (prices, then alerts), and the charger lists.
+/// A backup into the folder the person picked (Android's document tree), keeping the newest 7 there.
+fn backup_to_tree(p: &ShellPhone, k: &Kept, tree: &str) -> Result<(), String> {
+    use plenty_sync::phone::folder::Folder;
+    use std::io::Write;
+    let android = Android(p);
+    let bytes = refuel_logic::data::backup(k, &android)?;
+    let folder = plenty_shell::files::TreeFolder::new(p, tree);
+    let name = refuel_logic::data::backup_name(&android);
+    let mut out = folder.write(None, &name).map_err(|e| e.to_string())?;
+    out.write_all(&bytes).map_err(|e| e.to_string())?;
+    drop(out);
+    let mut names: Vec<String> = folder
+        .list(None)
+        .map_err(|e| e.to_string())?
+        .into_iter()
+        .map(|l| l.name)
+        .filter(|n| n.starts_with("plenty-refuel-") && n.ends_with(".zip"))
+        .collect();
+    names.sort();
+    while names.len() > 7 {
+        let old = names.remove(0);
+        let _ = folder.remove(None, &old);
+    }
+    Ok(())
+}
+
+/// Other ways to sync's place (`<no-backup>/plenty_sync`), made once.
+fn sync_keep(p: &ShellPhone) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+    static KEEP: OnceLock<Arc<plenty_sync::phone::keep::Keep>> = OnceLock::new();
+    if let Some(k) = KEEP.get() {
+        return Some(k.clone());
+    }
+    let dir = p.no_backup()?.join("plenty_sync");
+    let sealer = plenty_shell::secret::KeystoreSealer::sync(p).ok()?;
+    let keep = plenty_sync::phone::keep::Keep::new(dir, Box::new(sealer));
+    Some(KEEP.get_or_init(|| Arc::new(keep)).clone())
+}
+
+/// One sync with the paired phones, here and now; then the next one is set.
+fn other_sync_here(
+    p: &ShellPhone,
+    listen_ms: i64,
+    manual: bool,
+) -> plenty_sync::phone::runner::Ran {
+    use plenty_sync::phone::runner::{self, App};
+    let (Some(keep), Ok(wifi)) = (sync_keep(p), plenty_shell::nearby::Wifi::new(p)) else {
+        return runner::Ran::default();
+    };
+    let Ok(_one) = HOOKS.lock() else {
+        return runner::Ran::default();
+    };
+    let Some(k) = kept(p) else {
+        return runner::Ran::default();
+    };
+    let joined = client(p).is_some_and(|c| c.is_joined());
+    let store = refuel_logic::devices::Phones {
+        store: &k.store,
+        joined,
+    };
+    let name = plenty_shell::phone::device_name(p);
+    let app = App {
+        app: refuel_logic::devices::APP,
+        name: &name,
+        collections: vec![refuel::model::COLLECTION.to_string()],
+        store: &store,
+        phone: true,
+        folder: false,
+        files: false,
+    };
+    let open = |_: &str| -> Option<Box<dyn plenty_sync::phone::folder::Folder>> { None };
+    let ran = runner::run(
+        &keep,
+        &app,
+        &wifi,
+        &open,
+        &|| None,
+        listen_ms,
+        manual,
+        &crate::now_ms,
+    );
+    if keep.is_set_up(crate::now_ms()) {
+        let _ = plenty_shell::background::schedule(
+            p,
+            refuel_logic::devices::JOB,
+            plenty_shell::background::When::Once(refuel_logic::devices::next_in(
+                crate::now_ms(),
+                60,
+            )),
+            false,
+        );
+    }
+    ran
+}
+
+/// Background work: Other ways to sync, Plenty Connect's sync, a refresh (the server's prices first when joined,
+/// then the states' own, then alerts), the charger lists, and a backup a day.
 fn background_hook(job: &str, p: &ShellPhone) -> bool {
+    if job == refuel_logic::devices::JOB {
+        let _ = other_sync_here(p, plenty_sync::phone::runner::BACKGROUND_MS, false);
+        return true;
+    }
     let Ok(_one) = HOOKS.lock() else { return false };
     let Some(mut k) = kept(p) else { return true };
     let android = Android(p);
-    if job.starts_with(jobs::REFRESH) {
-        let _ = refuel_logic::refresh::run(&mut k, &android, &[], None);
+    if job.starts_with(jobs::SYNC) {
+        if let Some(c) = client(p).filter(|c| c.is_joined()) {
+            let _ = refuel_logic::sync::round(&c, &mut k, &android);
+        }
     }
-    if job.starts_with(jobs::CHARGERS) || job.starts_with(jobs::REFRESH) {
+    let refresh = job.starts_with(jobs::REFRESH);
+    let server = if refresh || job.starts_with(jobs::CHARGERS) {
+        connect(p)
+    } else {
+        None
+    };
+    if refresh {
+        let _ = match server.as_ref() {
+            Some(s) => refuel_logic::refresh::run_with(&mut k, &android, s, None),
+            None => refuel_logic::refresh::run(&mut k, &android, &[], None),
+        };
+    }
+    if job.starts_with(jobs::CHARGERS) || refresh {
         let at = k
             .labelled("home")
             .and_then(|h| Some((h.lat?, h.lon?)))
             .or(k.state.last_at);
         if let Some(at) = at {
             let r = k.settings.num("list.radius_km").max(5.0);
-            let _ = refuel_logic::refresh::chargers(&mut k, &android, at, r);
+            let srv = server.as_ref().map(|s| s as &dyn Server);
+            let _ = refuel_logic::refresh::chargers_with(&mut k, &android, srv, at, r);
+        }
+    }
+    // a backup a day into the app's own backups folder, the newest 7 kept, and into the folder the person picked
+    if let Some(files) = p.files() {
+        let dir = files.join("rust").join("backups");
+        if refuel_logic::data::backup_due(crate::more::last_backup(&android), crate::now_ms()) {
+            let _ = refuel_logic::data::daily_backup(&k, &android, &dir);
+            if !k.state.backup_tree.is_empty() {
+                let _ = backup_to_tree(p, &k, &k.state.backup_tree);
+            }
         }
     }
     true
