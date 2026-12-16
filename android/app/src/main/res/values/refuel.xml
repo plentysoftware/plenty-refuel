@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plenty Refuel</string>
+    <string name="app_home_name">Refuel</string>
+    <string name="rf_widget_cheapest">Cheapest nearby</string>
+    <string name="rf_widget_saved">Saved stations</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saved stations (handover 5.16): up to five saved stations and chargers with price and change, rows from Rust -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rf_saved_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/rf_widget_bg" android:orientation="vertical" android:padding="12dp">
+    <TextView android:id="@+id/rf_saved_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#FFF2F5F9" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" />
+    <ListView android:id="@+id/rf_saved_list" android:layout_width="match_parent" android:layout_height="match_parent" />
+</LinearLayout>
