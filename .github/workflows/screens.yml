@@ -18,9 +18,9 @@ permissions:
 env:
   # Plenty Core's screens.py with the fix for taps under the bottom bar (pricetracker-core, 5e14f0a: a row under
   # the bar is scrolled up first, so the tap reaches the row, not the tab over it) and a first open's last button
-  # named for the app, or a last step that's a form finished with its Save (screens-tool, c532e9f), until they
+  # named for the app, or a last step that's a form finished with its Save (screens-tool, 2f1c3c8), until they
   # reach this app's core
-  CORE_SCREENS: c532e9f9614750f7c03460675871071fc966c613
+  CORE_SCREENS: 2f1c3c8f12ff7948b432ccc49e9843a37f69c29c
 jobs:
   build:
     runs-on: ubuntu-latest
