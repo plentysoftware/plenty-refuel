@@ -5,7 +5,12 @@
 - **Core** `refuel-core` (on 0.28.0): `plenty-sync::budget` (Check green); the shared map (shell `map` + `android-map` with MapLibre 11.8.0, `PinMap`, `plenty_ui::pins`), `ChipsWithMore` + `ChipsMenu` (`plenty_ui::chips`), `NumbersUnitsRow`, `BandChart` (`plenty_ui::band`), icons `bolt`, `my-location`.
 - **Plenty Connect** `refuel-connect` (Rust server), draft PR #4 (not for merging): the `refuel` collection with a black-box test.
 - **Website** `plentysoftware.org` branch `refuel-howto`: `public/refuel/fuel-data/` how-to page (noindex, not linked, not deployed), made from the app's words.
-- **Next (part A, second session):** `crates/app` (Slint screens §5 and Settings §7 on the Core pieces), `android/` (manifest, widgets, shortcuts, proguard), Build's app steps, `release.yml` for the own F-Droid repo; Connect's `refuel-prices`, `refuel-chargers`, Home Assistant sensors and the admin how-tos (web page and app); point the submodule at the newest `refuel-core`.
+- **Done since:** one switch for server-only state keys (`refuel::sources::SERVER_ONLY`; add "qld", "sa" if Declan says so); `android/` (manifest, two widgets, proguard, map library), Gradle wrapper, `gradle.properties` (0.1.0, code 10), `release.yml` prepared (tags only; F-Droid repo at release).
+- **Next (exactly where to start):**
+  1. `crates/logic`: `phone.rs` and `keep.rs` from Little Joey's (`refuel-settings.json`, `refuel-app.json`; caches as JSON in `cache/`), `act.rs` (save, bin with Undo, put back), `refresh.rs` (run `plan::steps`, parse with `refuel::sources`, history, NSW budget file, alerts), `views.rs` (each tab's rows from the engine).
+  2. `crates/app` from Little Joey's: `build.rs`, `Cargo.toml` (lib `plenty_refuel`), `ui/refuel.slint` (`RefuelWindow`: screens tabs/settings/first open/steps/state key/forms; tabs Map·Nearby·Saved·Trends·Fill-ups with `ChipsWithMore`, `PinMap`, `BandChart`, `NumbersUnitsRow`), `lib.rs` (Ui, Nav/Shared settings exactly as Little Joey's `show_settings`/`settings_tapped`/`set_value`/`settings_action`/`wire`), `android.rs` (`android_main`, hooks: background refresh, widgets `CheapestWidget`/`SavedWidget`, shortcuts Nearby/Charging/Calculator, `plenty_shell::map`).
+  3. Build: add Little Joey's app steps (Slint download, cargo-deny for crates/app, app tests, cargo ndk, `./gradlew -p android assembleDebug`).
+  4. Plenty Connect (`refuel-connect`, Rust `server/`, PR #4): `refuel-prices`, `refuel-chargers`, Home Assistant sensors, the web page section and the Connect app's admin how-tos.
 
 ## Decisions made for Declan
 - 16 Dec: an alert's own kind is kept as `alert` (`area_under`, `station_drop`, `charging_under`), since every record's `kind` is its record kind (`alert`); the handover named both `kind`.
