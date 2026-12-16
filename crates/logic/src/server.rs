@@ -161,11 +161,11 @@ mod tests {
         let mut asked = Asked::default();
         assert_eq!(states(&s, &mut asked), vec!["qld".to_string()]);
         assert_eq!(asked.server_has, vec!["qld".to_string()]);
-        let (st, pr) = fetch(&s, &mut asked, &["qld".into()], 1_000).unwrap();
+        let (st, pr) = fetch(&s, &mut asked, &["qld".into()], 1_797_000_000_000).unwrap();
         assert_eq!((st.len(), pr.len()), (1, 1));
         assert_eq!(pr[0].price, 1929);
         // the next refresh asks only for what changed since the server's last answer
-        let (st, _) = fetch(&s, &mut asked, &["qld".into()], 2_000).unwrap();
+        let (st, _) = fetch(&s, &mut asked, &["qld".into()], 1_797_000_001_000).unwrap();
         assert!(st.is_empty(), "stations once a day");
         assert!(s
             .asked
