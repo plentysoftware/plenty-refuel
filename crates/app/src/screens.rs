@@ -1423,7 +1423,9 @@ pub fn form_set(
             // Price after its first digit
             if let Some(j) = st.form.fields.iter().position(|f| f.key == "total") {
                 let value = format!("{:.2}", cents as f64 / 100.0);
-                st.form.fields[j].value = value.clone();
+                if let Some(f) = st.form.fields.get_mut(j) {
+                    f.value = value.clone();
+                }
                 let rows = win.get_fm_fields();
                 if let Some(mut row) = slint::Model::row_data(&rows, j) {
                     row.value = value.into();
