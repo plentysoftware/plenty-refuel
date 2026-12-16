@@ -134,6 +134,8 @@ component PageItems inherits VerticalLayout {
 export component RefuelWindow inherits PlentyWindow {
     title: "Refuel";
     background: root.screen == 0 && root.tab == 0 ? transparent : PlentyTheme.page;
+    // the shared map lies under the window: see-through on the Map tab (as Find)
+    see-through: root.screen == 0 && root.tab == 0;
     // ---------------------------------------------------------------- shared
     in-out property <int> screen: 2;
     in-out property <int> dialog;
