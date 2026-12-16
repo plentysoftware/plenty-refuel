@@ -955,7 +955,7 @@ fn words(win: &RefuelWindow) {
     win.set_fo_third(w("rf_join_connect").into());
     win.set_fo_link(w("rf_privacy_link").into());
     win.set_w_save(w("rf_save").into());
-    win.set_w_settings(w("plenty_settings").into());
+    win.set_w_settings(w("settings").into());
     win.set_w_cheapest(w("rf_cheapest").into());
     win.set_w_closest(w("rf_closest").into());
     win.set_w_calculator(w("rf_calculator").into());
@@ -968,7 +968,7 @@ fn words(win: &RefuelWindow) {
     win.set_menu_footer(w("rf_menu_footer").into());
     win.set_calc_from_label(w("rf_charge_now").into());
     win.set_calc_to_label(w("rf_charge_to").into());
-    win.set_bin_explain(w("plenty_bin_explain").into());
+    win.set_bin_explain(w("plenty_bin_explain").replace("%1$d", "30").into());
     win.set_bin_nothing(w("plenty_bin_nothing").into());
     win.set_bin_empty_label(w("plenty_bin_empty").into());
     win.set_bin_restore(w("plenty_bin_restore").into());

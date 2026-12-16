@@ -395,6 +395,9 @@ export component RefuelWindow inherits PlentyWindow {
             IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/gear.svg"); label: root.w-settings; clicked => { root.settings-opened(); } }
         }
         if root.tab <= 3: Rectangle {
+            vertical-stretch: 0;
+            min-height: PlentyTheme.touch + 12px;
+            max-height: PlentyTheme.touch + 12px;
             background: root.tab == 0 ? PlentyTheme.page : transparent;
             HorizontalLayout {
                 padding-left: 12px;
@@ -436,6 +439,7 @@ export component RefuelWindow inherits PlentyWindow {
                 VerticalLayout {
                     padding: 12px;
                     spacing: 8px;
+                    alignment: start;
                     if root.pills.length > 0: HorizontalLayout {
                         spacing: 8px;
                         alignment: start;

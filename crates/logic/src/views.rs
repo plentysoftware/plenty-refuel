@@ -360,6 +360,7 @@ pub fn station(k: &Kept, id: &str, here: Option<(f64, f64)>, now: i64) -> Option
         if let Some(p) = mine
             .iter()
             .find(|p| p.fuel == fuel && p.day != Day::Tomorrow && !p.out)
+            .filter(|_| litres > 0)
         {
             v.fill_label = fill("rf_fill_up_litres", &[&litres.to_string()]);
             v.fill_cost = dollars(sums::fill_cost(p.price, litres));
