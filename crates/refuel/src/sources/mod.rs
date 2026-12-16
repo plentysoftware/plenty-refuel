@@ -65,6 +65,21 @@ impl Request {
     }
 }
 
+/// States whose key may only be set on the household's Plenty Connect server, never on a phone. **The one switch**
+/// for Declan's answer to the QLD and SA question (outline §11 Q1): add `"qld"` and `"sa"` here to make them
+/// server-only. Empty: every person may add their own key on their own phone (built, 16 December 2026).
+pub const SERVER_ONLY: &[&str] = &[];
+
+/// Whether this phone may hold its own key for a source.
+pub fn phone_key_allowed(id: &str) -> bool {
+    phone_key_allowed_in(id, SERVER_ONLY)
+}
+
+/// [`phone_key_allowed`] with a given server-only list (for tests).
+pub fn phone_key_allowed_in(id: &str, server_only: &[&str]) -> bool {
+    !server_only.contains(&id)
+}
+
 /// How a state shares its prices.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Access {
