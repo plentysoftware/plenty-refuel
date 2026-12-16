@@ -285,10 +285,6 @@ pub struct StationView {
     pub at: (f64, f64),
 }
 
-fn state_of(id: &str) -> &str {
-    id.split(':').next().unwrap_or("")
-}
-
 /// A station's screen; none when it's no longer known.
 pub fn station(k: &Kept, id: &str, here: Option<(f64, f64)>, now: i64) -> Option<StationView> {
     let stations = k.stations();
@@ -927,11 +923,23 @@ pub fn fillups_view(k: &Kept, car: &str, search: &str, now: i64, zone: &str) -> 
     v
 }
 
-/// The Cheapest nearby widget (§5.16): title, age, price, station and distance, then two more (name, price).
-pub fn cheapest_widget(
-    k: &Kept,
-    now: i64,
-) -> Option<(String, String, String, String, Vec<(String, String)>)> {
+/// The Cheapest nearby widget (§5.16).
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct CheapestWidget {
+    /// "Cheapest U91 nearby".
+    pub title: String,
+    /// The card's third line (age, fill-up).
+    pub age: String,
+    /// The price.
+    pub price: String,
+    /// Station and distance.
+    pub station: String,
+    /// The next two: (name, price).
+    pub more: Vec<(String, String)>,
+}
+
+/// Works out the Cheapest nearby widget: near Home, else where Refuel was last opened.
+pub fn cheapest_widget(k: &Kept, now: i64) -> Option<CheapestWidget> {
     let fuel = k.main_car().and_then(|c| c.fuel).unwrap_or(Fuel::U91);
     let at = k
         .labelled("home")
@@ -953,13 +961,13 @@ pub fn cheapest_widget(
         .take(2)
         .map(|c| (c.name.clone(), c.big.clone()))
         .collect();
-    Some((
-        fill("rf_widget_cheapest", &[fuel.name()]),
-        first.line3.clone(),
-        first.big.clone(),
-        format!("{} · {}", first.name, first.line2),
-        rest,
-    ))
+    Some(CheapestWidget {
+        title: fill("rf_widget_cheapest", &[fuel.name()]),
+        age: first.line3.clone(),
+        price: first.big.clone(),
+        station: format!("{} · {}", first.name, first.line2),
+        more: rest,
+    })
 }
 
 /// The Saved stations widget (§5.16): up to 5 (name, price, change).
