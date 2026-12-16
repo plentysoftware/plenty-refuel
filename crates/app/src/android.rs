@@ -9,10 +9,10 @@ use std::time::Duration;
 
 use plenty_shell::phone::Phone as ShellPhone;
 use plenty_sync::calendar_bridge::Zone as _;
-use slint::ComponentHandle as _;
 use refuel_logic::keep::Kept;
 use refuel_logic::phone::{jobs, Notice, Phone};
 use refuel_logic::{views, w};
+use slint::ComponentHandle as _;
 
 use crate::RefuelWindow;
 

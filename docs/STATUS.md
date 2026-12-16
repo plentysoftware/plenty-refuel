@@ -1,18 +1,23 @@
 # Plenty Refuel: status
 
-## Where it's at (16 Dec 2026, end of part A's first session)
-- Branch `rust`, Build green. Outline 1.0.0. **Engine done** (`crates/refuel`, 74 tests). **Logic started** (`crates/logic`, 6 tests): Settings › Fuel data and each state's page (outline, how-to, key boxes, credit), Charger maps, Map and list, the refresh plan.
-- **Core** `refuel-core` (on 0.28.0): `plenty-sync::budget` (Check green); the shared map (shell `map` + `android-map` with MapLibre 11.8.0, `PinMap`, `plenty_ui::pins`), `ChipsWithMore` + `ChipsMenu` (`plenty_ui::chips`), `NumbersUnitsRow`, `BandChart` (`plenty_ui::band`), icons `bolt`, `my-location`.
-- **Plenty Connect** `refuel-connect` (Rust server), draft PR #4 (not for merging): the `refuel` collection with a black-box test.
-- **Website** `plentysoftware.org` branch `refuel-howto`: `public/refuel/fuel-data/` how-to page (noindex, not linked, not deployed), made from the app's words.
-- **Done since:** one switch for server-only state keys (`refuel::sources::SERVER_ONLY`; add "qld", "sa" if Declan says so); `android/` (manifest, two widgets, proguard, map library), Gradle wrapper, `gradle.properties` (0.1.0, code 10), `release.yml` prepared (tags only; F-Droid repo at release).
-- **Next (exactly where to start):**
-  1. `crates/logic`: `phone.rs` and `keep.rs` from Little Joey's (`refuel-settings.json`, `refuel-app.json`; caches as JSON in `cache/`), `act.rs` (save, bin with Undo, put back), `refresh.rs` (run `plan::steps`, parse with `refuel::sources`, history, NSW budget file, alerts), `views.rs` (each tab's rows from the engine).
-  2. `crates/app` from Little Joey's: `build.rs`, `Cargo.toml` (lib `plenty_refuel`), `ui/refuel.slint` (`RefuelWindow`: screens tabs/settings/first open/steps/state key/forms; tabs Map·Nearby·Saved·Trends·Fill-ups with `ChipsWithMore`, `PinMap`, `BandChart`, `NumbersUnitsRow`), `lib.rs` (Ui, Nav/Shared settings exactly as Little Joey's `show_settings`/`settings_tapped`/`set_value`/`settings_action`/`wire`), `android.rs` (`android_main`, hooks: background refresh, widgets `CheapestWidget`/`SavedWidget`, shortcuts Nearby/Charging/Calculator, `plenty_shell::map`).
-  3. Build: add Little Joey's app steps (Slint download, cargo-deny for crates/app, app tests, cargo ndk, `./gradlew -p android assembleDebug`).
-  4. Plenty Connect (`refuel-connect`, Rust `server/`, PR #4): `refuel-prices`, `refuel-chargers`, Home Assistant sensors, the web page section and the Connect app's admin how-tos.
+## Where it's at (16 Dec 2026, part A's second session: the app half)
+- Branch `rust`. Outline 1.0.0. **Engine done** (`crates/refuel`, 74 tests).
+- **Logic done** (`crates/logic`, tests green on GitHub): `phone.rs` (the `Phone` trait: secrets by plain name `sources_<state>_key`, fetch, Wi-Fi), `keep.rs` (store, `refuel-settings.json`, `refuel-app.json`, caches in `cache/`: stations, prices, chargers, history, NSW budget, `sources.json`), `act.rs` (cars, first car, stars and look-once, save/undo/bin/put back, saved stations and places, Home/Work with **Show in Home Assistant** (`ha: true`), fill-ups using once discounts), `refresh.rs` (the plan's sources asked and parsed, history, NSW budget and token, alerts once a drop with quiet hours, big changes, source problems said once, charger lists per square), `views.rs` (fuel bar, Nearby fuel and charging, pins, station, charger, calculator, Saved, Trends, Fill-ups, both widgets, bin lines), `pages.rs` (every §7 page of Refuel's own, Notifications, Home and Work), `plan::SERVER_PATH` = `/api/v1/refuel`.
+- **App** (`crates/app`, its own workspace, lib `plenty_refuel`): `ui/refuel.slint` (`RefuelWindow`: tabs Map·Nearby·Saved·Trends·Fill-ups with `ChipsWithMore`/`ChipsMenu`, `PinMap` with the floating card, `NumbersUnitsRow`, `BandChart`; station, charger, calculator and state pages; forms; first open and Step 1/2; Settings; bin; dialogs; colour; App lock), `lib.rs` (Little Joey's Settings pattern), `screens.rs`, `android.rs` (hooks: background refresh and charger lists, widgets `CheapestWidget`/`SavedWidget`, shortcuts nearby/charging/calculator, `plenty_shell::map`, location only while open, Keystore secrets).
+- **Build** has Little Joey's app steps (Slint download, cargo-deny for crates/app, app tests, Android clippy, cargo ndk, `assembleDebug`, artifact `plenty-refuel-debug`).
+- **Core** `refuel-core` unchanged this session (6d9940c, contains 0.28.0); nothing needed fixing.
+- **Plenty Connect**: done by its own helper (PR #4); its endpoints are `/api/v1/refuel/…`.
+
+## Next (exactly where to start)
+1. Part B on the Pixel (see the card): install the Build's arm64 debug APK and check every screen.
+2. Not built yet in the app (Core pages show, their actions log "not here yet"): Your data's export/import (fill-ups CSV and `PLENTYREFUEL1:` are in the engine), Backups, joining Plenty Connect and its sync round, Other ways to sync. Copy Little Joey's `more.rs` (`data_action`, `connect_page`, `backups_page`, pairing) and `logic/src/{data,sync,devices}.rs`.
+3. Smaller: the car pill opens a picker (now it cycles cars), drag to reorder stars, Saved's Move earlier/later (logic has `move_place`), WA's tomorrow and fill-up reminder notifications, search a place on Map, the server client for `refuel-prices` (`plan::Step::Server`, `/api/v1/refuel`).
 
 ## Decisions made for Declan
+- 16 Dec (part A, app): secrets are kept under plain names (`sources_qld_key`, `sources_nsw_secret`, `sources_ocm_key`), as the shell's Keystore asks.
+- 16 Dec: Home and Work are set from where the phone is (Settings › Map and list › Home and Work); each has Show in Home Assistant, off by default (asked for by the Plenty Connect helper).
+- 16 Dec: the fill-up form's When is typed (`2026-12-09 07:40`) until Core's date and time pickers are wired in part B.
+- 16 Dec: Directions opens a `geo:` link (Plenty Maps if installed, else Android's chooser); the Directions open in setting is kept but not read yet.
 - 16 Dec night (Declan's word): QLD and SA stay as built. Keys go on the household's Plenty Connect server (recommended), or on the phone when there's no server; `SERVER_ONLY` stays empty.
 - 16 Dec: an alert's own kind is kept as `alert` (`area_under`, `station_drop`, `charging_under`), since every record's `kind` is its record kind (`alert`); the handover named both `kind`.
 - 16 Dec: Open Charge Map is CC BY 4.0 (checked), not BY-SA as the handover said; About says so.
