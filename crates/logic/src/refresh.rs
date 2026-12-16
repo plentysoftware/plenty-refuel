@@ -693,7 +693,7 @@ mod tests {
             None
         }
         fn secret(&self, name: &str) -> String {
-            if name == "sources.qld.key" {
+            if name == "sources_qld_key" {
                 "token".into()
             } else {
                 String::new()
