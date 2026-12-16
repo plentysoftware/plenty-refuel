@@ -1,6 +1,14 @@
 # Plenty Refuel: status
 
-## Where it's at (17 Dec 2026, part B: the Pixel check)
+## Where it's at (17 Dec 2026, part B follow-ups, laptop only)
+- Branch `rust` at `ae84262`, **Build green** (run 49859894420, debug APKs `plenty-refuel-debug`). Core `refuel-core` at `04b5064`, **Check green** (run 49859583021; 0.29.0 already in it). Not released; not yet seen on the Pixel.
+- **Home and Work without location:** tapping Home or Work (Settings › Map and list) asks how: **Use my location**, **Use this map's centre** (the middle of the Map tab as last seen; if the map hasn't been opened it says to move the map there first), or **Search for a place** (Map's on-phone search: a saved place, a station's name, a suburb or postcode; nothing typed is sent). Show in Home Assistant unchanged.
+- **The search keyboard no longer swallows taps** (Core, every app): while a `SearchBar` has the keyboard up, a tap anywhere outside it closes the keyboard and then goes on to what was tapped (a tab, a result, the map); the keyboard's Search key closes it too (`PlentyWindow` watches presses with a `SwipeGestureHandler` that is off the rest of the time).
+- **Your data's words** (Core): `settings::App.export` (`Export { password, connect }`, both true by default, so other apps read as before) picks the Move page warning and Choose what to export's line. Refuel sets both false: no "add a password", no "Plenty Connect details".
+- **Settings › Permissions** now opens its page (Location, only while open; Notifications; Android's page), and **Plenty Software** opens plentysoftware.org (from the Settings audit).
+- To check on the Pixel: the three Home choices; a tap on a tab or result with the search keyboard up; the Move page text; Permissions.
+
+## Before (17 Dec 2026, part B: the Pixel check)
 - Branch `rust` at `8ee152d`, **Build green** (run 49853619392, debug APKs `plenty-refuel-debug`; Core `refuel-core` `8ef99b2`). Part B done except what is listed under "Not checked". Not released.
 - **Checked on the Pixel 9a** (location never granted; "Don't allow" chosen at both asks; the app copes: Nearby asks "Allow location, or save Home"): first open and Steps 1 and 2 (petrol, and electric with plugs); Map tab and its chips; Nearby fuel (real WA prices, 1,004 stations parsed) and charging (OpenStreetMap square, parsed); a station; a charger; the calculator; Saved; Trends; Fill-ups and its form (date and time pickers, Save); price alerts (add); discounts form; cars; starred chips (Other menu star, hold-and-drag reorder kept); every Settings page (Plenty Connect incl. a bad link, Other ways to sync and Pair a device, Your data, Backups, Recycle bin, Fuel data with every state's how-to, Charger maps, Notifications, Map and list, Trends and history, Fill-ups); the five notification channels exist; both widgets and the three shortcuts (nearby, charging, calculator) are declared.
 - **Fixed** (Core `8ef99b2`, rust `7e26da5`, `b944888`, `daf2233`, `b8c201f`, `8ee152d`):
@@ -18,7 +26,7 @@
   - The map under the see-through screen (taps, drags, pinch, pill drawing): adb screencap cannot capture the MapLibre layer (the area is black in every picture although tiles load, 200 OK, and the system bar colour follows the style), so alignment is unconfirmed; the pins' taps are not verified. Needs Declan's eyes.
   - Export, Share, Back up now, CSV export and Bring in: they open Android's share sheet or file picker (never opened, per the rules); rely on the logic tests.
   - Backups' Choose folder: the folder picker would show Declan's folders. Skipped. (A daily backup in the app's own folder was made: `plenty-refuel-….zip`.)
-  - Home and Work and Show in Home Assistant: Home can only be set from the phone's location, which was not granted. Held: a way to set Home by hand (suggested: "Use this map's centre" on Map).
+  - Home and Work and Show in Home Assistant: Home could only be set from the phone's location, which was not granted (since fixed: map centre and search).
   - Directions, Open the network's app, Report a wrong price: not tapped (they open other apps); the `geo:` link is built in `screens.rs::directions` (not seen in logcat).
   - Saved's hold-to-choose, the bin and Undo, a joined Plenty Connect (no server), Plenty Connect's server prices, state keys (no keys), Home screen widgets added (not added, per the rules), Notifications turned on (needs the notification permission).
 - Open for Declan: Your data's Move page text still says "add a password" and "your Plenty Connect details", but the file has neither (Core's words). The fuel menu on an electric car's Other list lacks E10. A short tap on the first Nearby tab after opening was sometimes ignored while the keyboard of an earlier search stayed up.
