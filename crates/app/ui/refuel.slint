@@ -20,26 +20,37 @@ component StationCard inherits Rectangle {
     in property <string> closest-word: "Closest";
     callback clicked();
     callback held();
+    property <bool> was-held;
     min-height: max(76px, PlentyTheme.touch);
     border-radius: 14px * PlentyTheme.corner;
     background: PlentyTheme.card;
     accessible-role: button;
     accessible-label: root.c.name + ", " + root.c.big + " " + root.c.small + ", " + root.c.line2 + ", " + root.c.line3 + (root.c.tag == 1 ? ", " + root.cheapest-word : root.c.tag == 2 ? ", " + root.closest-word : "");
     accessible-action-default => { root.clicked(); }
-    TouchArea {
-        clicked => { root.clicked(); }
-        long-pressed => { root.held(); }
+    accessible-action-expand => { root.held(); }
+    ta := TouchArea {
+        clicked => {
+            if (!root.was-held) { root.clicked(); }
+            root.was-held = false;
+        }
+    }
+    Timer {
+        interval: 550ms;
+        running: ta.pressed && !root.was-held;
+        triggered => { root.was-held = true; root.held(); }
     }
     HorizontalLayout {
         padding: 12px;
         spacing: 12px;
-        Rectangle {
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
             width: 40px;
             height: 40px;
-            y: (parent.height - self.height) / 2;
             border-radius: 20px;
             background: PlentyTheme.bar;
             Text { text: root.c.initial; color: PlentyTheme.on-bar; font-size: 1.071rem; font-weight: 700; accessible-role: none; }
+            }
         }
         VerticalLayout {
             alignment: center;
@@ -96,7 +107,6 @@ component PageItems inherits VerticalLayout {
                 Text { text: it.title; color: PlentyTheme.text; font-size: 1.071rem; vertical-alignment: center; }
                 if it.chosen: Rectangle {
                     height: 22px;
-                    y: (parent.height - self.height) / 2;
                     border-radius: 11px;
                     background: PlentyTheme.accent;
                     HorizontalLayout {
