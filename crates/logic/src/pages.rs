@@ -5,7 +5,7 @@
 //! prices update and its limits, then the step-by-step how-to and the key box, the official sign-up link and the
 //! data credit. The same steps are on Plenty Connect's admin pages and the website.
 
-use plenty_ui::settings::{make, Page, Row, Value};
+use plenty_ui::settings::{ids, make, App, Page, Row, Value};
 use refuel::settings::Settings;
 use refuel::sources::{fuel_sources, status, status_words, Access, FuelSource};
 
@@ -285,6 +285,409 @@ pub fn map_and_list(s: &Settings) -> Page {
     )
 }
 
+/// Your cars.
+pub const CARS: &str = "refuel_cars";
+/// Fill-ups.
+pub const FILLUPS: &str = "refuel_fillups";
+/// Discounts.
+pub const DISCOUNTS: &str = "refuel_discounts";
+/// Fuels and chargers.
+pub const FUELS: &str = "refuel_fuels";
+/// Price alerts.
+pub const ALERTS: &str = "refuel_alerts";
+/// Map and list.
+pub const MAP_LIST: &str = "refuel_map_list";
+/// Trends and history.
+pub const TRENDS: &str = "refuel_trends";
+/// Charger maps.
+pub const CHARGER_MAPS: &str = "refuel_charger_maps";
+/// Charging networks.
+pub const NETWORKS: &str = "refuel_networks";
+
+/// The app, as Plenty Core's Settings sees it (§7.1): Refuel's own under three labels.
+pub fn app() -> App {
+    App {
+        name: w("app_home_name"),
+        description: w("rf_settings_line"),
+        connect: true,
+        other_sync: true,
+        backups: true,
+        bin: true,
+        own: vec![
+            make::section(
+                Some(&w("rf_g_your_cars")),
+                vec![
+                    make::opens(&w("rf_set_cars"), "person", CARS),
+                    make::opens(&w("rf_set_fillups"), "data", FILLUPS),
+                    make::opens(&w("rf_set_discounts"), "flag", DISCOUNTS),
+                ],
+            ),
+            make::section(
+                Some(&w("rf_g_prices")),
+                vec![
+                    make::opens(&w("rf_set_fuels"), "star", FUELS),
+                    make::opens(&w("rf_set_alerts"), "bell", ALERTS),
+                    make::opens(&w("rf_map_and_list"), "place", MAP_LIST),
+                    make::opens(&w("rf_set_trends"), "history", TRENDS),
+                ],
+            ),
+            make::section(
+                Some(&w("rf_g_where")),
+                vec![
+                    make::opens(&w("rf_fuel_data"), "key", FUEL_DATA),
+                    make::opens(&w("rf_charger_maps"), "bolt", CHARGER_MAPS),
+                ],
+            ),
+        ],
+        notifications: true,
+        permissions: true,
+        advanced: false,
+        help_page: Some("https://github.com/plentysoftware/plenty-refuel#help".into()),
+        version: crate::VERSION.into(),
+        home_assistant: false,
+        widgets: Vec::new(),
+        bottom_bar: true,
+    }
+}
+
+/// The crates, projects and data About thanks, the sources' credits as their terms say, privacy last.
+pub fn credits() -> Vec<String> {
+    let mut v: Vec<String> = [
+        "Plenty Core (GPL-3.0)",
+        "Slint (GPL-3.0)",
+        "MapLibre Native (BSD-2-Clause)",
+        "jiff (MIT or Unlicense)",
+        "serde and serde_json (MIT or Apache-2.0)",
+        "csv (MIT or Unlicense)",
+        "quick-xml (MIT)",
+        "rusqlite and SQLite (MIT, public domain)",
+    ]
+    .iter()
+    .map(|s| s.to_string())
+    .collect();
+    v.extend(crate::views::credits());
+    v
+}
+
+/// What the list pages show: (title, line, value) a row.
+#[derive(Debug, Clone, Default)]
+pub struct Lists {
+    /// The cars.
+    pub cars: Vec<(String, String, bool)>,
+    /// The discounts.
+    pub discounts: Vec<(String, String)>,
+    /// The alerts.
+    pub alerts: Vec<(String, String)>,
+    /// Fuel data's facts.
+    pub sources: SourceFacts,
+}
+
+fn toggle(s: &Settings, title: &str, key: &'static str, line: Option<&str>) -> Row {
+    make::toggle(&w(title), None, key, s.bool(key), line.map(w).as_deref())
+}
+
+/// Settings › Your cars (§7.2).
+pub fn cars(s: &Settings, l: &Lists) -> Page {
+    let mut rows: Vec<Row> = l
+        .cars
+        .iter()
+        .map(|(name, line, main)| {
+            make::action(
+                name,
+                None,
+                "rf_car",
+                main.then(|| w("rf_main_car")).as_deref(),
+                false,
+            )
+            .lined(line)
+        })
+        .collect();
+    rows.push(make::action(
+        &w("rf_add_car"),
+        None,
+        "rf_add_car",
+        None,
+        false,
+    ));
+    make::page(
+        CARS,
+        &w("rf_set_cars"),
+        &w("rf_set_cars_line"),
+        vec![
+            make::section(None, rows),
+            make::section(
+                None,
+                vec![toggle(
+                    s,
+                    "rf_switch_on_nearby",
+                    "cars.switch_on_nearby",
+                    None,
+                )],
+            ),
+        ],
+    )
+}
+
+/// Settings › Fill-ups (§7.3).
+pub fn fillups(s: &Settings) -> Page {
+    make::page(
+        FILLUPS,
+        &w("rf_set_fillups"),
+        &w("rf_set_fillups_line"),
+        vec![
+            make::section(
+                None,
+                vec![
+                    toggle(s, "rf_odometer", "fillups.odometer", None),
+                    make::choice(
+                        &w("rf_home_price"),
+                        None,
+                        "fillups.home_kwh_price",
+                        [150, 200, 250, 300, 350, 400, 450]
+                            .iter()
+                            .map(|t| (Value::Int(*t), refuel::money::per_kwh(*t)))
+                            .collect(),
+                        Value::Int(s.num("fillups.home_kwh_price") as i64),
+                    ),
+                    toggle(s, "rf_remind_fillup", "fillups.remind", None),
+                ],
+            ),
+            make::section(None, vec![make::note(&w("rf_fillups_footer"))]),
+        ],
+    )
+}
+
+/// Settings › Discounts (§7.4).
+pub fn discounts(s: &Settings, l: &Lists) -> Page {
+    let mut rows: Vec<Row> = l
+        .discounts
+        .iter()
+        .map(|(name, line)| make::action(name, None, "rf_discount", None, false).lined(line))
+        .collect();
+    rows.push(make::action(
+        &w("rf_add_discount"),
+        None,
+        "rf_add_discount",
+        None,
+        false,
+    ));
+    make::page(
+        DISCOUNTS,
+        &w("rf_set_discounts"),
+        &w("rf_set_discounts_line"),
+        vec![
+            make::section(None, rows),
+            make::section(
+                None,
+                vec![toggle(s, "rf_apply_discounts", "discounts.apply", None)],
+            ),
+        ],
+    )
+}
+
+/// Settings › Fuels and chargers (§7.5): a star row each, then follow the main car.
+pub fn fuels(s: &Settings) -> Page {
+    let starred = s.list("fuels.starred");
+    let star = |c: refuel::fuel::Choice| {
+        let on = starred.contains(&c.code());
+        make::action(
+            &c.label(),
+            None,
+            "rf_star",
+            Some(&w(if on { "rf_starred" } else { "rf_not_starred" })),
+            false,
+        )
+    };
+    let all = refuel::fuel::Choice::all();
+    make::page(
+        FUELS,
+        &w("rf_set_fuels"),
+        &w("rf_set_fuels_line"),
+        vec![
+            make::section(
+                Some(&w("rf_section_fuel")),
+                all.iter()
+                    .filter(|c| !c.charging())
+                    .map(|c| star(*c))
+                    .collect(),
+            ),
+            make::section(
+                Some(&w("rf_section_charging")),
+                all.iter()
+                    .filter(|c| c.charging())
+                    .map(|c| star(*c))
+                    .collect(),
+            ),
+            make::section(
+                None,
+                vec![
+                    toggle(s, "rf_follow_main", "fuels.follow_main_car", None),
+                    make::note(&w("rf_fuels_footer")),
+                ],
+            ),
+        ],
+    )
+}
+
+/// Settings › Price alerts (§7.6).
+pub fn alerts(s: &Settings, l: &Lists) -> Page {
+    let mut rows: Vec<Row> = l
+        .alerts
+        .iter()
+        .map(|(name, line)| make::action(name, None, "rf_alert", None, false).lined(line))
+        .collect();
+    rows.push(make::action(
+        &w("rf_add_alert"),
+        None,
+        "rf_add_alert",
+        None,
+        false,
+    ));
+    make::page(
+        ALERTS,
+        &w("rf_set_alerts"),
+        &w("rf_set_alerts_line"),
+        vec![
+            make::section(None, rows),
+            make::section(
+                None,
+                vec![
+                    make::choice(
+                        &w("rf_check_every"),
+                        None,
+                        "alerts.interval",
+                        [15, 30, 60, 180]
+                            .iter()
+                            .map(|m| (Value::Int(*m), plenty_ui::settings::interval_name(*m)))
+                            .collect(),
+                        Value::Int(s.num("alerts.interval") as i64),
+                    ),
+                    make::choice(
+                        &w("rf_quiet_hours"),
+                        None,
+                        "alerts.quiet",
+                        vec![
+                            (Value::Text(String::new()), w("rf_off")),
+                            (Value::Text("22:00-06:00".into()), w("rf_quiet_10_6")),
+                            (Value::Text("21:00-07:00".into()), w("rf_quiet_9_7")),
+                            (Value::Text("23:00-07:00".into()), w("rf_quiet_11_7")),
+                        ],
+                        Value::Text(s.text("alerts.quiet")),
+                    ),
+                ],
+            ),
+        ],
+    )
+}
+
+/// Settings › Trends and history (§7.8).
+pub fn trends(s: &Settings) -> Page {
+    make::page(
+        TRENDS,
+        &w("rf_set_trends"),
+        &w("rf_set_trends_line"),
+        vec![make::section(
+            None,
+            vec![
+                make::choice(
+                    &w("rf_keep_history"),
+                    None,
+                    "history.phone_months",
+                    vec![
+                        (Value::Text("1".into()), w("rf_1_month")),
+                        (Value::Text("3".into()), w("rf_3_months")),
+                        (Value::Text("12".into()), w("rf_12_months")),
+                        (Value::Text("forever".into()), w("rf_until_delete")),
+                    ],
+                    Value::Text(s.text("history.phone_months")),
+                ),
+                make::choice(
+                    &w("rf_trends_area"),
+                    None,
+                    "trends.area",
+                    vec![
+                        (Value::Text("home".into()), w("rf_home")),
+                        (Value::Text("work".into()), w("rf_work")),
+                    ],
+                    Value::Text(s.text("trends.area")),
+                ),
+                toggle(s, "rf_wa_tomorrow", "trends.wa_tomorrow", None),
+            ],
+        )],
+    )
+}
+
+/// Settings › Notifications (§7.11): a switch each, then Android's own page.
+pub fn notifications(s: &Settings) -> Page {
+    make::page(
+        ids::NOTIFICATIONS,
+        &w("plenty_section_notifications"),
+        &w("rf_notif_line"),
+        vec![make::section(
+            None,
+            vec![
+                toggle(s, "rf_n_alerts", "notify.alerts", None),
+                toggle(s, "rf_n_big", "notify.big_changes", None),
+                toggle(s, "rf_n_wa", "notify.wa_tomorrow", None),
+                toggle(s, "rf_n_source", "notify.source_problem", None),
+                toggle(s, "rf_n_fillup", "notify.fillup_reminder", None),
+                make::action(
+                    &w("plenty_notifications_system"),
+                    Some(&w("plenty_notifications_system_info")),
+                    "android_notifications",
+                    None,
+                    false,
+                ),
+            ],
+        )],
+    )
+}
+
+/// Charging networks (§7.10): none share an open list yet.
+pub fn networks() -> Page {
+    make::page(
+        NETWORKS,
+        &w("rf_networks"),
+        &w("rf_networks_line"),
+        vec![make::section(
+            None,
+            vec![make::note(&w("rf_networks_none"))],
+        )],
+    )
+}
+
+/// Refuel's own pages (and Notifications), or None for Plenty Core's.
+pub fn own_page(id: &str, s: &Settings, l: &Lists) -> Option<Page> {
+    Some(match id {
+        CARS => cars(s, l),
+        FILLUPS => fillups(s),
+        DISCOUNTS => discounts(s, l),
+        FUELS => fuels(s),
+        ALERTS => alerts(s, l),
+        MAP_LIST => map_and_list(s),
+        TRENDS => trends(s),
+        FUEL_DATA => fuel_data(s, &l.sources),
+        CHARGER_MAPS => charger_maps(s),
+        NETWORKS => networks(),
+        ids::NOTIFICATIONS => notifications(s),
+        _ => return None,
+    })
+}
+
+/// Keeps a setting from a Settings row; false when it isn't Refuel's.
+pub fn set(s: &mut Settings, key: &str, v: &Value) -> bool {
+    if !refuel::settings::defaults().contains_key(key) {
+        return false;
+    }
+    let json = match v {
+        Value::Bool(b) => serde_json::Value::Bool(*b),
+        Value::Int(i) => serde_json::Value::from(*i),
+        Value::Text(t) => serde_json::Value::String(t.clone()),
+    };
+    s.set(key, json);
+    true
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -332,6 +735,37 @@ mod tests {
             let p = state_page(id).unwrap();
             assert!(!p.credit.starts_with("rf_") && p.signup.0.starts_with("https://"));
         }
+    }
+
+    #[test]
+    fn own_pages_build_and_settings_keep() {
+        let mut s = Settings::default();
+        let l = Lists {
+            cars: vec![("Family EV".into(), "Electric · 77 kWh".into(), true)],
+            ..Lists::default()
+        };
+        for id in [
+            CARS,
+            FILLUPS,
+            DISCOUNTS,
+            FUELS,
+            ALERTS,
+            MAP_LIST,
+            TRENDS,
+            FUEL_DATA,
+            CHARGER_MAPS,
+            NETWORKS,
+            ids::NOTIFICATIONS,
+        ] {
+            assert!(own_page(id, &s, &l).is_some(), "{id}");
+        }
+        assert!(own_page(ids::ABOUT, &s, &l).is_none());
+        assert_eq!(cars(&s, &l).sections[0].rows.len(), 2);
+        assert!(set(&mut s, "list.radius_km", &Value::Int(10)));
+        assert_eq!(s.num("list.radius_km"), 10.0);
+        assert!(!set(&mut s, "plenty_theme", &Value::Int(1)));
+        assert_eq!(app().own.len(), 3);
+        assert!(credits().iter().any(|c| c.contains("Queensland")));
     }
 
     #[test]
