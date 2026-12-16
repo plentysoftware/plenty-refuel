@@ -10,6 +10,7 @@
 //! - [`views`]: what each screen shows.
 //! - [`server`]: the household's server's prices and chargers (`refuel-prices`, `refuel-chargers`).
 //! - [`sync`]: Plenty Connect's round; [`devices`]: Other ways to sync; [`data`]: Your data and Backups.
+//! - [`rekey`]: records made before joining Plenty Connect take this phone's ids when it joins.
 
 #![cfg_attr(
     test,
@@ -29,6 +30,7 @@ pub mod pages;
 pub mod phone;
 pub mod plan;
 pub mod refresh;
+pub mod rekey;
 pub mod server;
 pub mod sync;
 pub mod views;
