@@ -719,7 +719,7 @@ pub fn page_tapped(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
                         &mut st.k,
                         phone,
                         PlaceType::Station,
-                        &[sid.clone()],
+                        std::slice::from_ref(&sid),
                         &name,
                     ) {
                         Ok(Some(s)) => s,
