@@ -5,7 +5,7 @@
 //! prices update and its limits, then the step-by-step how-to and the key box, the official sign-up link and the
 //! data credit. The same steps are on Plenty Connect's admin pages and the website.
 
-use plenty_ui::settings::{ids, make, App, Page, Row, Value};
+use plenty_ui::settings::{ids, make, App, Export, Page, Row, Value};
 use refuel::settings::Settings;
 use refuel::sources::{fuel_sources, status, status_words, Access, FuelSource};
 
@@ -347,7 +347,34 @@ pub fn app() -> App {
         home_assistant: false,
         widgets: Vec::new(),
         bottom_bar: true,
+        // the PLENTYREFUEL1 file has no password yet and never carries the Plenty Connect details
+        export: Export {
+            password: false,
+            connect: false,
+        },
     }
+}
+
+/// Settings › Permissions: location (only while Refuel is open) and notifications, each Allowed or Not allowed;
+/// tapping one asks for it (or opens Android's page once it's allowed).
+pub fn permissions(location: bool, notifications: bool) -> Page {
+    plenty_ui::settings::permissions(
+        &[
+            plenty_ui::settings::Need {
+                id: "location",
+                title: w("plenty_perm_location"),
+                why: w("rf_perm_location_why"),
+                allowed: location,
+            },
+            plenty_ui::settings::Need {
+                id: "notifications",
+                title: w("plenty_perm_notifications"),
+                why: w("rf_perm_notifications_why"),
+                allowed: notifications,
+            },
+        ],
+        Vec::new(),
+    )
 }
 
 /// The crates, projects and data About thanks, the sources' credits as their terms say, privacy last.
@@ -815,6 +842,43 @@ mod tests {
         assert!(!set(&mut s, "plenty_theme", &Value::Int(1)));
         assert_eq!(app().own.len(), 3);
         assert!(credits().iter().any(|c| c.contains("Queensland")));
+    }
+
+    #[test]
+    fn permissions_lists_location_and_notifications() {
+        let p = permissions(false, true);
+        assert_eq!(p.id, ids::PERMISSIONS);
+        let ids: Vec<&str> = p.sections[0]
+            .rows
+            .iter()
+            .filter_map(|r| match r {
+                Row::Action { id, .. } => Some(*id),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(ids, ["location", "notifications"]);
+    }
+
+    #[test]
+    fn your_data_says_only_what_the_file_has() {
+        // no password and no Plenty Connect details in Refuel's file (the Pixel check, 17 Dec 2026)
+        let notes = |p: Page| -> String {
+            p.sections
+                .iter()
+                .flat_map(|s| &s.rows)
+                .map(|r| match r {
+                    Row::Note { text } => text.clone(),
+                    Row::Action { info, .. } => info.clone().unwrap_or_default(),
+                    _ => String::new(),
+                })
+                .collect()
+        };
+        let a = app();
+        let all = notes(plenty_ui::settings::move_page_offering(
+            &a.name, true, a.connect, a.export,
+        )) + &notes(plenty_ui::settings::your_data_offering(vec![], a.export));
+        assert!(!all.contains("password"), "{all}");
+        assert!(!all.contains("Plenty Connect details"), "{all}");
     }
 
     #[test]
