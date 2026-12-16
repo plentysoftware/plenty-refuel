@@ -201,10 +201,50 @@ pub fn data_action(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
             }
         }
         "rf_import_csv" => bring_in(win, phone, None, true),
+        "whats_stored" => {
+            let line = match phone.data_dir() {
+                Some(dir) => {
+                    let cache = dir_bytes(&dir.join("cache"));
+                    let files = dir_bytes(&dir).saturating_sub(cache);
+                    format!(
+                        "{} {} · {} {}",
+                        w("plenty_stored_files"),
+                        size_words(files),
+                        w("plenty_stored_cache"),
+                        size_words(cache)
+                    )
+                }
+                None => w("plenty_stored_intro"),
+            };
+            crate::say(win, &line, false);
+        }
         "backup_folder" | "choose_folder" => pick_backup_folder(win, phone),
         _ => return false,
     }
     true
+}
+
+/// The bytes of every file under a folder (0 when it isn't there).
+fn dir_bytes(dir: &std::path::Path) -> u64 {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return 0;
+    };
+    entries
+        .flatten()
+        .map(|e| match e.metadata() {
+            Ok(m) if m.is_dir() => dir_bytes(&e.path()),
+            Ok(m) => m.len(),
+            Err(_) => 0,
+        })
+        .sum()
+}
+
+fn size_words(bytes: u64) -> String {
+    if bytes >= 1_000_000 {
+        format!("{:.1} MB", bytes as f64 / 1_000_000.0)
+    } else {
+        format!("{} KB", bytes.div_ceil(1000))
+    }
 }
 
 /// Picks the folder backups go to (kept on this phone only), and puts a first copy there now.
@@ -519,6 +559,10 @@ pub fn other_sync_action(
 ) -> bool {
     match id {
         "phone_sync_now" => sync_now(win, st, phone),
+        "open_phone" => {
+            st.nav.open(plenty_ui::settings::PHONE);
+            crate::show_settings(win, st, phone);
+        }
         "pair" => {
             st.nav.open("pair");
             crate::show_settings(win, st, phone);

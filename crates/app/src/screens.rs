@@ -532,6 +532,11 @@ pub fn map_search(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, text: &
         st.pin = id;
     }
     phone.map_go((f.lat, f.lon), 13.0);
+    // with no location allowed and no Home, a place the person searched for is where Nearby looks
+    if st.here.is_none() && st.k.labelled("home").is_none() {
+        st.k.state.last_at = Some((f.lat, f.lon));
+        let _ = st.k.save();
+    }
     let _ = win;
 }
 
@@ -1414,10 +1419,17 @@ pub fn form_set(
         let p = parse_price(&text(&st.form, "price"));
         if let (Some(a), Some(p)) = (amount, p) {
             let cents = refuel::fillups::worked_out(refuel::money::milli(a), p);
-            if let Some(t) = st.form.fields.iter_mut().find(|f| f.key == "total") {
-                t.value = format!("{:.2}", cents as f64 / 100.0);
+            // only the Total's own row changes: redrawing every field would take the typing focus away from the
+            // Price after its first digit
+            if let Some(j) = st.form.fields.iter().position(|f| f.key == "total") {
+                let value = format!("{:.2}", cents as f64 / 100.0);
+                st.form.fields[j].value = value.clone();
+                let rows = win.get_fm_fields();
+                if let Some(mut row) = slint::Model::row_data(&rows, j) {
+                    row.value = value.into();
+                    slint::Model::set_row_data(&rows, j, row);
+                }
             }
-            redraw = true;
         }
     }
     if redraw {

@@ -343,7 +343,7 @@
     "rf_f_total": "Total ($)",
     "rf_f_total_hint": "Worked out for you; change it if the pump said otherwise",
     "rf_f_uses_l": "Uses about (L/100 km)",
-    "rf_f_when": "When (year-month-day hour:minute)",
+    "rf_f_when": "When",
     "rf_f_where": "Where",
     "rf_f_within": "Within (km)",
     "rf_fillups_empty": "Your fill-ups and charges show here.",
