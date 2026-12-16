@@ -51,11 +51,13 @@ pub fn backup_name(phone: &dyn Phone) -> String {
 
 /// Refuel's backup: every record (with its id and whether it's in the bin) and the settings that travel.
 pub fn backup(k: &Kept, phone: &dyn Phone) -> Result<Vec<u8>, String> {
+    // the bin's records go too (store.list leaves them out), marked as deleted
     let records: Vec<Value> = k
         .store
         .list(COLLECTION)
         .unwrap_or_default()
         .into_iter()
+        .chain(k.store.bin(COLLECTION).unwrap_or_default())
         .map(|s| json!({"id": s.id, "share": s.share, "deleted": s.deleted, "data": s.data}))
         .collect();
     let data = serde_json::to_vec(&json!({"collection": COLLECTION, "records": records}))
@@ -371,6 +373,25 @@ mod tests {
         assert!(std::fs::read_dir(&dir).unwrap().count() <= 7);
         assert!(backup_due(0, P.now()));
         assert!(backup_name(&P).starts_with("plenty-refuel-2026-"));
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let (_d, mut k) = filled();
+        crate::act::delete(&mut k, &P, "f1");
+        assert_eq!(k.bin().len(), 1);
+        let zip = backup(&k, &P).unwrap();
+        let b = tempfile::tempdir().unwrap();
+        let mut k2 = Kept::open(b.path()).unwrap();
+        assert_eq!(
+            restore(&mut k2, &P, &zip, None).unwrap(),
+            2,
+            "the bin's fill-up too"
+        );
+        let bin = k2.bin();
+        assert_eq!(bin.len(), 1, "the binned fill-up is back in the bin");
+        assert_eq!(bin[0].0, "f1");
+        assert!(k2.fillups().is_empty(), "and not in the fill-ups");
     }
 
     #[test]
