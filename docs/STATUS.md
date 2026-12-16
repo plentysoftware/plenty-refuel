@@ -1,8 +1,29 @@
 # Plenty Refuel: status
 
-# Plenty Refuel: status
+## Where it's at (17 Dec 2026, part B: the Pixel check)
+- Branch `rust` at `8ee152d`, **Build green** (run 49853619392, debug APKs `plenty-refuel-debug`; Core `refuel-core` `8ef99b2`). Part B done except what is listed under "Not checked". Not released.
+- **Checked on the Pixel 9a** (location never granted; "Don't allow" chosen at both asks; the app copes: Nearby asks "Allow location, or save Home"): first open and Steps 1 and 2 (petrol, and electric with plugs); Map tab and its chips; Nearby fuel (real WA prices, 1,004 stations parsed) and charging (OpenStreetMap square, parsed); a station; a charger; the calculator; Saved; Trends; Fill-ups and its form (date and time pickers, Save); price alerts (add); discounts form; cars; starred chips (Other menu star, hold-and-drag reorder kept); every Settings page (Plenty Connect incl. a bad link, Other ways to sync and Pair a device, Your data, Backups, Recycle bin, Fuel data with every state's how-to, Charger maps, Notifications, Map and list, Trends and history, Fill-ups); the five notification channels exist; both widgets and the three shortcuts (nearby, charging, calculator) are declared.
+- **Fixed** (Core `8ef99b2`, rust `7e26da5`, `b944888`, `daf2233`, `b8c201f`, `8ee152d`):
+  - The chips bar stretched the whole screen and its chips were 20px wide (Core `BarChip`/`ChipsWithMore` stretch and preferred width; Refuel's bar also fixed in height). Short lists, short forms and pages stretched their fields: `alignment: start`.
+  - Other ways to sync › Sync with another device did nothing (`open_phone` not handled); What's stored did nothing (now "Files 101 KB · Cache 1.1 MB").
+  - Typing a price lost focus after the first digit (the form redrew); the Total now updates in place.
+  - Gear button label showed `plenty_settings`; the Recycle bin text showed `%1$d days`; an alert's row showed its raw `home`; the form said "When (year-month-day hour:minute)".
+  - Station page showed "Fill up, about 0 L, $0.00" for a car with no tank size (now hidden).
+  - Charge numbers showed "0% to 0%" (a state file written before they were set; now 20 to 80).
+  - An empty Nearby charging list talked about fuel prices; it now says so and opens Charger maps.
+  - With no location and no Home, a place found by Map's search is where Nearby looks.
+  - Map tab's window is `see-through` (as Find).
+  - Build: packaging failed twice with no reason (the runner's disk); the workflow now removes the computer-test build before Gradle and shows the stack trace.
+- **Not checked, and why:**
+  - The map under the see-through screen (taps, drags, pinch, pill drawing): adb screencap cannot capture the MapLibre layer (the area is black in every picture although tiles load, 200 OK, and the system bar colour follows the style), so alignment is unconfirmed; the pins' taps are not verified. Needs Declan's eyes.
+  - Export, Share, Back up now, CSV export and Bring in: they open Android's share sheet or file picker (never opened, per the rules); rely on the logic tests.
+  - Backups' Choose folder: the folder picker would show Declan's folders. Skipped. (A daily backup in the app's own folder was made: `plenty-refuel-….zip`.)
+  - Home and Work and Show in Home Assistant: Home can only be set from the phone's location, which was not granted. Held: a way to set Home by hand (suggested: "Use this map's centre" on Map).
+  - Directions, Open the network's app, Report a wrong price: not tapped (they open other apps); the `geo:` link is built in `screens.rs::directions` (not seen in logcat).
+  - Saved's hold-to-choose, the bin and Undo, a joined Plenty Connect (no server), Plenty Connect's server prices, state keys (no keys), Home screen widgets added (not added, per the rules), Notifications turned on (needs the notification permission).
+- Open for Declan: Your data's Move page text still says "add a password" and "your Plenty Connect details", but the file has neither (Core's words). The fuel menu on an electric car's Other list lacks E10. A short tap on the first Nearby tab after opening was sometimes ignored while the keyboard of an earlier search stayed up.
 
-## Where it's at (17 Dec 2026, part A's third session: the rest of the laptop work)
+## Before (17 Dec 2026, part A's third session: the rest of the laptop work)
 - Branch `rust` at `5e836f0`, **Build green** (run 49823715944, debug APKs `plenty-refuel-debug`). Part A is done; part B (the Pixel) is next.
 - Built this session:
   - **Your data** (`logic/src/data.rs`, `app/src/more.rs`): Choose what to export / bring in with ticks (Cars, Saved, Discounts, Alerts, Fill-ups, Settings) as the `PLENTYREFUEL1:` file; bringing in adds only what isn't there; Transfer between devices (Share or save a backup, Bring in from a file, Nearby and Scan open Other ways to sync); **Other apps and files:** Export fill-ups as CSV (formula guard on), Bring in fill-ups from a CSV (a car named that isn't here is added; "Added 24 fill-ups").
