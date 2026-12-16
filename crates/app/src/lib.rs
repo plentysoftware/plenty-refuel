@@ -826,7 +826,7 @@ pub fn run(win: &RefuelWindow, phone: Rc<dyn AppPhone>) {
                 if let Some(place) = phone.opened_at() {
                     screens::opened(&win, &mut s, phone.as_ref(), &place);
                 }
-                if ticks % 150 == 0 {
+                if ticks.is_multiple_of(150) {
                     if let Some(h) = phone.here() {
                         s.here = Some(h);
                         phone.map_me(Some(h));
