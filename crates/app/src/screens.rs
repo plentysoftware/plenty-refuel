@@ -549,6 +549,7 @@ pub fn empty_tapped(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone) {
         }
         tab::FILLUPS => open_form(win, st, phone, "fillup", None),
         _ if st.at().is_none() => locate(win, st, phone),
+        _ if win.get_charging() => crate::open_settings(win, st, phone, pages::CHARGER_MAPS),
         _ => crate::open_settings(win, st, phone, pages::FUEL_DATA),
     }
 }
