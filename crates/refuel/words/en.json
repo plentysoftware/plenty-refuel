@@ -156,6 +156,7 @@
     "rf_open_signup": "Open the sign-up page",
     "rf_open_myfuel": "Open MyFuel NT",
     "rf_server_note": "If your household uses Plenty Connect, an admin can add one token on the server for everyone, which suits this state's rules best.",
+    "rf_server_only_note": "This state's key goes on your household's Plenty Connect server, not on phones. Ask your admin to add it there; everyone then gets the prices.",
     "rf_charger_maps": "Charger maps",
     "rf_charger_maps_line": "Where Refuel finds chargers",
     "rf_osm_line": "No key needed",

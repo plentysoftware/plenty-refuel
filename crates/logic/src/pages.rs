@@ -125,12 +125,23 @@ pub struct StatePage {
 
 /// A state's page.
 pub fn state_page(id: &str) -> Option<StatePage> {
+    state_page_with(id, refuel::sources::SERVER_ONLY)
+}
+
+/// [`state_page`] with a given server-only list: a server-only state has no key box on the phone, and says its key
+/// goes on the household's Plenty Connect server.
+pub fn state_page_with(id: &str, server_only: &[&str]) -> Option<StatePage> {
     let src = fuel_sources().into_iter().find(|s| s.id == id)?;
-    let fields = match src.access {
-        Access::Token => vec![w("rf_field_token")],
-        Access::KeyAndSecret => vec![w("rf_field_key"), w("rf_field_secret")],
-        Access::ConsumerId => vec![w("rf_field_consumer_id")],
-        Access::Open | Access::NotOffered => Vec::new(),
+    let phone = refuel::sources::phone_key_allowed_in(src.id, server_only);
+    let fields = if !phone {
+        Vec::new()
+    } else {
+        match src.access {
+            Access::Token => vec![w("rf_field_token")],
+            Access::KeyAndSecret => vec![w("rf_field_key"), w("rf_field_secret")],
+            Access::ConsumerId => vec![w("rf_field_consumer_id")],
+            Access::Open | Access::NotOffered => Vec::new(),
+        }
     };
     Some(StatePage {
         id: src.id.into(),
@@ -147,7 +158,11 @@ pub fn state_page(id: &str) -> Option<StatePage> {
         ),
         fields,
         credit: w(src.credit),
-        server_note: matches!(src.id, "qld" | "sa").then(|| w("rf_server_note")),
+        server_note: if phone {
+            matches!(src.id, "qld" | "sa").then(|| w("rf_server_note"))
+        } else {
+            Some(w("rf_server_only_note"))
+        },
     })
 }
 
@@ -311,6 +326,8 @@ mod tests {
         assert!(state_page("wa").unwrap().fields.is_empty());
         assert!(state_page("nt").unwrap().steps.is_empty());
         assert!(state_page("xx").is_none());
+        let only = state_page_with("qld", &["qld"]).unwrap();
+        assert!(only.fields.is_empty() && only.server_note.unwrap().contains("server"));
         for id in ["qld", "nsw", "wa", "sa", "vic", "nt"] {
             let p = state_page(id).unwrap();
             assert!(!p.credit.starts_with("rf_") && p.signup.0.starts_with("https://"));

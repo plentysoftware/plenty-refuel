@@ -45,6 +45,11 @@ const DAY: i64 = 24 * 60 * 60_000;
 
 /// Works out the refresh's steps.
 pub fn steps(f: &Facts) -> Vec<Step> {
+    steps_with(f, refuel::sources::SERVER_ONLY)
+}
+
+/// [`steps`] with a given server-only list (states never called from a phone).
+pub fn steps_with(f: &Facts, server_only: &[&str]) -> Vec<Step> {
     if f.held_off_wifi {
         return Vec::new();
     }
@@ -58,6 +63,9 @@ pub fn steps(f: &Facts) -> Vec<Step> {
             continue;
         }
         if f.server_first && f.server_has.contains(&id) {
+            continue;
+        }
+        if !refuel::sources::phone_key_allowed_in(src.id, server_only) {
             continue;
         }
         if src.access != Access::Open && !f.keys.contains(&id) {
@@ -146,5 +154,14 @@ mod tests {
         assert_eq!(steps(&f), vec![Step::Source("nsw".into())]);
         f.held_off_wifi = true;
         assert!(steps(&f).is_empty());
+    }
+
+    #[test]
+    fn server_only_states_are_never_called_from_the_phone() {
+        let s = steps_with(&base(), &["qld", "sa"]);
+        assert_eq!(
+            s,
+            vec![Step::Source("nsw".into()), Step::Source("wa".into())]
+        );
     }
 }
