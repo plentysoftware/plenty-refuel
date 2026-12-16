@@ -12,7 +12,7 @@
   - **Other ways to sync** (`logic/src/devices.rs`): pair with a code (show or scan), Sync now, unpair; skipped while joined to Plenty Connect.
   - **Smaller gaps:** the car pill on Nearby opens a car picker; starred chips are held and dragged along the bar into order (Core's `ChipsWithMore` `can-arrange`, with increment and decrement for screen readers); holding a Saved card chooses it (✕ · count · Move earlier, Move later, Delete to bin); WA's tomorrow prices (once a day, saved WA stations, the main car's fuel) and fill-up reminders (after the person's usual gap) as notifications; Map's search finds a saved place, a station or a suburb or postcode on the phone; the fill-up form's When uses Plenty Core's date and time pickers.
 - Engine: 2 new tests (`find`, fill-up reminders). Logic: new tests for data, devices and the server client.
-- **Core** `refuel-core` at `a72550a` (ChipsWithMore drag, Slint only); `main` (0.28.0) is already in it. Its Check failed only on the known random `two_phones_pair_sync_and_unpair` (re-run started).
+- **Core** `refuel-core` at `a72550a` (ChipsWithMore drag, Slint only), Check green (run 49820818054, after re-running the known random `two_phones_pair_sync_and_unpair`); `main` (0.28.0) is already in it.
 
 ## Before (16 Dec 2026, part A's second session: the app half)
 - Branch `rust` at `67883c7`, **Build green** (run 49812994251, debug APKs `plenty-refuel-debug`). Outline 1.0.0. **Engine done** (`crates/refuel`, 74 tests).
