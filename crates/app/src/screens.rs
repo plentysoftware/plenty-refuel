@@ -403,6 +403,10 @@ pub fn chose(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, i: i32) {
             act::set(&mut st.k, phone, "list.radius_km", serde_json::json!(km));
         }
     }
+    if let Some(label) = what.strip_prefix("place:") {
+        set_place(win, st, phone, label, i);
+        return;
+    }
     if what == "car" {
         if let Some(c) = st.k.cars().get(i as usize) {
             st.k.state.car = c.id.clone();
@@ -410,6 +414,66 @@ pub fn chose(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, i: i32) {
         }
     }
     crate::show_tab(win, st, phone);
+}
+
+fn place_name(label: &str) -> String {
+    w(if label == "home" {
+        "rf_home"
+    } else {
+        "rf_work"
+    })
+}
+
+/// Home or Work set one of three ways (Settings › Map and list › Home and Work): 0 where the phone is, 1 the middle
+/// of the map as last seen, 2 a place searched for on the phone (Map's own search; nothing typed is sent).
+fn set_place(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, label: &str, how: i32) {
+    let name = place_name(label);
+    match how {
+        0 => match phone.here() {
+            Some((lat, lon)) => {
+                let _ = act::save_place(&mut st.k, phone, &name, Some(label), lat, lon);
+                say(win, &fill("rf_place_set", &[&name]), false);
+            }
+            None => phone.ask("location"),
+        },
+        1 => match st.view {
+            Some(v) => {
+                let (lat, lon) = ((v.south + v.north) / 2.0, (v.west + v.east) / 2.0);
+                let _ = act::save_place(&mut st.k, phone, &name, Some(label), lat, lon);
+                say(win, &fill("rf_place_set_map", &[&name]), false);
+            }
+            None => say(win, &w("rf_place_open_map"), false),
+        },
+        _ => {
+            st.place_for = label.to_string();
+            win.set_link_title(w("rf_place_search").into());
+            win.set_link_hint(w("rf_place_search_hint").into());
+            win.set_link_text(SharedString::new());
+            win.set_link_problem(SharedString::new());
+            win.set_dialog(8);
+            return;
+        }
+    }
+    show_settings(win, st, phone);
+}
+
+/// The place search's Use: the best match on the phone becomes Home or Work.
+pub fn place_searched(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, text: &str) {
+    let saved: Vec<(String, f64, f64)> =
+        st.k.places()
+            .into_iter()
+            .filter_map(|p| Some((p.name.clone(), p.lat?, p.lon?)))
+            .collect();
+    let Some(f) = refuel::find::place(text, &saved, &st.k.stations()) else {
+        win.set_link_problem(w("rf_place_not_found").into());
+        return;
+    };
+    let label = std::mem::take(&mut st.place_for);
+    let name = place_name(&label);
+    win.set_dialog(0);
+    let _ = act::save_place(&mut st.k, phone, &name, Some(&label), f.lat, f.lon);
+    say(win, &fill("rf_place_set_found", &[&name, &f.name]), false);
+    show_settings(win, st, phone);
 }
 
 fn go_page(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, kind: PageKind) {
@@ -1728,20 +1792,24 @@ pub fn own_action(
         }
         "rf_add_alert" => open_form(win, st, phone, "alert", None),
         "rf_set_home" | "rf_set_work" => {
+            // three ways, so a person who never allows location can still set them
             let label = if id == "rf_set_home" { "home" } else { "work" };
-            match phone.here().or_else(|| st.at()) {
-                Some((lat, lon)) => {
-                    let name = w(if label == "home" {
-                        "rf_home"
-                    } else {
-                        "rf_work"
-                    });
-                    let _ = act::save_place(&mut st.k, phone, &name, Some(label), lat, lon);
-                    say(win, &fill("rf_place_set", &[&name]), false);
-                }
-                None => phone.ask("location"),
-            }
-            show_settings(win, st, phone);
+            st.choosing = format!("place:{label}");
+            win.set_choice_title(fill("rf_set_place_title", &[&place_name(label)]).into());
+            win.set_choice_options(strings(vec![
+                w("rf_place_here"),
+                w("rf_place_map"),
+                w("rf_place_search"),
+            ]));
+            let first = if phone.location_allowed() {
+                0
+            } else if st.view.is_some() {
+                1
+            } else {
+                2
+            };
+            win.set_choice_index(first);
+            win.set_dialog(1);
         }
         "rf_star" if page == pages::FUELS => {
             let all = Choice::all();

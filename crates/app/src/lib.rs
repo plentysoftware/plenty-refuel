@@ -246,6 +246,8 @@ pub struct Ui {
     pub(crate) asking: String,
     /// The answer to a pending choice that isn't a setting (a pill).
     pub(crate) choosing: String,
+    /// Home or Work while the place search is open ("" otherwise).
+    pub(crate) place_for: String,
     /// Choose what to export or bring in: the ticks, and which ("export", "import").
     pub(crate) parts: Vec<bool>,
     pub(crate) parts_for: String,
@@ -349,6 +351,12 @@ impl Ui {
             match id {
                 ids::CONNECT => return Some(more::connect_page(self, phone)),
                 ids::BACKUPS => return Some(more::backups_page(self, phone)),
+                ids::PERMISSIONS => {
+                    return Some(pages::permissions(
+                        phone.location_allowed(),
+                        phone.notifications_allowed(),
+                    ))
+                }
                 _ => {}
             }
             if let Some(p) = more::other_sync_page(phone, id) {
@@ -748,7 +756,10 @@ fn settings_action(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
             phone.run_job(jobs::SYNC, true);
             phone.run_job(jobs::REFRESH, true);
         }
-        "paste" => more::open_link_dialog(win),
+        "paste" => {
+            st.place_for.clear();
+            more::open_link_dialog(win);
+        }
         "scan" => more::scan_join(phone),
         "leave" | "leave_all" => more::leave_ask(win, st, id == "leave_all"),
         "notifications" => {
@@ -766,6 +777,7 @@ fn settings_action(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
             }
         }
         "android_permissions" => phone.open_system("app"),
+        "plenty_software" => phone.open_link(plenty_ui::actions::WEBSITE),
         "feedback" => phone.open_link("mailto:support@plentysoftware.org?subject=Plenty%20Refuel"),
         "privacy_link" => phone.open_link("https://apps.plentysoftware.org/privacy/"),
         "made_by" | "source" => phone.open_link("https://github.com/plentysoftware/plenty-refuel"),
@@ -819,6 +831,7 @@ pub fn run(win: &RefuelWindow, phone: Rc<dyn AppPhone>) {
         period: 1,
         asking: String::new(),
         choosing: String::new(),
+        place_for: String::new(),
         parts: Vec::new(),
         parts_for: String::new(),
         selected: Vec::new(),
@@ -1083,11 +1096,16 @@ fn wire(win: &RefuelWindow, st: &St, phone: &Rc<dyn AppPhone>) {
         open_settings(&win, st, phone, ids::YOUR_DATA);
     });
     on!(on_fo_join, |win, st, phone| {
-        let _ = (st, phone);
+        let _ = phone;
+        st.place_for.clear();
         more::open_link_dialog(&win);
     });
     on!(on_link_done, |win, st, phone, text: SharedString| {
-        more::link_done(&win, st, phone, &text);
+        if st.place_for.is_empty() {
+            more::link_done(&win, st, phone, &text);
+        } else {
+            screens::place_searched(&win, st, phone, &text);
+        }
     });
     on!(on_qr_closed, |win, st, phone| {
         let _ = (win, st, phone);
