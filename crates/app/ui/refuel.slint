@@ -561,6 +561,7 @@ export component RefuelWindow inherits PlentyWindow {
             VerticalLayout {
                 padding: 16px;
                 spacing: 10px;
+                alignment: start;
                 if root.calc-shown: Card {
                     VerticalLayout {
                         padding: 16px;
@@ -609,6 +610,7 @@ export component RefuelWindow inherits PlentyWindow {
             VerticalLayout {
                 padding: 16px;
                 spacing: 12px;
+                alignment: start;
                 for f[i] in root.fm-fields: VerticalLayout {
                     spacing: 6px;
                     if f.kind == 0 || f.kind == 1: TextBox {

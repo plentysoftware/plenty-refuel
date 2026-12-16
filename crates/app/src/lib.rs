@@ -319,7 +319,7 @@ impl Ui {
                 .k
                 .alerts()
                 .into_iter()
-                .map(|a| (a.name.clone(), a.place.clone()))
+                .map(|a| (a.name.clone(), String::new()))
                 .collect(),
             sources: pages::SourceFacts {
                 keys: refuel_logic::refresh::keys_here(phone),
@@ -551,6 +551,9 @@ fn show_tab(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone) {
             if st.at().is_none() {
                 win.set_empty_line(w("rf_no_place").into());
                 win.set_empty_button(w("rf_allow_location").into());
+            } else if chosen.charging() {
+                win.set_empty_line(w("rf_nothing_near_chargers").into());
+                win.set_empty_button(w("rf_open_charger_maps").into());
             } else {
                 win.set_empty_line(w("rf_nothing_near").into());
                 win.set_empty_button(w("rf_open_fuel_data").into());

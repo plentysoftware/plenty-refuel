@@ -58,14 +58,21 @@ impl State {
                 .unwrap_or_default(),
             backup_tree: s("backupTree"),
             person: s("person"),
-            calc: (
-                f("calcFrom")
-                    .map(|x| x.clamp(0.0, 100.0) as u8)
-                    .unwrap_or(20),
-                f("calcTo").map(|x| x.clamp(0.0, 100.0) as u8).unwrap_or(80),
-                f("calcKw").unwrap_or(50.0),
-                v.get("calcPrice").and_then(Value::as_i64).unwrap_or(0),
-            ),
+            calc: {
+                let from = f("calcFrom").map(|x| x.clamp(0.0, 100.0) as u8);
+                let to = f("calcTo").map(|x| x.clamp(0.0, 100.0) as u8);
+                // a file written before the person set the numbers (0 to 0) means the defaults, 20 to 80
+                let (from, to) = match (from, to) {
+                    (Some(a), Some(b)) if a < b => (a, b),
+                    _ => (20, 80),
+                };
+                (
+                    from,
+                    to,
+                    f("calcKw").filter(|k| *k > 0.0).unwrap_or(50.0),
+                    v.get("calcPrice").and_then(Value::as_i64).unwrap_or(0),
+                )
+            },
         }
     }
 
@@ -194,7 +201,7 @@ impl Kept {
             .ok()
             .and_then(|t| serde_json::from_str::<Value>(&t).ok())
             .map(|v| State::read(&v))
-            .unwrap_or_default();
+            .unwrap_or_else(|| State::read(&Value::Null));
         Ok(Kept {
             store,
             settings,

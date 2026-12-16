@@ -377,6 +377,8 @@
     "rf_online_ocm": "Open Charge Map",
     "rf_online_osm": "OpenStreetMap charger search",
     "rf_online_tiles": "Map tiles (OpenFreeMap, when your server has no maps)",
+    "rf_nothing_near_chargers": "No chargers for your car found here yet. Try a wider search, or check Charger maps.",
+    "rf_open_charger_maps": "Open Charger maps",
     "rf_open_fuel_data": "Open Fuel data",
     "rf_open_network": "Open the %1$s app",
     "rf_other": "Other",
