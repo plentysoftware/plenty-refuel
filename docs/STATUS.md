@@ -1,9 +1,11 @@
 # Plenty Refuel: status
 
-## Where it's at (16 Dec 2026, part A)
-- Branch `rust`. Outline 1.0.0 (`docs/outlines/`, inbox). **Engine done** (`crates/refuel`, 74 tests): every sum in §8 with §8.4's worked example, money in tenths of a cent and cents, freshness (VIC yesterday, WA tomorrow, out of stock), discounts, chargers merged, NSW call budget (on Core's `plenty-sync::budget`), history and Trends, alerts and quiet hours, CSV and `PLENTYREFUEL1:`, settings, every source's requests and parsers on saved samples, the privacy test.
-- Core: `refuel-core` (worktree `~/plenty/plenty-core-refuel`), on 0.28.0: `plenty-sync::budget` done. Next: the map piece, `ChipsWithMore`, NumbersRow units, band chart.
-- Next: Core pieces, `crates/logic`, `crates/app`, `android/`, Plenty Connect (`refuel-connect`), website pages.
+## Where it's at (16 Dec 2026, end of part A's first session)
+- Branch `rust`, Build green. Outline 1.0.0. **Engine done** (`crates/refuel`, 74 tests). **Logic started** (`crates/logic`, 6 tests): Settings › Fuel data and each state's page (outline, how-to, key boxes, credit), Charger maps, Map and list, the refresh plan.
+- **Core** `refuel-core` (on 0.28.0): `plenty-sync::budget` (Check green); the shared map (shell `map` + `android-map` with MapLibre 11.8.0, `PinMap`, `plenty_ui::pins`), `ChipsWithMore` + `ChipsMenu` (`plenty_ui::chips`), `NumbersUnitsRow`, `BandChart` (`plenty_ui::band`), icons `bolt`, `my-location`.
+- **Plenty Connect** `refuel-connect` (Rust server), draft PR #4 (not for merging): the `refuel` collection with a black-box test.
+- **Website** `plentysoftware.org` branch `refuel-howto`: `public/refuel/fuel-data/` how-to page (noindex, not linked, not deployed), made from the app's words.
+- **Next (part A, second session):** `crates/app` (Slint screens §5 and Settings §7 on the Core pieces), `android/` (manifest, widgets, shortcuts, proguard), Build's app steps, `release.yml` for the own F-Droid repo; Connect's `refuel-prices`, `refuel-chargers`, Home Assistant sensors and the admin how-tos (web page and app); point the submodule at the newest `refuel-core`.
 
 ## Decisions made for Declan
 - 16 Dec: an alert's own kind is kept as `alert` (`area_under`, `station_drop`, `charging_under`), since every record's `kind` is its record kind (`alert`); the handover named both `kind`.
