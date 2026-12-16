@@ -6,6 +6,7 @@
 - **The search keyboard no longer swallows taps** (Core, every app): while a `SearchBar` has the keyboard up, a tap anywhere outside it closes the keyboard and then goes on to what was tapped (a tab, a result, the map); the keyboard's Search key closes it too (`PlentyWindow` watches presses with a `SwipeGestureHandler` that is off the rest of the time).
 - **Your data's words** (Core): `settings::App.export` (`Export { password, connect }`, both true by default, so other apps read as before) picks the Move page warning and Choose what to export's line. Refuel sets both false: no "add a password", no "Plenty Connect details".
 - **Settings › Permissions** now opens its page (Location, only while open; Notifications; Android's page), and **Plenty Software** opens plentysoftware.org (from the Settings audit).
+- **Backups carry the bin (17 Dec):** a backup now holds the bin's records too (it said so but read only `Store::list`, which leaves them out); bringing one back puts them back in the bin. The export file still leaves the bin out, as before. Test `the_bin_goes_in_the_backup_and_comes_back_to_the_bin`. `rust` d747fd6, Build 49871681741 green.
 - To check on the Pixel: the three Home choices; a tap on a tab or result with the search keyboard up; the Move page text; Permissions.
 
 ## Before (17 Dec 2026, part B: the Pixel check)
