@@ -1624,6 +1624,22 @@ pub fn own_action(
             }
         }
         "rf_add_alert" => open_form(win, st, phone, "alert", None),
+        "rf_set_home" | "rf_set_work" => {
+            let label = if id == "rf_set_home" { "home" } else { "work" };
+            match phone.here().or_else(|| st.at()) {
+                Some((lat, lon)) => {
+                    let name = w(if label == "home" {
+                        "rf_home"
+                    } else {
+                        "rf_work"
+                    });
+                    let _ = act::save_place(&mut st.k, phone, &name, Some(label), lat, lon);
+                    say(win, &fill("rf_place_set", &[&name]), false);
+                }
+                None => phone.ask("location"),
+            }
+            show_settings(win, st, phone);
+        }
         "rf_star" if page == pages::FUELS => {
             let all = Choice::all();
             let list: Vec<Choice> = all

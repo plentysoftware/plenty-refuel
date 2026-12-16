@@ -380,6 +380,45 @@ pub struct Lists {
     pub alerts: Vec<(String, String)>,
     /// Fuel data's facts.
     pub sources: SourceFacts,
+    /// Home and Work: (its name, shown in Home Assistant), none when not set.
+    pub home: Option<(String, bool)>,
+    /// Work.
+    pub work: Option<(String, bool)>,
+}
+
+/// Map and list with Home and Work under it: where each is, and Show in Home Assistant (for Plenty Connect's
+/// sensors; off by default).
+pub fn map_and_list_with(s: &Settings, l: &Lists) -> Page {
+    let mut p = map_and_list(s);
+    let mut rows = Vec::new();
+    for (label, place, set_id, key) in [
+        ("rf_home", &l.home, "rf_set_home", "places.home_ha"),
+        ("rf_work", &l.work, "rf_set_work", "places.work_ha"),
+    ] {
+        let value = place
+            .as_ref()
+            .map(|(n, _)| n.clone())
+            .unwrap_or_else(|| w("rf_not_set"));
+        rows.push(make::action(
+            &w(label),
+            Some(&w("rf_set_place_info")),
+            set_id,
+            Some(&value),
+            false,
+        ));
+        if let Some((_, on)) = place {
+            rows.push(make::toggle(
+                &w("rf_show_in_ha"),
+                Some(&w("rf_show_in_ha_info")),
+                key,
+                *on,
+                None,
+            ));
+        }
+    }
+    p.sections
+        .push(make::section(Some(&w("rf_home_and_work")), rows));
+    p
 }
 
 fn toggle(s: &Settings, title: &str, key: &'static str, line: Option<&str>) -> Row {
@@ -664,7 +703,7 @@ pub fn own_page(id: &str, s: &Settings, l: &Lists) -> Option<Page> {
         DISCOUNTS => discounts(s, l),
         FUELS => fuels(s),
         ALERTS => alerts(s, l),
-        MAP_LIST => map_and_list(s),
+        MAP_LIST => map_and_list_with(s, l),
         TRENDS => trends(s),
         FUEL_DATA => fuel_data(s, &l.sources),
         CHARGER_MAPS => charger_maps(s),
@@ -761,6 +800,16 @@ mod tests {
         }
         assert!(own_page(ids::ABOUT, &s, &l).is_none());
         assert_eq!(cars(&s, &l).sections[0].rows.len(), 2);
+        let with_home = Lists {
+            home: Some(("Home".into(), false)),
+            ..Lists::default()
+        };
+        let p = map_and_list_with(&s, &with_home);
+        assert_eq!(
+            p.sections.last().unwrap().rows.len(),
+            3,
+            "Home, its switch, Work"
+        );
         assert!(set(&mut s, "list.radius_km", &Value::Int(10)));
         assert_eq!(s.num("list.radius_km"), 10.0);
         assert!(!set(&mut s, "plenty_theme", &Value::Int(1)));
