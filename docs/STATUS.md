@@ -13,6 +13,7 @@
   4. Plenty Connect (`refuel-connect`, Rust `server/`, PR #4): `refuel-prices`, `refuel-chargers`, Home Assistant sensors, the web page section and the Connect app's admin how-tos.
 
 ## Decisions made for Declan
+- 16 Dec night (Declan's word): QLD and SA stay as built. Keys go on the household's Plenty Connect server (recommended), or on the phone when there's no server; `SERVER_ONLY` stays empty.
 - 16 Dec: an alert's own kind is kept as `alert` (`area_under`, `station_drop`, `charging_under`), since every record's `kind` is its record kind (`alert`); the handover named both `kind`.
 - 16 Dec: Open Charge Map is CC BY 4.0 (checked), not BY-SA as the handover said; About says so.
 - 16 Dec: OpenStreetMap on a phone alone is asked per 0.5° square at most once a month (Overpass discourages app use); with Plenty Connect the server fetches it.
@@ -27,6 +28,6 @@
 - Charging networks' own feeds: none public; the page says "None yet".
 
 ## Open questions (truly new; also in the outline §11)
-1. QLD and SA say their API is server-to-server; built: a person's own token on their phone, with Plenty Connect recommended.
+1. ~~QLD and SA server-to-server~~: answered 16 Dec night, keep as built.
 2. Overpass discourages direct app use; built: server fetch, or per square once a month.
 3. QLD and SA may ask for usage numbers; Refuel keeps none.
