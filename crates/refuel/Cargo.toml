@@ -1,0 +1,17 @@
+[package]
+name = "refuel"
+description = "Plenty Refuel's engine: fuels and plugs, money in tenths of a cent, fill-up cost, worth the drive, charge time and cost, fill-ups maths, discounts, freshness labels (Victoria's yesterday, WA's tomorrow), chargers merged across sources, the fixed grid squares that keep a person's location on the phone, the NSW call budget, price history and trends, alerts and quiet hours, fill-ups CSV and the export file, every state's source with its parser, settings and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+csv = "1"
+quick-xml = "0.37"
+plenty-sync = { path = "../../plenty-core/crates/plenty-sync", default-features = false }
+
+[lints]
+workspace = true
