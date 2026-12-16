@@ -1,6 +1,20 @@
 # Plenty Refuel: status
 
-## Where it's at (16 Dec 2026, part A's second session: the app half)
+# Plenty Refuel: status
+
+## Where it's at (17 Dec 2026, part A's third session: the rest of the laptop work)
+- Branch `rust` at `5e836f0`, **Build green** (run 49823715944, debug APKs `plenty-refuel-debug`). Part A is done; part B (the Pixel) is next.
+- Built this session:
+  - **Your data** (`logic/src/data.rs`, `app/src/more.rs`): Choose what to export / bring in with ticks (Cars, Saved, Discounts, Alerts, Fill-ups, Settings) as the `PLENTYREFUEL1:` file; bringing in adds only what isn't there; Transfer between devices (Share or save a backup, Bring in from a file, Nearby and Scan open Other ways to sync); **Other apps and files:** Export fill-ups as CSV (formula guard on), Bring in fill-ups from a CSV (a car named that isn't here is added; "Added 24 fill-ups").
+  - **Backups**: Plenty Core's zip (every record with its bin state, the settings that travel), a backup a day in the app's `backups` folder (newest 7), a copy in a folder the person picks (newest 7 there), Back up now.
+  - **Plenty Connect**: join by pasting or scanning a link (first open's third button too), the sync round (`logic/src/sync.rs`) every 15 minutes and soon after each change, the status card, Disconnect this app / all apps, and Refuel's **Prices from your server** section (which states the server has; **Use the server's prices first**, on).
+  - **The server's prices** (`logic/src/server.rs`, `refresh::run_with`): with `refuel-prices` and Use the server's prices first, a refresh asks `/api/v1/refuel/sources`, then each state the server has (stations once a day with all prices, else only prices since the server's last `now`); the phone calls a state itself only when the server doesn't have it and the phone has its key. With `refuel-chargers`, the charger lists come per state from `/api/v1/refuel/chargers` and the phone asks no grid square (`refresh::chargers_with`). A server that can't be reached leaves the phone on its own keys.
+  - **Other ways to sync** (`logic/src/devices.rs`): pair with a code (show or scan), Sync now, unpair; skipped while joined to Plenty Connect.
+  - **Smaller gaps:** the car pill on Nearby opens a car picker; starred chips are held and dragged along the bar into order (Core's `ChipsWithMore` `can-arrange`, with increment and decrement for screen readers); holding a Saved card chooses it (✕ · count · Move earlier, Move later, Delete to bin); WA's tomorrow prices (once a day, saved WA stations, the main car's fuel) and fill-up reminders (after the person's usual gap) as notifications; Map's search finds a saved place, a station or a suburb or postcode on the phone; the fill-up form's When uses Plenty Core's date and time pickers.
+- Engine: 2 new tests (`find`, fill-up reminders). Logic: new tests for data, devices and the server client.
+- **Core** `refuel-core` at `a72550a` (ChipsWithMore drag, Slint only); `main` (0.28.0) is already in it. Its Check failed only on the known random `two_phones_pair_sync_and_unpair` (re-run started).
+
+## Before (16 Dec 2026, part A's second session: the app half)
 - Branch `rust` at `67883c7`, **Build green** (run 49812994251, debug APKs `plenty-refuel-debug`). Outline 1.0.0. **Engine done** (`crates/refuel`, 74 tests).
 - **Logic done** (`crates/logic`, tests green on GitHub): `phone.rs` (the `Phone` trait: secrets by plain name `sources_<state>_key`, fetch, Wi-Fi), `keep.rs` (store, `refuel-settings.json`, `refuel-app.json`, caches in `cache/`: stations, prices, chargers, history, NSW budget, `sources.json`), `act.rs` (cars, first car, stars and look-once, save/undo/bin/put back, saved stations and places, Home/Work with **Show in Home Assistant** (`ha: true`), fill-ups using once discounts), `refresh.rs` (the plan's sources asked and parsed, history, NSW budget and token, alerts once a drop with quiet hours, big changes, source problems said once, charger lists per square), `views.rs` (fuel bar, Nearby fuel and charging, pins, station, charger, calculator, Saved, Trends, Fill-ups, both widgets, bin lines), `pages.rs` (every §7 page of Refuel's own, Notifications, Home and Work), `plan::SERVER_PATH` = `/api/v1/refuel`.
 - **App** (`crates/app`, its own workspace, lib `plenty_refuel`): `ui/refuel.slint` (`RefuelWindow`: tabs Map·Nearby·Saved·Trends·Fill-ups with `ChipsWithMore`/`ChipsMenu`, `PinMap` with the floating card, `NumbersUnitsRow`, `BandChart`; station, charger, calculator and state pages; forms; first open and Step 1/2; Settings; bin; dialogs; colour; App lock), `lib.rs` (Little Joey's Settings pattern), `screens.rs`, `android.rs` (hooks: background refresh and charger lists, widgets `CheapestWidget`/`SavedWidget`, shortcuts nearby/charging/calculator, `plenty_shell::map`, location only while open, Keystore secrets).
@@ -8,12 +22,31 @@
 - **Core** `refuel-core` unchanged this session (6d9940c, contains 0.28.0); nothing needed fixing.
 - **Plenty Connect**: done by its own helper (PR #4); its endpoints are `/api/v1/refuel/…`.
 
-## Next (exactly where to start)
-1. Part B on the Pixel (see the card): install the Build's arm64 debug APK and check every screen.
-2. Not built yet in the app (Core pages show, their actions log "not here yet"): Your data's export/import (fill-ups CSV and `PLENTYREFUEL1:` are in the engine), Backups, joining Plenty Connect and its sync round, Other ways to sync. Copy Little Joey's `more.rs` (`data_action`, `connect_page`, `backups_page`, pairing) and `logic/src/{data,sync,devices}.rs`.
-3. Smaller: the car pill opens a picker (now it cycles cars), drag to reorder stars, Saved's Move earlier/later (logic has `move_place`), WA's tomorrow and fill-up reminder notifications, search a place on Map, the server client for `refuel-prices` (`plan::Step::Server`, `/api/v1/refuel`).
+## Next (exactly where to start): part B on the Pixel
+1. `gh run download 49823715944 -n plenty-refuel-debug`; install the arm64 debug APK (uninstall an older debug build first). Read the screen as text first.
+2. Check every screen (the card's list), and especially this session's new pieces:
+   - Nearby's car pill opens "Which car?" (with two cars and Switch cars on Nearby on); the radius pill still works.
+   - Hold a starred chip in the fuel bar and drag it along: the order stays after reopening (Fuels and chargers shows it too).
+   - Saved: hold a card (✕ · "1 chosen" · Move earlier, Move later, Delete to bin); tap others to add; Undo after deleting one.
+   - Add a fill-up: When's two buttons open the date and time pickers; Save keeps them.
+   - Map's search: "Home", a station's name, a suburb or postcode from the cached stations; the map moves there.
+   - Settings › Your data: Choose what to export (ticks, share sheet, a `.plentyrefuel` file), bring it back in (only what isn't there), Export fill-ups as CSV and bring it in; Transfer between devices.
+   - Backups: Back up now (share sheet), Choose folder (a folder under Download/plenty-test), the first copy there.
+   - Plenty Connect: needs a server with PR #4 (`refuel-connect`); if none, check the page unjoined and that pasting a bad link says so. Joined: status card, Prices from your server, Use the server's prices first, Sync now, Disconnect.
+   - Other ways to sync: the pair page shows a code (a second phone isn't needed to see it; closing it stops it).
+   - Notifications: WA's tomorrow and Fill-up reminders channels exist (turning Remind me to log a fill-up on turns its channel on).
+3. Fix anything found in one or two pushes, Build green, then screenshots (made-up data), STATUS, REWRITE, the release note, the card and the log.
 
 ## Decisions made for Declan
+- 17 Dec (part A, third session): the export file has no password yet; it carries no keys or caches (those never leave the phone), and Backups' zip is Plenty Core's own. Suggested: Core's password lock when Your data gains it for every app.
+- 17 Dec: Plenty Connect's "What this app sends" switches aren't shown; every Refuel record syncs (as Little Joey). The "Stays on this phone" note names the state keys, map areas and this phone's own settings.
+- 17 Dec: the server's prices are asked only while **Use the server's prices first** is on (as §8.10); with it off, the phone asks every state itself. Stations come once a day per state (then all its prices), else only what changed since the server's last answer. Trends still uses the phone's own history; the server's `area` and `history` are for a later update.
+- 17 Dec: with `refuel-chargers` and a list for the states around Home (or where Refuel was last opened), the phone asks no grid square of its own; without one, the phone's own sources as before.
+- 17 Dec: Remind me to log a fill-up reminds once the person's usual gap between fill-ups has passed (the average of the last six, between 3 and 30 days; a week until there are two), and again a gap later; turning it on also turns on Notifications › Fill-up reminders.
+- 17 Dec: WA's tomorrow prices: one notification a day (WA's date), after tomorrow's prices appear, for saved WA stations and the main car's fuel (U91 without a car), with the change from today.
+- 17 Dec: Map's search runs on the phone only (saved places, then station names, then a suburb or postcode in the stations' addresses); nothing typed is sent, and Plenty Core has no geocoder yet. Held: a street address search, suggested through Plenty Connect's maps when Find's tiles feature brings one.
+- 17 Dec: starred chips are put in order by holding one and dragging it along the bar (Core's `ChipsWithMore` `can-arrange`); a screen reader's increment and decrement move it one place.
+- 17 Dec: holding a Saved card chooses it; Move earlier and Move later move every chosen one a place, keeping their order; Delete to bin offers Undo when one was chosen.
 - 16 Dec (part A, app): secrets are kept under plain names (`sources_qld_key`, `sources_nsw_secret`, `sources_ocm_key`), as the shell's Keystore asks.
 - 16 Dec: Home and Work are set from where the phone is (Settings › Map and list › Home and Work); each has Show in Home Assistant, off by default (asked for by the Plenty Connect helper).
 - 16 Dec: the fill-up form's When is typed (`2026-12-09 07:40`) until Core's date and time pickers are wired in part B.
@@ -31,6 +64,8 @@
 ## Held (each with the suggestion being built)
 - Plenty Connect map tiles: Find's tiles feature isn't built yet; the map takes any style address, OpenFreeMap until then.
 - Charging networks' own feeds: none public; the page says "None yet".
+- Street address search on Map: no geocoder in Plenty Core; built: the phone-only search (saved places, stations, suburbs and postcodes). Suggested: Plenty Connect's maps when Find's tiles feature adds search.
+- A password on the export file: suggested with Core's lock when Your data gains it for every app.
 
 ## Open questions (truly new; also in the outline §11)
 1. ~~QLD and SA server-to-server~~: answered 16 Dec night, keep as built.
