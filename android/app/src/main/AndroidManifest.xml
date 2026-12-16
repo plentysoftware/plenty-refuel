@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- each state's prices, the charger lists, the map's tiles, and your own Plenty Connect server -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- where you are, only while Refuel is open, so Map and Nearby show what's close; never sent, never in the background -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" tools:node="remove" />
+    <!-- price alerts, big changes, WA's tomorrow prices, a source that stopped, fill-up reminders -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- never: contacts, camera, files -->
+    <uses-permission android:name="android.permission.CAMERA" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false" android:extractNativeLibs="false" android:supportsRtl="true"
+        android:appCategory="maps">
+        <!-- the Rust library plenty-shell loads when the app isn't open (refresh, alerts, widgets) -->
+        <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_refuel" />
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_refuel" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- the Cheapest nearby widget (4×2): plenty-shell's PlentyWidget -->
+        <receiver android:name="org.plentysoftware.refuel.CheapestWidget" android:exported="true" android:label="@string/rf_widget_cheapest">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/rf_widget_cheapest_info" />
+        </receiver>
+        <!-- the Saved stations widget (4×2, a list): plenty-shell's PlentyWidget with PlentyWidgetRows -->
+        <receiver android:name="org.plentysoftware.refuel.SavedWidget" android:exported="true" android:label="@string/rf_widget_saved">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/rf_widget_saved_info" />
+        </receiver>
+    </application>
+</manifest>
