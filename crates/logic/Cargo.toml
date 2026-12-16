@@ -1,6 +1,6 @@
 [package]
 name = "refuel-logic"
-description = "Plenty Refuel's app logic without screens: Settings pages as data (Fuel data and each state's page, per Declan's answer R2), and the refresh plan that decides which sources this phone asks (server first, keys present, Going online, the NSW budget, Wi-Fi only), all testable on a computer"
+description = "Plenty Refuel's app logic without screens: Settings pages as data (Fuel data and each state's page, per Declan's answer R2), and the refresh plan that decides which sources this phone asks (server first, keys present, Going online, the NSW budget, Wi-Fi only), what is kept (the store, settings, caches), the changes people make, a refresh with its alerts, and what each screen shows, all testable on a computer through the Phone trait"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -8,6 +8,13 @@ license.workspace = true
 [dependencies]
 refuel = { path = "../refuel" }
 plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dev-dependencies]
+tempfile = "3"
 
 [lints]
 workspace = true

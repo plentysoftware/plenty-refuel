@@ -3,6 +3,11 @@
 //! - [`pages`]: Refuel's own Settings pages (handover §7), with **Fuel data** as Declan's answer R2 asks: every
 //!   state, each with what it gives, how often, its limits, and the step-by-step how-to above its key box.
 //! - [`plan`]: which sources this phone asks on a refresh, and which it leaves to the household's server.
+//! - [`phone::Phone`]: everything the logic asks of the phone (the shell on Android, a fake in tests).
+//! - [`keep`]: what's kept: the store (collection `refuel`), the settings file, the app's state and the caches.
+//! - [`act`]: the changes people make, Undo and the bin.
+//! - [`refresh`]: a refresh: the sources due, the history, the NSW budget, alerts and big changes.
+//! - [`views`]: what each screen shows.
 
 #![cfg_attr(
     test,
@@ -14,13 +19,22 @@
     )
 )]
 
+pub mod act;
+pub mod keep;
 pub mod pages;
+pub mod phone;
 pub mod plan;
+pub mod refresh;
+pub mod views;
 
 /// The app colour (handover §3): ocean blue.
 pub const BAR: u32 = 0x164E7A;
 /// The accent: orange.
 pub const ACCENT: u32 = 0xFF8A3D;
+/// The app's key (Plenty Connect, backups, the Keystore key).
+pub const APP: &str = refuel::APP_KEY;
+/// The app's ID.
+pub const APP_ID: &str = refuel::APP_ID;
 /// The version.
 pub const VERSION: &str = "0.1.0";
 
@@ -31,4 +45,13 @@ pub fn w(key: &str) -> String {
     } else {
         plenty_ui::words::word(key).to_string()
     }
+}
+
+/// A word with its blanks filled (`%1$s`…).
+pub fn fill(key: &str, args: &[&str]) -> String {
+    let mut s = w(key);
+    for (i, a) in args.iter().enumerate() {
+        s = s.replace(&format!("%{}$s", i + 1), a);
+    }
+    s
 }
