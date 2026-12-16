@@ -1,0 +1,13 @@
+[package]
+name = "refuel-logic"
+description = "Plenty Refuel's app logic without screens: Settings pages as data (Fuel data and each state's page, per Declan's answer R2), and the refresh plan that decides which sources this phone asks (server first, keys present, Going online, the NSW budget, Wi-Fi only), all testable on a computer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+refuel = { path = "../refuel" }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+
+[lints]
+workspace = true
