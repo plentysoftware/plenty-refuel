@@ -34,6 +34,7 @@ plenty_ui::lock_glue!(RefuelWindow);
 
 #[cfg(target_os = "android")]
 mod android;
+mod more;
 mod screens;
 
 /// Refuel's own icons (`ui/icons`, from the design handover).
@@ -144,6 +145,56 @@ pub trait AppPhone: Phone {
     fn map_event(&self) -> Option<String> {
         None
     }
+    /// Plenty Connect's client, when the shell has one.
+    fn client(&self) -> Option<std::sync::Arc<plenty_sync::Client>> {
+        None
+    }
+    /// This phone's name (for joining).
+    fn device_name(&self) -> String {
+        "Phone".into()
+    }
+    /// Writes a backup into the folder the person picked (its address).
+    fn backup_to_folder(&self, _k: &Kept, _tree: &str) -> Result<(), String> {
+        Ok(())
+    }
+    /// Android's share sheet with files: (name, type, bytes) each.
+    fn share_files(&self, _files: &[(String, String, Vec<u8>)]) -> Result<(), String> {
+        Err(w("plenty_move_failed"))
+    }
+    /// Opens one file the person picks: its bytes.
+    fn pick_file(&self, _mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
+        then(None);
+    }
+    /// Picks a folder (kept across restarts): its address.
+    fn pick_folder(&self, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        then(None);
+    }
+    /// Scans a QR code with the camera: its text.
+    fn scan_code(&self, _prompt: &str, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        then(None);
+    }
+    /// Other ways to sync's state, for its pages.
+    fn other_sync_status(&self) -> Option<plenty_ui::settings::OtherSync> {
+        None
+    }
+    /// Pairs with another phone: shows a code (`scanned` None) or uses a scanned one; `check` asks the person to
+    /// check the six digits; `then` hears the other phone's name, or the problem in words ("" when stopped).
+    fn pair(
+        &self,
+        _scanned: Option<String>,
+        _show: Box<dyn Fn(String) + Send + Sync>,
+        _check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        _stop: std::sync::Arc<std::sync::atomic::AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, String>) + Send>,
+    ) {
+        then(Err(w("plenty_sync_no_wifi")));
+    }
+    /// A sync with the paired phones now; `then` hears the problem in words, if any.
+    fn other_sync(&self, _manual: bool, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        then(None);
+    }
+    /// Unpairs the paired phone at `row`.
+    fn unpair(&self, _row: usize) {}
 }
 
 thread_local! {
@@ -195,6 +246,15 @@ pub struct Ui {
     pub(crate) asking: String,
     /// The answer to a pending choice that isn't a setting (a pill).
     pub(crate) choosing: String,
+    /// Choose what to export or bring in: the ticks, and which ("export", "import").
+    pub(crate) parts: Vec<bool>,
+    pub(crate) parts_for: String,
+    /// Saved's cards chosen by holding (their ids).
+    pub(crate) selected: Vec<String>,
+    /// The form field a date or time picker is for, and what's being picked.
+    pub(crate) picking: Option<(usize, plenty_ui::pick::Date, plenty_ui::pick::Time)>,
+    /// What Map's search last went to.
+    pub(crate) found: String,
 }
 
 impl Ui {
@@ -220,7 +280,7 @@ impl Ui {
             licence: "GPL-3.0".into(),
             credits: pages::credits(),
             internet: true,
-            your_data: Vec::new(),
+            your_data: more::your_data(),
             lock: {
                 let l = self.lock();
                 (l.on, l.after_ms)
@@ -263,7 +323,11 @@ impl Ui {
                 .collect(),
             sources: pages::SourceFacts {
                 keys: refuel_logic::refresh::keys_here(phone),
-                server_has: Vec::new(),
+                server_has: if more::joined(phone) {
+                    self.k.asked().server_has
+                } else {
+                    Vec::new()
+                },
                 failing: self.k.asked().failing,
                 nsw_line: None,
             },
@@ -282,6 +346,14 @@ impl Ui {
         let s = &self.k.settings;
         let lists = self.lists(phone);
         self.nav.page(&self.shared, &self.ctx(phone), &|id| {
+            match id {
+                ids::CONNECT => return Some(more::connect_page(self, phone)),
+                ids::BACKUPS => return Some(more::backups_page(self, phone)),
+                _ => {}
+            }
+            if let Some(p) = more::other_sync_page(phone, id) {
+                return Some(p);
+            }
             pages::own_page(id, s, &lists)
         })
     }
@@ -361,6 +433,7 @@ pub(crate) fn card(c: &Card) -> CardData {
         tag: c.tag,
         grey: c.grey,
         label: false,
+        selected: false,
     }
 }
 
@@ -438,6 +511,11 @@ fn show_tab(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone) {
     show_bar(win, st);
     let car = st.k.current_car();
     let chosen = act::chosen(&st.k);
+    if t != tab::SAVED {
+        st.selected.clear();
+    }
+    win.set_selecting(!st.selected.is_empty());
+    win.set_select_count(fill("rf_n_chosen", &[&st.selected.len().to_string()]).into());
     match t {
         tab::MAP | tab::NEARBY => {
             win.set_tab_title(
@@ -489,7 +567,10 @@ fn show_tab(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone) {
             let mut all = Vec::new();
             for (label, cards) in views::saved(&st.k, fuel, st.at(), &search, phone.now()) {
                 all.push(label_card(&label));
-                all.extend(cards.iter().map(card));
+                all.extend(cards.iter().map(|c| CardData {
+                    selected: st.selected.contains(&c.id),
+                    ..card(c)
+                }));
             }
             win.set_cards(model(all));
             win.set_empty_line(w("rf_saved_empty").into());
@@ -594,6 +675,7 @@ fn settings_tapped(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, s: usi
             win.set_dialog(1);
         }
         Tapped::Set(key, v) => set_value(win, st, phone, &key, &v),
+        Tapped::Action(id) if more::other_sync_action(win, st, phone, &id, r) => {}
         Tapped::Action(id) => settings_action(win, st, phone, &id),
         Tapped::Colour => {
             if let plenty_ui::settings::Row::Colour {
@@ -623,6 +705,15 @@ fn set_value(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str, v
             phone.secure_screen(matches!(v, Value::Bool(true)));
         }
     } else if pages::set(&mut st.k.settings, key, v) {
+        // Remind me to log a fill-up turns its notifications on too (they're off until asked for)
+        if key == "fillups.remind" && matches!(v, Value::Bool(true)) {
+            act::set(
+                &mut st.k,
+                phone,
+                "notify.fillup_reminder",
+                serde_json::Value::Bool(true),
+            );
+        }
         let json = match v {
             Value::Bool(b) => serde_json::Value::Bool(*b),
             Value::Int(i) => serde_json::Value::from(*i),
@@ -652,7 +743,11 @@ fn settings_action(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
         "sync_now" => {
             say(win, &w("plenty_connect_syncing"), false);
             phone.run_job(jobs::SYNC, true);
+            phone.run_job(jobs::REFRESH, true);
         }
+        "paste" => more::open_link_dialog(win),
+        "scan" => more::scan_join(phone),
+        "leave" | "leave_all" => more::leave_ask(win, st, id == "leave_all"),
         "notifications" => {
             if phone.notifications_allowed() {
                 phone.open_system("notifications");
@@ -676,6 +771,7 @@ fn settings_action(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
             let _ = st.k.save();
             show_settings(win, st, phone);
         }
+        other if more::data_action(win, st, phone, other) => {}
         _ => phone.log(&format!("settings: {id} not here yet")),
     }
 }
@@ -720,6 +816,11 @@ pub fn run(win: &RefuelWindow, phone: Rc<dyn AppPhone>) {
         period: 1,
         asking: String::new(),
         choosing: String::new(),
+        parts: Vec::new(),
+        parts_for: String::new(),
+        selected: Vec::new(),
+        picking: None,
+        found: String::new(),
     }));
     words(win);
     win.set_tabs(tabs());
@@ -744,8 +845,12 @@ pub fn run(win: &RefuelWindow, phone: Rc<dyn AppPhone>) {
         }
         refresh(win, &mut s, phone.as_ref());
     }
-    // a refresh soon after opening, then on the person's schedule
+    // a refresh soon after opening, then on the person's schedule; Plenty Connect's sync every 15 minutes once joined
     phone.run_job(jobs::REFRESH, true);
+    if more::joined(phone.as_ref()) {
+        phone.every(jobs::SYNC, 15);
+        phone.run_job(jobs::SYNC, true);
+    }
     {
         let s = st.borrow();
         let every =
@@ -867,6 +972,14 @@ fn words(win: &RefuelWindow) {
     win.set_bin_nothing(w("plenty_bin_nothing").into());
     win.set_bin_empty_label(w("plenty_bin_empty").into());
     win.set_bin_restore(w("plenty_bin_restore").into());
+    win.set_w_move_earlier(w("rf_move_earlier").into());
+    win.set_w_move_later(w("rf_move_later").into());
+    win.set_w_delete(w("rf_delete_to_bin").into());
+    win.set_w_stop_selecting(w("rf_stop_selecting").into());
+    win.set_w_cancel(w("cancel").into());
+    win.set_w_close(w("rf_close").into());
+    win.set_pick_date_title(w("rf_pick_date").into());
+    win.set_pick_time_title(w("rf_pick_time").into());
 }
 
 fn wire(win: &RefuelWindow, st: &St, phone: &Rc<dyn AppPhone>) {
@@ -897,7 +1010,10 @@ fn wire(win: &RefuelWindow, st: &St, phone: &Rc<dyn AppPhone>) {
     on!(on_settings_opened, |win, st, phone| {
         open_settings(&win, st, phone, "");
     });
-    on!(on_searched, |win, st, phone, _t: SharedString| {
+    on!(on_searched, |win, st, phone, t: SharedString| {
+        if win.get_tab() == tab::MAP {
+            screens::map_search(&win, st, phone, &t);
+        }
         show_tab(&win, st, phone);
     });
     on!(on_bar_chosen, |win, st, phone, id: SharedString| {
@@ -930,8 +1046,7 @@ fn wire(win: &RefuelWindow, st: &St, phone: &Rc<dyn AppPhone>) {
         screens::card_tapped(&win, st, phone, &id);
     });
     on!(on_card_held, |win, st, phone, id: SharedString| {
-        let _ = phone;
-        screens::card_held(&win, st, &id);
+        screens::card_held(&win, st, phone, &id);
     });
     on!(on_empty_tapped, |win, st, phone| {
         screens::empty_tapped(&win, st, phone);
@@ -966,16 +1081,60 @@ fn wire(win: &RefuelWindow, st: &St, phone: &Rc<dyn AppPhone>) {
     });
     on!(on_fo_join, |win, st, phone| {
         let _ = (st, phone);
-        win.set_link_title(w("rf_join_connect").into());
-        win.set_link_hint(w("plenty_connect_paste").into());
-        win.set_link_text(SharedString::new());
-        win.set_link_problem(SharedString::new());
-        win.set_dialog(8);
+        more::open_link_dialog(&win);
     });
-    on!(on_link_done, |win, st, phone, _text: SharedString| {
-        let _ = st;
-        phone.log("join: a link was pasted");
-        win.set_link_problem(w("rf_join_later").into());
+    on!(on_link_done, |win, st, phone, text: SharedString| {
+        more::link_done(&win, st, phone, &text);
+    });
+    on!(on_qr_closed, |win, st, phone| {
+        let _ = (win, st, phone);
+        more::code_closed();
+    });
+    on!(on_pt_toggled, |win, st, phone, i: i32, on: bool| {
+        let _ = (win, phone);
+        more::parts_toggled(st, i.max(0) as usize, on);
+    });
+    on!(on_pt_done, |win, st, phone| {
+        more::parts_done(&win, st, phone);
+    });
+    on!(on_bar_arranged, |win,
+                          st,
+                          phone,
+                          id: SharedString,
+                          by: i32| {
+        for _ in 0..by.unsigned_abs().min(8) {
+            act::move_star(&mut st.k, &id, by < 0);
+        }
+        phone.run_job(jobs::SYNC, true);
+        show_bar(&win, st);
+    });
+    on!(on_sel_close, |win, st, phone| {
+        screens::select_close(&win, st, phone);
+    });
+    on!(on_sel_move, |win, st, phone, earlier: bool| {
+        screens::select_move(&win, st, phone, earlier);
+    });
+    on!(on_sel_delete, |win, st, phone| {
+        screens::select_delete(&win, st, phone);
+    });
+    on!(on_fm_pick, |win, st, phone, i: i32, time: bool| {
+        screens::pick_open(&win, st, phone, i.max(0) as usize, time);
+    });
+    on!(on_dp_stepped, |win, st, phone, part: i32, by: i32| {
+        let _ = phone;
+        screens::pick_step(&win, st, false, part, by);
+    });
+    on!(on_tp_stepped, |win, st, phone, part: i32, by: i32| {
+        let _ = phone;
+        screens::pick_step(&win, st, true, part, by);
+    });
+    on!(on_tp_half, |win, st, phone, pm: bool| {
+        let _ = phone;
+        screens::pick_half(&win, st, pm);
+    });
+    on!(on_pick_done, |win, st, phone, yes: bool| {
+        let _ = phone;
+        screens::pick_done(&win, st, yes);
     });
     on!(on_fo_privacy, |win, st, phone| {
         let _ = (win, st);

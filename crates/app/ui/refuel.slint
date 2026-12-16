@@ -2,15 +2,15 @@
 // charger, the charge calculator, first open and its two steps, the forms, a state's key page, Settings and the bin.
 // Made of plenty-ui pieces only (the shared map, ChipsWithMore, NumbersUnitsRow, BandChart); the app's own layouts
 // are its station cards.
-import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, SettingsPage, SettingsList, FirstOpen, RecycleBin, BinItem, Dialog, Choice, Message, BottomBar, Tab, Button, IconButton, Chip, TopBar, Card, MainAction, TextBox, Segmented, ChoiceCard, Row, SectionTitle, ColourPicker, LockScreen, PlentySlider, SwitchRow, MoreChip, ChipsWithMore, ChipsMenu, NumberItem, NumbersUnitsRow, BandChart, PinMap } from "@plenty/plenty.slint";
+import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, SettingsPage, SettingsList, FirstOpen, RecycleBin, BinItem, Dialog, Choice, Message, BottomBar, Tab, Button, IconButton, Chip, TopBar, Card, MainAction, TextBox, Segmented, ChoiceCard, Row, SectionTitle, ColourPicker, LockScreen, PlentySlider, SwitchRow, MoreChip, ChipsWithMore, ChipsMenu, NumberItem, NumbersUnitsRow, BandChart, PinMap, SelectBar, BarAction, DatePicker, TimePicker, QrCode } from "@plenty/plenty.slint";
 import { ScrollView } from "std-widgets.slint";
 export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, Tab, MoreChip, NumberItem }
 
 // One station or charger card (§5.4, §5.6, §5.11), or a line of a detail screen.
-export struct CardData { id: string, initial: string, name: string, line2: string, line3: string, big: string, small: string, struck: bool, tag: int, grey: bool, label: bool }
+export struct CardData { id: string, initial: string, name: string, line2: string, line3: string, big: string, small: string, struck: bool, tag: int, grey: bool, label: bool, selected: bool }
 // A row of a page: 0 label, 1 row, 2 note, 3 big number card, 4 main button, 5 link, 6 price row, 7 a step.
 export struct PageItem { kind: int, id: string, title: string, line: string, value: string, chosen: bool }
-// A form field: 0 text, 1 number, 2 chips, 3 switch, 4 note, 5 segmented.
+// A form field: 0 text, 1 number, 2 chips, 3 switch, 4 note, 5 segmented, 6 a date and a time (options: their words).
 export struct FormField { kind: int, key: string, label: string, value: string, hint: string, options: [string], chosen: int }
 
 // A station's or charger's card: initial, name, two lines, the price (or kW) on the right with its tag.
@@ -23,8 +23,12 @@ component StationCard inherits Rectangle {
     property <bool> was-held;
     min-height: max(76px, PlentyTheme.touch);
     border-radius: 14px * PlentyTheme.corner;
-    background: PlentyTheme.card;
+    background: root.c.selected ? PlentyTheme.accent.with-alpha(0.22) : PlentyTheme.card;
+    border-width: root.c.selected ? 2px : 0px;
+    border-color: PlentyTheme.accent;
     accessible-role: button;
+    accessible-checkable: root.c.selected;
+    accessible-checked: root.c.selected;
     accessible-label: root.c.name + ", " + root.c.big + " " + root.c.small + ", " + root.c.line2 + ", " + root.c.line3 + (root.c.tag == 1 ? ", " + root.cheapest-word : root.c.tag == 2 ? ", " + root.closest-word : "");
     accessible-action-default => { root.clicked(); }
     accessible-action-expand => { root.held(); }
@@ -165,6 +169,17 @@ export component RefuelWindow inherits PlentyWindow {
     callback menu-look(string);
     callback menu-star(string);
     callback menu-closed();
+    callback bar-arranged(string, int);
+    // choosing on Saved (§5.11): ✕ · count · Delete to bin, Move earlier, Move later
+    in property <bool> selecting;
+    in property <string> select-count;
+    in property <string> w-move-earlier: "Move earlier";
+    in property <string> w-move-later: "Move later";
+    in property <string> w-delete: "Delete to bin";
+    in property <string> w-stop-selecting: "Stop choosing";
+    callback sel-close();
+    callback sel-move(bool);
+    callback sel-delete();
     in property <[string]> pills;
     in property <int> pill-chosen: -1;
     callback pill-tapped(int);
@@ -279,6 +294,36 @@ export component RefuelWindow inherits PlentyWindow {
     callback fm-switch(int, bool);
     callback fm-save();
     callback form-back();
+    callback fm-pick(int, bool);
+    // the date and time pickers (Plenty Core's)
+    in property <string> pick-date-title: "Date";
+    in property <string> pick-time-title: "Time";
+    in property <string> dp-day;
+    in property <string> dp-month;
+    in property <string> dp-year;
+    in property <string> dp-words;
+    in property <[int]> dp-order: [0, 1, 2];
+    in property <string> tp-hour;
+    in property <string> tp-minute;
+    in property <bool> tp-h24;
+    in property <bool> tp-pm;
+    in property <string> tp-words;
+    callback dp-stepped(int, int);
+    callback tp-stepped(int, int);
+    callback tp-half(bool);
+    callback pick-done(bool);
+    // pairing with another phone: its code
+    in property <string> qr-title;
+    in property <image> qr-code;
+    in property <string> qr-hint;
+    callback qr-closed();
+    // Choose what to export or bring in: the parts with ticks
+    in property <string> pt-title;
+    in property <string> pt-main;
+    in property <[string]> pt-labels;
+    in-out property <[bool]> pt-on;
+    callback pt-toggled(int, bool);
+    callback pt-done();
     // a question (Save your changes?, delete)
     in property <string> ask-title;
     in property <string> ask-text;
@@ -332,7 +377,15 @@ export component RefuelWindow inherits PlentyWindow {
 
     // ================================================================ the tabs
     if root.screen == 0: VerticalLayout {
-        TopBar {
+        if root.selecting && root.tab == 2: SelectBar {
+            count: root.select-count;
+            close-label: root.w-stop-selecting;
+            close => { root.sel-close(); }
+            BarAction { label: root.w-move-earlier; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/up.svg"); has-icon: true; clicked => { root.sel-move(true); } }
+            BarAction { label: root.w-move-later; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/down.svg"); has-icon: true; clicked => { root.sel-move(false); } }
+            BarAction { label: root.w-delete; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/bin.svg"); has-icon: true; clicked => { root.sel-delete(); } }
+        }
+        if !(root.selecting && root.tab == 2): TopBar {
             title: root.tab-title;
             searchable: true;
             search-hint: root.search-hint;
@@ -351,8 +404,10 @@ export component RefuelWindow inherits PlentyWindow {
                 ChipsWithMore {
                     bar: root.bar;
                     more-label: root.more-label;
+                    can-arrange: true;
                     chosen(id) => { root.bar-chosen(id); }
                     more => { root.bar-more(); }
+                    arranged(id, by) => { root.bar-arranged(id, by); }
                 }
             }
         }
@@ -567,6 +622,12 @@ export component RefuelWindow inherits PlentyWindow {
                     if f.kind == 3: SwitchRow { label: f.label; on: f.value == "on"; toggled(on) => { root.fm-switch(i, on); } }
                     if f.kind == 4: Text { text: f.label; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
                     if f.kind == 5: Segmented { options: f.options; chosen: f.chosen; picked(j) => { root.fm-chip(i, j); } }
+                    if f.kind == 6: Text { text: f.label; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 600; }
+                    if f.kind == 6: HorizontalLayout {
+                        spacing: 8px;
+                        Button { label: f.options[0]; tonal: true; clicked => { root.fm-pick(i, false); } }
+                        Button { label: f.options[1]; tonal: true; clicked => { root.fm-pick(i, true); } }
+                    }
                 }
                 if root.fm-problem != "": Text { text: root.fm-problem; color: PlentyTheme.danger; font-size: 0.929rem; wrap: word-wrap; }
             }
@@ -623,6 +684,50 @@ export component RefuelWindow inherits PlentyWindow {
         cancel-label: root.w-cancel;
         TextBox { label: root.link-hint; text <=> root.link-text; problem: root.link-problem; }
         main => { root.link-done(root.link-text); }
+        cancel => { root.dialog = 0; }
+    }
+    if root.dialog == 12: Dialog {
+        title: root.qr-title;
+        main-label: root.w-close;
+        cancel-label: "";
+        HorizontalLayout { alignment: center; QrCode { code: root.qr-code; label: root.qr-title; } }
+        Text { text: root.qr-hint; color: PlentyTheme.text; font-size: 1rem; wrap: word-wrap; }
+        main => { root.dialog = 0; root.qr-closed(); }
+        cancel => { root.dialog = 0; root.qr-closed(); }
+    }
+    if root.dialog == 13: DatePicker {
+        title: root.pick-date-title;
+        main-label: root.w-use;
+        cancel-label: root.w-cancel;
+        day-text: root.dp-day;
+        month-text: root.dp-month;
+        year-text: root.dp-year;
+        words: root.dp-words;
+        order: root.dp-order;
+        stepped(p, by) => { root.dp-stepped(p, by); }
+        main => { root.dialog = 0; root.pick-done(true); }
+        cancel => { root.dialog = 0; root.pick-done(false); }
+    }
+    if root.dialog == 14: TimePicker {
+        title: root.pick-time-title;
+        main-label: root.w-use;
+        cancel-label: root.w-cancel;
+        hour-text: root.tp-hour;
+        minute-text: root.tp-minute;
+        h24: root.tp-h24;
+        pm: root.tp-pm;
+        words: root.tp-words;
+        stepped(p, by) => { root.tp-stepped(p, by); }
+        half(pm) => { root.tp-half(pm); }
+        main => { root.dialog = 0; root.pick-done(true); }
+        cancel => { root.dialog = 0; root.pick-done(false); }
+    }
+    if root.dialog == 19: Dialog {
+        title: root.pt-title;
+        main-label: root.pt-main;
+        cancel-label: root.w-cancel;
+        for l[i] in root.pt-labels: SwitchRow { label: l; on: root.pt-on[i]; toggled(on) => { root.pt-toggled(i, on); } }
+        main => { root.dialog = 0; root.pt-done(); }
         cancel => { root.dialog = 0; }
     }
     if root.dialog == 9: Dialog {
