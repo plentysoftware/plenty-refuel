@@ -30,7 +30,7 @@ pub trait Phone {
     fn seed(&self) -> u64;
     /// Where the app keeps its store, settings and caches.
     fn data_dir(&self) -> Option<PathBuf>;
-    /// A secret from the phone's Keystore (`sources.qld.key`, `sources.nsw.secret`, `sources.ocm.key`), or "".
+    /// A secret from the phone's Keystore (`sources_qld_key`, `sources_nsw_secret`, `sources_ocm_key`), or "".
     fn secret(&self, _name: &str) -> String {
         String::new()
     }
@@ -61,9 +61,9 @@ pub fn tz(phone: &dyn Phone) -> jiff::tz::TimeZone {
     jiff::tz::TimeZone::get(&phone.zone()).unwrap_or(jiff::tz::TimeZone::UTC)
 }
 
-/// The Keystore name of a source's key (`sources.qld.key`) or of NSW's secret (`sources.nsw.secret`).
+/// The Keystore name of a source's key (`sources_qld_key`) or of NSW's secret (`sources_nsw_secret`): plain names, as the shell asks.
 pub fn key_name(source: &str, field: &str) -> String {
-    format!("sources.{source}.{field}")
+    format!("sources_{source}_{field}")
 }
 
 /// The background jobs.
