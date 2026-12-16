@@ -418,6 +418,12 @@
     "rf_within_of_home": "Within %1$s km of Home",
     "rf_within_of_work": "Within %1$s km of Work",
     "rf_your_car": "Your car",
-    "rf_your_fuel": "Your fuel"
+    "rf_your_fuel": "Your fuel",
+    "rf_home_and_work": "Home and Work",
+    "rf_not_set": "Not set",
+    "rf_set_place_info": "Tap to set it to where you are now. It stays on your phones and your server, never sent anywhere else.",
+    "rf_show_in_ha": "Show in Home Assistant",
+    "rf_show_in_ha_info": "Your Plenty Connect server shows the cheapest fuel near here as a Home Assistant sensor.",
+    "rf_place_set": "%1$s is set to where you are now."
   }
 }

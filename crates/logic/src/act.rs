@@ -336,6 +336,30 @@ pub fn set(k: &mut Kept, phone: &dyn Phone, key: &str, v: Value) {
     changed(k, phone);
 }
 
+/// Whether the Home or Work place (`label`) shows in Home Assistant (`ha: true` on its record; off by default).
+pub fn ha(k: &Kept, label: &str) -> bool {
+    k.labelled(label)
+        .and_then(|p| p.extra.get("ha").and_then(Value::as_bool))
+        .unwrap_or(false)
+}
+
+/// Settings' Show in Home Assistant switch on Home or Work: sets `ha` on that place's record (Plenty Connect's Home
+/// Assistant sensors read it). False when the place isn't set yet.
+pub fn set_ha(k: &mut Kept, phone: &dyn Phone, label: &str, on: bool) -> bool {
+    let Some(mut p) = k.labelled(label) else {
+        return false;
+    };
+    let id = p.id.clone();
+    if on {
+        p.extra.insert("ha".into(), Value::Bool(true));
+    } else {
+        p.extra.remove("ha");
+    }
+    let ok = k.put(&id, &Record::Place(p), phone.now()).is_ok();
+    changed(k, phone);
+    ok
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -410,6 +434,14 @@ mod tests {
         let home = save_place(&mut k, &p, "Home", Some("home"), -19.3, 146.8).unwrap();
         let again = save_place(&mut k, &p, "Home", Some("home"), -19.31, 146.8).unwrap();
         assert_eq!(home, again);
+        assert!(!ha(&k, "home"));
+        assert!(set_ha(&mut k, &p, "home", true));
+        assert!(ha(&k, "home"));
+        assert_eq!(
+            k.record(&home).map(|r| r.to_value()["ha"].clone()),
+            Some(json!(true))
+        );
+        assert!(!set_ha(&mut k, &p, "work", true));
         move_place(&mut k, &p, &home, true);
         assert_eq!(k.places()[0].id, home);
         undo(&mut k, &p, &home);

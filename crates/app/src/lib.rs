@@ -267,6 +267,14 @@ impl Ui {
                 failing: self.k.asked().failing,
                 nsw_line: None,
             },
+            home: self
+                .k
+                .labelled("home")
+                .map(|p| (p.name, act::ha(&self.k, "home"))),
+            work: self
+                .k
+                .labelled("work")
+                .map(|p| (p.name, act::ha(&self.k, "work"))),
         }
     }
 
@@ -604,7 +612,12 @@ fn settings_tapped(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, s: usi
 }
 
 fn set_value(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str, v: &Value) {
-    if st.shared.set(key, v) {
+    if let Some(label) = key
+        .strip_prefix("places.")
+        .and_then(|k| k.strip_suffix("_ha"))
+    {
+        act::set_ha(&mut st.k, phone, label, matches!(v, Value::Bool(true)));
+    } else if st.shared.set(key, v) {
         st.keep_prefs(None);
         if key == "plenty_secure_screen" {
             phone.secure_screen(matches!(v, Value::Bool(true)));

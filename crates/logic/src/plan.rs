@@ -41,6 +41,9 @@ pub enum Step {
     Source(String),
 }
 
+/// Where Plenty Connect's Refuel endpoints live on the household's server (`/api/v1/refuel/sources`, `…/prices`…).
+pub const SERVER_PATH: &str = "/api/v1/refuel";
+
 const DAY: i64 = 24 * 60 * 60_000;
 
 /// Works out the refresh's steps.
