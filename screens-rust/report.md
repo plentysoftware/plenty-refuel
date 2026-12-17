@@ -34,55 +34,54 @@
 - `015.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby
   - Send to a device nearby: opened Other ways to sync
   - From a file: opened another app or Android's own screen
-- `016.png` normal: Settings › Your data › Transfer between devices › Scan another device's code
-  - Scan another device's code: opened Other ways to sync
+  - Scan another device's code: did nothing on screen
   - Export fill-ups as CSV: opened another app or Android's own screen
   - Bring in fill-ups from a CSV: opened another app or Android's own screen
-- `017.png` normal: Settings › Your data › What's stored (over the page)
+- `016.png` normal: Settings › Your data › What's stored (over the page)
   - What's stored: changed the page
-- `018.png` normal: Settings › Backups
+- `017.png` normal: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
   - Back up now, 2 minutes ago: opened another app or Android's own screen
-- `019.png` normal: Settings › Recycle bin
+- `018.png` normal: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `020.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
+- `019.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `021.png` normal: Settings › Your cars
+- `020.png` normal: Settings › Your cars
   - Your cars: opened Your cars
-- `022.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L
+- `021.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L
   - Hatchback, Main car. Petrol · U91 · 50 L: opened Hatchback
-- `023.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Petrol (switched)
+- `022.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Petrol (switched)
   - Petrol: switched (no change shown), then back
-- `024.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Diesel (switched)
+- `023.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Diesel (switched)
   - Diesel: switched on, then back
-- `025.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › LPG (switched)
+- `024.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › LPG (switched)
   - LPG: switched on, then back
-- `026.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Electric (switched)
+- `025.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Electric (switched)
   - Electric: switched on, then back
-- `027.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Plug-in hybrid (switched)
+- `026.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Plug-in hybrid (switched)
   - Plug-in hybrid: switched on, then back
-- `028.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U91 (switched)
+- `027.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U91 (switched)
   - U91: switched (no change shown), then back
-- `029.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
+- `028.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
   - Save: closed Hatchback, back to Your cars
-- `030.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91
+- `029.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91
   - Hatchback, Main car. Plug-in hybrid · U91: opened Hatchback
-- `031.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › U95 (switched)
+- `030.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › U95 (switched)
   - U95: switched on, then back
-- `032.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › U98 (switched)
+- `031.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › U98 (switched)
   - U98: switched on, then back
-- `033.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › E10 (switched)
+- `032.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › E10 (switched)
   - E10: switched on, then back
-- `034.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › E85 (switched)
+- `033.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › E85 (switched)
   - E85: switched on, then back
-- `035.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › Premium diesel (switched)
+- `034.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › Premium diesel (switched)
   - Premium diesel: switched on, then back
-- `036.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › Type 2 (switched)
-  - Type 2: switched (no change shown), then back
-- `037.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › CCS2 (switched)
+- `035.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › Type 2 (switched)
+  - Type 2: switched on, then back
+- `036.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › CCS2 (switched)
   - CCS2: switched on, then back
-- `038.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › CHAdeMO (switched)
+- `037.png` normal: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › CHAdeMO (switched)
   - CHAdeMO: switched on, then back
   - (came back to Hatchback, not Your cars)
   - (came back to Your cars, not Settings)

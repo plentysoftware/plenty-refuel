@@ -3,138 +3,131 @@
 - commit: a36ca7f4ec97cdb825d184426a1af39718c1a7a3
 - ref: rust
 - run: https://github.com/plentysoftware/plenty-refuel/actions/runs/50003518072
-- time: 2026-12-17T07:48:04Z
+- time: 2026-12-17T08:15:07Z
 
 ## Errors
 ```
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-A problem occurred configuring root project 'plenty-refuel'.
-> Could not resolve all artifacts for configuration 'classpath'.
-   > Could not find org.jetbrains.kotlin:kotlin-stdlib:2.4.10.
-     Searched in the following locations:
 ```
 ## End of the log
 ```
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom
-       - https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom
-       - https://plugins.gradle.org/m2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:bundletool:1.18.3
-   > Could not find com.google.dagger:dagger:2.28.3.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/com/google/dagger/dagger/2.28.3/dagger-2.28.3.pom
-       - https://repo.maven.apache.org/maven2/com/google/dagger/dagger/2.28.3/dagger-2.28.3.pom
-       - https://plugins.gradle.org/m2/com/google/dagger/dagger/2.28.3/dagger-2.28.3.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:bundletool:1.18.3
-   > Could not find org.bitbucket.b_c:jose4j:0.9.5.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/org/bitbucket/b_c/jose4j/0.9.5/jose4j-0.9.5.pom
-       - https://repo.maven.apache.org/maven2/org/bitbucket/b_c/jose4j/0.9.5/jose4j-0.9.5.pom
-       - https://plugins.gradle.org/m2/org/bitbucket/b_c/jose4j/0.9.5/jose4j-0.9.5.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:bundletool:1.18.3
-   > Could not find org.slf4j:slf4j-api:1.7.30.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.pom
-       - https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.pom
-       - https://plugins.gradle.org/m2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:bundletool:1.18.3
-   > Could not find com.google.guava:guava:33.4.0-jre.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/com/google/guava/guava/33.4.0-jre/guava-33.4.0-jre.pom
-       - https://repo.maven.apache.org/maven2/com/google/guava/guava/33.4.0-jre/guava-33.4.0-jre.pom
-       - https://plugins.gradle.org/m2/com/google/guava/guava/33.4.0-jre/guava-33.4.0-jre.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.analytics-library:crash:32.5.1
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:builder:9.5.1 > com.android.tools.analytics-library:tracker:32.5.1
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.analytics-library:shared:32.5.1
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.lint:lint-typedef-remover:32.5.1
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > androidx.databinding:databinding-compiler-common:9.5.1
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools:sdklib:32.5.1 > com.android.tools:common:32.5.1
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:builder:9.5.1 > com.android.tools.build:apkzlib:9.5.1
-   > Could not find org.apache.httpcomponents:httpclient:4.5.14.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.pom
-       - https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.pom
-       - https://plugins.gradle.org/m2/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.analytics-library:crash:32.5.1
-   > Could not find net.java.dev.jna:jna-platform:5.6.0.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/net/java/dev/jna/jna-platform/5.6.0/jna-platform-5.6.0.pom
-       - https://repo.maven.apache.org/maven2/net/java/dev/jna/jna-platform/5.6.0/jna-platform-5.6.0.pom
-       - https://plugins.gradle.org/m2/net/java/dev/jna/jna-platform/5.6.0/jna-platform-5.6.0.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.analytics-library:shared:32.5.1
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools:sdklib:32.5.1 > com.android.tools:common:32.5.1
-   > Could not find com.googlecode.juniversalchardet:juniversalchardet:1.0.3.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/com/googlecode/juniversalchardet/juniversalchardet/1.0.3/juniversalchardet-1.0.3.pom
-       - https://repo.maven.apache.org/maven2/com/googlecode/juniversalchardet/juniversalchardet/1.0.3/juniversalchardet-1.0.3.pom
-       - https://plugins.gradle.org/m2/com/googlecode/juniversalchardet/juniversalchardet/1.0.3/juniversalchardet-1.0.3.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > androidx.databinding:databinding-compiler-common:9.5.1
-   > Could not find org.ow2.asm:asm:9.9.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom
-       - https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom
-       - https://plugins.gradle.org/m2/org/ow2/asm/asm/9.9/asm-9.9.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10
-   > Could not find org.ow2.asm:asm-util:9.9.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/org/ow2/asm/asm-util/9.9/asm-util-9.9.pom
-       - https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.9/asm-util-9.9.pom
-       - https://plugins.gradle.org/m2/org/ow2/asm/asm-util/9.9/asm-util-9.9.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10
-   > Could not find org.ow2.asm:asm-commons:9.9.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.pom
-       - https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.pom
-       - https://plugins.gradle.org/m2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10
-   > Could not find org.jdom:jdom2:2.0.6.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/org/jdom/jdom2/2.0.6/jdom2-2.0.6.pom
-       - https://repo.maven.apache.org/maven2/org/jdom/jdom2/2.0.6/jdom2-2.0.6.pom
-       - https://plugins.gradle.org/m2/org/jdom/jdom2/2.0.6/jdom2-2.0.6.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10
-   > Could not find org.jetbrains.kotlin:kotlin-stdlib:2.4.10.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.10/kotlin-stdlib-2.4.10.pom
-       - https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.10/kotlin-stdlib-2.4.10.pom
-       - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/2.4.10/kotlin-stdlib-2.4.10.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10
-   > Could not find com.google.code.gson:gson:2.11.0.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom
-       - https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom
-       - https://plugins.gradle.org/m2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10
-   > Could not find com.google.code.findbugs:jsr305:3.0.2.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom
-       - https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom
-       - https://plugins.gradle.org/m2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom
-     Required by:
-         buildscript of root project 'plenty-refuel' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:builder:9.5.1 > com.android.tools.build:apkzlib:9.5.1
 
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
+> Task :shell-map:compileDebugKotlin NO-SOURCE
+> Task :shell:bundleLibCompileToJarDebug
+> Task :shell-map:compileDebugJavaWithJavac
+> Task :shell-map:generateDebugAssets UP-TO-DATE
+> Task :shell-map:bundleLibCompileToJarDebug
+> Task :shell-map:mergeDebugAssets
+> Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:compileDebugJavaWithJavac
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:compressDebugJavaRes NO-SOURCE
+> Task :shell:compressDebugJavaRes NO-SOURCE
+> Task :shell-map:compressDebugJavaRes NO-SOURCE
+> Task :app:mergeDebugJavaResource
+> Task :app:desugarDebugFileDependencies
+> Task :shell-map:bundleLibRuntimeToDirDebug
+> Task :shell:writeDebugAarMetadata
+> Task :app:checkDebugDuplicateClasses
+> Task :shell-map:writeDebugAarMetadata
+> Task :shell:bundleLibRuntimeToDirDebug
+> Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :shell:extractDeepLinksDebug
+> Task :app:mergeExtDexDebug
 
-BUILD FAILED in 17s
+> Task :shell:processDebugManifest
+/home/runner/work/plenty-refuel/plenty-refuel/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
+	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
+
+> Task :shell-map:extractDeepLinksDebug
+> Task :shell-map:processDebugManifest
+> Task :app:mergeDebugResources
+> Task :app:mergeLibDexDebug
+
+> Task :app:processDebugMainManifest
+/home/runner/work/plenty-refuel/plenty-refuel/android/app/src/main/AndroidManifest.xml:23:37-70 Warning:
+	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
+The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
+/home/runner/work/plenty-refuel/plenty-refuel/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.ACCESS_BACKGROUND_LOCATION was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/plenty-refuel/plenty-refuel/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.READ_CONTACTS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/plenty-refuel/plenty-refuel/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.READ_EXTERNAL_STORAGE was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/plenty-refuel/plenty-refuel/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+
+> Task :app:processDebugManifest
+> Task :shell:mapDebugSourceSetPaths
+> Task :shell-map:mapDebugSourceSetPaths
+> Task :app:processDebugManifestForPackage
+> Task :shell:compileDebugLibraryResources
+> Task :shell-map:compileDebugLibraryResources
+> Task :app:mergeDebugJniLibFolders
+> Task :shell:mergeDebugJniLibFolders
+> Task :shell:mergeDebugNativeLibs NO-SOURCE
+> Task :shell-map:mergeDebugJniLibFolders
+> Task :shell:copyDebugJniLibsProjectOnly
+> Task :shell-map:mergeDebugNativeLibs NO-SOURCE
+> Task :shell-map:copyDebugJniLibsProjectOnly
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :shell:checkDebugAarMetadata
+> Task :shell:copyDebugJniLibsProjectAndLocalJars
+> Task :app:mergeDebugNativeLibs
+> Task :shell:extractDebugAnnotations
+> Task :shell:extractDeepLinksForAarDebug
+> Task :shell:mergeDebugGeneratedProguardFiles
+> Task :shell:mergeDebugConsumerProguardFiles
+> Task :shell:prepareDebugArtProfile
+> Task :shell:prepareLintJarForPublish
+> Task :shell:mergeDebugJavaResource
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libmaplibre.so, libplenty_refuel.so. Run with --info option to learn more.
+
+> Task :shell-map:checkDebugAarMetadata
+> Task :shell:syncDebugLibJars
+> Task :shell:bundleDebugAar
+> Task :shell:assembleDebug
+> Task :shell-map:stripDebugDebugSymbols NO-SOURCE
+> Task :shell-map:extractDebugAnnotations
+> Task :shell-map:extractDeepLinksForAarDebug
+> Task :shell-map:mergeDebugGeneratedProguardFiles
+> Task :shell-map:mergeDebugConsumerProguardFiles
+> Task :shell-map:prepareDebugArtProfile
+> Task :shell-map:prepareLintJarForPublish
+> Task :shell-map:copyDebugJniLibsProjectAndLocalJars
+> Task :shell-map:mergeDebugJavaResource
+> Task :shell-map:syncDebugLibJars
+> Task :shell-map:bundleDebugAar
+> Task :shell-map:assembleDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797494219640.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-refuel/plenty-refuel/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 54s
+91 actionable tasks: 91 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+made-up person seeded and screenshots allowed (files/rust: 2 files)
+37 screenshots, 1 problems: out/report.md
 ```
