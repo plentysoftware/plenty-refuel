@@ -1,15 +1,16 @@
-# screens-rust-large-text: failure
+# screens-rust-large-text: cancelled
 
-- commit: 1d68f4971bbd6725b443573201578ab612fb7904
+- commit: 3b0c9a68e995402b611c97977ba22f3772a164f3
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-refuel/actions/runs/49990159845
-- time: 2026-12-17T06:35:57Z
+- run: https://github.com/plentysoftware/plenty-refuel/actions/runs/50001458721
+- time: 2026-12-17T07:45:13Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+Note: Recompile with -Xlint:deprecation for details.
 
 > Task :shell-map:compileDebugKotlin NO-SOURCE
 > Task :shell:bundleLibCompileToJarDebug
@@ -29,26 +30,24 @@
 > Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
 > Task :shell-map:bundleLibRuntimeToDirDebug
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:mergeExtDexDebug
 > Task :shell:writeDebugAarMetadata
+> Task :shell:bundleLibRuntimeToDirDebug
 > Task :shell-map:writeDebugAarMetadata
-> Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
-> Task :app:mergeDebugResources
-> Task :shell-map:extractDeepLinksDebug
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-refuel/plenty-refuel/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
 
+> Task :shell-map:extractDeepLinksDebug
+> Task :app:mergeDebugResources
 > Task :shell-map:processDebugManifest
 > Task :shell:mapDebugSourceSetPaths
-> Task :app:mergeLibDexDebug
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-refuel/plenty-refuel/android/app/src/main/AndroidManifest.xml:23:37-70 Warning:
@@ -64,10 +63,11 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
 > Task :shell-map:mapDebugSourceSetPaths
 > Task :shell:compileDebugLibraryResources
-> Task :app:processDebugManifestForPackage
 > Task :shell-map:compileDebugLibraryResources
+> Task :app:mergeLibDexDebug
 > Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
@@ -76,13 +76,14 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :shell-map:mergeDebugNativeLibs NO-SOURCE
 > Task :shell-map:copyDebugJniLibsProjectOnly
 > Task :app:processDebugResources
+> Task :app:mergeExtDexDebug
 > Task :app:validateSigningDebug
 > Task :app:dexBuilderDebug
 > Task :app:mergeProjectDexDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:checkDebugAarMetadata
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
 > Task :app:mergeDebugNativeLibs
 > Task :shell:extractDebugAnnotations
@@ -101,13 +102,13 @@ Unable to strip the following libraries, packaging them as they are: libmaplibre
 > Task :shell:bundleDebugAar
 > Task :shell:assembleDebug
 > Task :shell-map:stripDebugDebugSymbols NO-SOURCE
+> Task :shell-map:copyDebugJniLibsProjectAndLocalJars
 > Task :shell-map:extractDebugAnnotations
 > Task :shell-map:extractDeepLinksForAarDebug
 > Task :shell-map:mergeDebugGeneratedProguardFiles
 > Task :shell-map:mergeDebugConsumerProguardFiles
 > Task :shell-map:prepareDebugArtProfile
 > Task :shell-map:prepareLintJarForPublish
-> Task :shell-map:copyDebugJniLibsProjectAndLocalJars
 > Task :shell-map:mergeDebugJavaResource
 > Task :shell-map:syncDebugLibJars
 > Task :shell-map:bundleDebugAar
@@ -115,7 +116,7 @@ Unable to strip the following libraries, packaging them as they are: libmaplibre
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797488190305.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797492823128.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-refuel/plenty-refuel/android/build/reports/problems/problems-report.html
 
@@ -125,9 +126,8 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 2s
+BUILD SUCCESSFUL in 1m 33s
 91 actionable tasks: 91 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 made-up person seeded and screenshots allowed (files/rust: 2 files)
-38 screenshots, 1 problems: out/report.md
 ```
