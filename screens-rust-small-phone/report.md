@@ -2,7 +2,7 @@
 
 ## Problems
 
-- small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save: closed Hatchback, and it couldn't be opened again from Your cars to walk the rest of it
+None.
 
 ## small-phone
 
@@ -43,7 +43,7 @@
 - `018.png` small-phone: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-  - Back up now, 2 minutes ago: opened another app or Android's own screen
+  - Back up now, 3 minutes ago: opened another app or Android's own screen
 - `019.png` small-phone: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
 - `020.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
@@ -66,23 +66,198 @@
   - U91: switched (no change shown), then back
 - `029.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
   - Save: closed Hatchback, back to Your cars
-- `030.png` small-phone: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91
-  - Hatchback, Main car. Plug-in hybrid · U91: opened Hatchback
-- `031.png` small-phone: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › U95 (switched)
+  - (opened Hatchback again to carry on)
+- `030.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U95 (switched)
   - U95: switched on, then back
-- `032.png` small-phone: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › U98 (switched)
+- `031.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U98 (switched)
   - U98: switched on, then back
-- `033.png` small-phone: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › E10 (switched)
+- `032.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E10 (switched)
   - E10: switched on, then back
-- `034.png` small-phone: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › E85 (switched)
+- `033.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E85 (switched)
   - E85: switched on, then back
-- `035.png` small-phone: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › Premium diesel (switched)
+- `034.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Premium diesel (switched)
   - Premium diesel: switched on, then back
-- `036.png` small-phone: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › Type 2 (switched)
-  - Type 2: switched (no change shown), then back
-- `037.png` small-phone: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › CCS2 (switched)
-  - CCS2: switched on, then back
-- `038.png` small-phone: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › CHAdeMO (switched)
-  - CHAdeMO: switched on, then back
-  - (came back to Hatchback, not Your cars)
-  - (came back to Your cars, not Settings)
+  - (asked whether to save the changes: left without saving)
+- `035.png` small-phone: Settings › Your cars › My car. Petrol · U91
+  - My car. Petrol · U91: opened My car
+- `036.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Petrol (switched)
+  - Petrol: switched (no change shown), then back
+- `037.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Diesel (switched)
+  - Diesel: switched on, then back
+- `038.png` small-phone: Settings › Your cars › My car. Petrol · U91 › LPG (switched)
+  - LPG: switched on, then back
+- `039.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Electric (switched)
+  - Electric: switched on, then back
+- `040.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Plug-in hybrid (switched)
+  - Plug-in hybrid: switched on, then back
+- `041.png` small-phone: Settings › Your cars › My car. Petrol · U91 › U91 (switched)
+  - U91: switched (no change shown), then back
+- `042.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Save (back to Your cars)
+  - Save: closed My car, back to Your cars
+  - (opened My car again to carry on)
+- `043.png` small-phone: Settings › Your cars › My car. Petrol · U91 › U95 (switched)
+  - U95: switched on, then back
+- `044.png` small-phone: Settings › Your cars › My car. Petrol · U91 › U98 (switched)
+  - U98: switched on, then back
+- `045.png` small-phone: Settings › Your cars › My car. Petrol · U91 › E10 (switched)
+  - E10: switched on, then back
+- `046.png` small-phone: Settings › Your cars › My car. Petrol · U91 › E85 (switched)
+  - E85: switched on, then back
+- `047.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `048.png` small-phone: Settings › Your cars › Add a car
+  - Add a car: opened Add a car
+- `049.png` small-phone: Settings › Your cars › Add a car › Petrol (switched)
+  - Petrol: switched on, then back
+- `050.png` small-phone: Settings › Your cars › Add a car › Diesel (switched)
+  - Diesel: switched on, then back
+- `051.png` small-phone: Settings › Your cars › Add a car › LPG (switched)
+  - LPG: switched on, then back
+- `052.png` small-phone: Settings › Your cars › Add a car › Electric (switched)
+  - Electric: switched on, then back
+- `053.png` small-phone: Settings › Your cars › Add a car › Plug-in hybrid (switched)
+  - Plug-in hybrid: switched on, then back
+- `054.png` small-phone: Settings › Your cars › Add a car › U91 (switched)
+  - U91: switched (no change shown), then back
+- `055.png` small-phone: Settings › Your cars › Add a car › Save (back to Your cars)
+  - Save: closed Add a car, back to Your cars
+  - (opened Add a car again to carry on)
+- `056.png` small-phone: Settings › Your cars › Add a car › U95 (switched)
+  - U95: switched on, then back
+- `057.png` small-phone: Settings › Your cars › Add a car › U98 (switched)
+  - U98: switched on, then back
+- `058.png` small-phone: Settings › Your cars › Add a car › E10 (switched)
+  - E10: switched on, then back
+- `059.png` small-phone: Settings › Your cars › Add a car › E85 (switched)
+  - E85: switched on, then back
+- `060.png` small-phone: Settings › Your cars › Add a car › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `061.png` small-phone: Settings › Your cars › Switch cars on Nearby (switched)
+  - Switch cars on Nearby: switched on, then back
+- `062.png` small-phone: Settings › Fill-ups
+  - Fill-ups: opened Fill-ups
+- `063.png` small-phone: Settings › Fill-ups › Odometer on each fill-up (switched)
+  - Odometer on each fill-up: switched on, then back
+- `064.png` small-phone: Settings › Fill-ups › Home electricity price, 30c/kWh (a list of 9)
+  - Home electricity price, 30c/kWh: opened a list of 9 choices
+- `065.png` small-phone: Settings › Fill-ups › Remind me to log a fill-up (switched)
+  - Remind me to log a fill-up: switched on, then back
+- `066.png` small-phone: Settings › Discounts
+  - Discounts: opened Discounts
+- `067.png` small-phone: Settings › Discounts › Add a discount
+  - Add a discount: opened Add a discount
+- `068.png` small-phone: Settings › Discounts › Add a discount › Once, until used (switched)
+  - Once, until used: switched on, then back
+- `069.png` small-phone: Settings › Discounts › Add a discount › Save (over the page)
+  - Save: changed the page
+  - (asked whether to save the changes: left without saving)
+- `070.png` small-phone: Settings › Discounts › Show prices with discounts taken off (switched)
+  - Show prices with discounts taken off: switched on, then back
+- `071.png` small-phone: Settings › Fuels and chargers
+  - Fuels and chargers: opened Fuels and chargers
+- `072.png` small-phone: Settings › Fuels and chargers › U91, Not starred (over the page)
+  - U91, Not starred: changed the page
+- `073.png` small-phone: Settings › Fuels and chargers › U91, Starred (over the page)
+  - U91, Starred: changed the page
+- `074.png` small-phone: Settings › Fuels and chargers › U95, Not starred (over the page)
+  - U95, Not starred: changed the page
+- `075.png` small-phone: Settings › Fuels and chargers › U95, Starred (over the page)
+  - U95, Starred: changed the page
+- `076.png` small-phone: Settings › Fuels and chargers › U98, Not starred (over the page)
+  - U98, Not starred: changed the page
+- `077.png` small-phone: Settings › Fuels and chargers › U98, Starred (over the page)
+  - U98, Starred: changed the page
+- `078.png` small-phone: Settings › Fuels and chargers › E10, Not starred (over the page)
+  - E10, Not starred: changed the page
+- `079.png` small-phone: Settings › Fuels and chargers › E10, Starred (over the page)
+  - E10, Starred: changed the page
+- `080.png` small-phone: Settings › Fuels and chargers › E85, Not starred (over the page)
+  - E85, Not starred: changed the page
+- `081.png` small-phone: Settings › Fuels and chargers › E85, Starred (over the page)
+  - E85, Starred: changed the page
+- `082.png` small-phone: Settings › Fuels and chargers › Diesel, Not starred (over the page)
+  - Diesel, Not starred: changed the page
+- `083.png` small-phone: Settings › Fuels and chargers › Diesel, Starred (over the page)
+  - Diesel, Starred: changed the page
+- `084.png` small-phone: Settings › Fuels and chargers › Premium diesel, Not starred (over the page)
+  - Premium diesel, Not starred: changed the page
+- `085.png` small-phone: Settings › Fuels and chargers › Premium diesel, Starred (over the page)
+  - Premium diesel, Starred: changed the page
+- `086.png` small-phone: Settings › Fuels and chargers › LPG, Not starred (over the page)
+  - LPG, Not starred: changed the page
+- `087.png` small-phone: Settings › Fuels and chargers › LPG, Starred (over the page)
+  - LPG, Starred: changed the page
+- `088.png` small-phone: Settings › Fuels and chargers › Charging, Not starred (over the page)
+  - Charging, Not starred: changed the page
+- `089.png` small-phone: Settings › Fuels and chargers › Charging, Starred (over the page)
+  - Charging, Starred: changed the page
+  - CCS2 fast, Not starred: did nothing on screen
+- `090.png` small-phone: Settings › Fuels and chargers › Type 2, Not starred (over the page)
+  - Type 2, Not starred: changed the page
+- `091.png` small-phone: Settings › Fuels and chargers › Type 2, Starred (over the page)
+  - Type 2, Starred: changed the page
+- `092.png` small-phone: Settings › Fuels and chargers › CHAdeMO, Not starred (over the page)
+  - CHAdeMO, Not starred: changed the page
+- `093.png` small-phone: Settings › Fuels and chargers › CHAdeMO, Starred (over the page)
+  - CHAdeMO, Starred: changed the page
+- `094.png` small-phone: Settings › Fuels and chargers › Star my main car's fuels by itself (switched)
+  - Star my main car's fuels by itself: switched on, then back
+- `095.png` small-phone: Settings › Price alerts
+  - Price alerts: opened Price alerts
+- `096.png` small-phone: Settings › Price alerts › Add an alert
+  - Add an alert: opened Add an alert
+- `097.png` small-phone: Settings › Price alerts › Add an alert › Fuel (switched)
+  - Fuel: switched (no change shown), then back
+- `098.png` small-phone: Settings › Price alerts › Add an alert › Charging (switched)
+  - Charging: switched on, then back
+- `099.png` small-phone: Settings › Price alerts › Add an alert › U91 (switched)
+  - U91: switched (no change shown), then back
+- `100.png` small-phone: Settings › Price alerts › Add an alert › U95 (switched)
+  - U95: switched on, then back
+- `101.png` small-phone: Settings › Price alerts › Add an alert › U98 (switched)
+  - U98: switched on, then back
+- `102.png` small-phone: Settings › Price alerts › Add an alert › E10 (switched)
+  - E10: switched on, then back
+- `103.png` small-phone: Settings › Price alerts › Add an alert › E85 (switched)
+  - E85: switched on, then back
+- `104.png` small-phone: Settings › Price alerts › Add an alert › Diesel (switched)
+  - Diesel: switched on, then back
+  - Save: did nothing on screen
+- `105.png` small-phone: Settings › Price alerts › Add an alert › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+- `106.png` small-phone: Settings › Price alerts › Add an alert › LPG (switched)
+  - LPG: switched on, then back
+- `107.png` small-phone: Settings › Price alerts › Add an alert › Near Home (switched)
+  - Near Home: switched (no change shown), then back
+- `108.png` small-phone: Settings › Price alerts › Add an alert › Near Work (switched)
+  - Near Work: switched on, then back
+- `109.png` small-phone: Settings › Price alerts › Add an alert › Anywhere I am (switched)
+  - Anywhere I am: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `110.png` small-phone: Settings › Price alerts › Check every, Every 30 minutes (over the page)
+  - Check every, Every 30 minutes: opened a dialog
+- `111.png` small-phone: Settings › Price alerts › Quiet hours, 10 pm – 6 am (over the page)
+  - Quiet hours, 10 pm – 6 am: opened a dialog
+- `112.png` small-phone: Settings › Map and list
+  - Map and list: opened Map and list
+- `113.png` small-phone: Settings › Map and list › Opens on, Map (over the page)
+  - Opens on, Map: opened a dialog
+- `114.png` small-phone: Settings › Map and list › Search within, 5 km (over the page)
+  - Search within, 5 km: opened a dialog
+- `115.png` small-phone: Settings › Map and list › Nearby sorts by, Price (over the page)
+  - Nearby sorts by, Price: opened a dialog
+- `116.png` small-phone: Settings › Map and list › Map style, Follows the theme (over the page)
+  - Map style, Follows the theme: opened a dialog
+- `117.png` small-phone: Settings › Map and list › Show closed stations (switched)
+  - Show closed stations: switched on, then back
+- `118.png` small-phone: Settings › Map and list › Show stations out of your fuel (switched)
+  - Show stations out of your fuel: switched on, then back
+- `119.png` small-phone: Settings › Map and list › "Worth the drive?" line (switched)
+  - "Worth the drive?" line: switched on, then back
+- `120.png` small-phone: Settings › Map and list › Home, Home (over the page)
+  - Home, Home: opened a dialog
+- `121.png` small-phone: Settings › Map and list › Show in Home Assistant (switched)
+  - Show in Home Assistant: switched on, then back
+  - Work, Not set: did nothing on screen
