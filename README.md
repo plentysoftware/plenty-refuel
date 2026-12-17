@@ -18,6 +18,7 @@
 
 <p align="center">
   <a href="https://github.com/plentysoftware/plenty-refuel/releases"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
+  <a href="https://refuel.plentysoftware.org/"><img alt="Get it on F-Droid from the Plenty Refuel repo" src="docs/badge-fdroid.svg" height="54"></a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-refuel"><img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="62"></a>
 </p>
 
@@ -50,13 +51,18 @@ Plenty Refuel shows fuel prices and electric car chargers across Australia, stra
 
 | | |
 |---|---|
-| **Obtainium** (recommended for now) | [Add Plenty Refuel to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-refuel), or add `https://github.com/plentysoftware/plenty-refuel`. |
+| **F-Droid** (recommended) | Add Plenty Refuel's own repo: on your phone, open [https://refuel.plentysoftware.org/](https://refuel.plentysoftware.org/) and tap **Add to F-Droid**, or in F-Droid go to Settings → Repositories → + and paste the link below. Then search for Refuel. |
+| **Obtainium** | [Add Plenty Refuel to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-refuel), or add `https://github.com/plentysoftware/plenty-refuel`. |
 | **APK** | Download it from [Releases](https://github.com/plentysoftware/plenty-refuel/releases): `arm64` for most phones, `armv7` for older ones, `x86_64` for emulators. |
-| **F-Droid** | Plenty Refuel's own F-Droid repo (`refuel.plentysoftware.org`) comes once its repo key is set up. Until then, use Obtainium or the APK. |
 
-Plenty Refuel is signed with the same key as every Plenty app. To check you have the real thing (SHA-256):
+```
+https://refuel.plentysoftware.org/repo?fingerprint=6A94ABD579FD712B6882AE1217A32E36E3F95C8763B78605F4B41E7CF2A33E76
+```
+
+Plenty Refuel is signed with the same key as every Plenty app, so all three give you exactly the same app. To check you have the real thing (SHA-256):
 
 - App signing certificate: `1A:5E:1A:45:D5:A3:11:F2:80:6E:65:D2:73:CE:D9:68:AE:A7:37:F7:D7:0C:9C:5C:8E:B4:BF:E6:2A:45:D8:3B`
+- F-Droid repo key: `6A:94:AB:D5:79:FD:71:2B:68:82:AE:12:17:A3:2E:36:E3:F9:5C:87:63:B7:86:05:F4:B4:1E:7C:F2:A3:3E:76`
 
 ## Help
 
