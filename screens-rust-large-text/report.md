@@ -2,7 +2,7 @@
 
 ## Problems
 
-None.
+- large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save: closed Hatchback, and it couldn't be opened again from Your cars to walk the rest of it
 
 ## large-text
 
@@ -36,7 +36,7 @@ None.
   - From a file: opened another app or Android's own screen
 - `016.png` large-text: Settings › Your data › Transfer between devices › Scan another device's code
   - Scan another device's code: opened Other ways to sync
-  - Export fill-ups as CSV: opened another app or Android's own screen
+  - Export fill-ups as CSV: did nothing on screen
   - Bring in fill-ups from a CSV: opened another app or Android's own screen
 - `017.png` large-text: Settings › Your data › What's stored (over the page)
   - What's stored: changed the page
@@ -72,8 +72,17 @@ None.
   - E10: switched on, then back
 - `032.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E85 (switched)
   - E85: switched on, then back
-- `033.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save
-  - Save: opened Your cars
-  - (came back to Settings, not Hatchback)
-  - (came back to Map, not Your cars)
-  - (came back to , not Settings)
+- `033.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
+  - Save: closed Hatchback, back to Your cars
+- `034.png` large-text: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85
+  - Hatchback, Main car. Plug-in hybrid · E85: opened Hatchback
+- `035.png` large-text: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85 › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+- `036.png` large-text: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85 › Type 2 (switched)
+  - Type 2: switched on, then back
+- `037.png` large-text: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85 › CCS2 (switched)
+  - CCS2: switched on, then back
+- `038.png` large-text: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85 › CHAdeMO (switched)
+  - CHAdeMO: switched on, then back
+  - (came back to Hatchback, not Your cars)
+  - (came back to Your cars, not Settings)
