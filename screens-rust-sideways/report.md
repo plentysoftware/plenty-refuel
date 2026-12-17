@@ -155,70 +155,110 @@ None.
   - (asked whether to save the changes: left without saving)
 - `070.png` sideways: Settings › Discounts › Show prices with discounts taken off (switched)
   - Show prices with discounts taken off: switched on, then back
-  - Fuels and chargers: did nothing on screen
-- `071.png` sideways: Settings › Price alerts
+- `071.png` sideways: Settings › Fuels and chargers
+  - Fuels and chargers: opened Fuels and chargers
+- `072.png` sideways: Settings › Fuels and chargers › U91, Not starred (over the page)
+  - U91, Not starred: changed the page
+- `073.png` sideways: Settings › Fuels and chargers › U91, Starred (over the page)
+  - U91, Starred: changed the page
+- `074.png` sideways: Settings › Fuels and chargers › U95, Not starred (over the page)
+  - U95, Not starred: changed the page
+- `075.png` sideways: Settings › Fuels and chargers › U95, Starred (over the page)
+  - U95, Starred: changed the page
+- `076.png` sideways: Settings › Fuels and chargers › U98, Not starred (over the page)
+  - U98, Not starred: changed the page
+- `077.png` sideways: Settings › Fuels and chargers › U98, Starred (over the page)
+  - U98, Starred: changed the page
+- `078.png` sideways: Settings › Fuels and chargers › E10, Not starred (over the page)
+  - E10, Not starred: changed the page
+- `079.png` sideways: Settings › Fuels and chargers › E10, Starred (over the page)
+  - E10, Starred: changed the page
+- `080.png` sideways: Settings › Fuels and chargers › E85, Not starred (over the page)
+  - E85, Not starred: changed the page
+- `081.png` sideways: Settings › Fuels and chargers › E85, Starred (over the page)
+  - E85, Starred: changed the page
+- `082.png` sideways: Settings › Fuels and chargers › Diesel, Not starred (over the page)
+  - Diesel, Not starred: changed the page
+- `083.png` sideways: Settings › Fuels and chargers › Diesel, Starred (over the page)
+  - Diesel, Starred: changed the page
+- `084.png` sideways: Settings › Fuels and chargers › Premium diesel, Not starred (over the page)
+  - Premium diesel, Not starred: changed the page
+- `085.png` sideways: Settings › Fuels and chargers › Premium diesel, Starred (over the page)
+  - Premium diesel, Starred: changed the page
+- `086.png` sideways: Settings › Fuels and chargers › LPG, Not starred (over the page)
+  - LPG, Not starred: changed the page
+- `087.png` sideways: Settings › Fuels and chargers › LPG, Starred (over the page)
+  - LPG, Starred: changed the page
+- `088.png` sideways: Settings › Fuels and chargers › Charging, Not starred (over the page)
+  - Charging, Not starred: changed the page
+- `089.png` sideways: Settings › Fuels and chargers › Charging, Starred (over the page)
+  - Charging, Starred: changed the page
+  - CCS2 fast, Not starred: did nothing on screen
+- `090.png` sideways: Settings › Fuels and chargers › Type 2, Not starred (over the page)
+  - Type 2, Not starred: changed the page
+- `091.png` sideways: Settings › Fuels and chargers › Type 2, Starred (over the page)
+  - Type 2, Starred: changed the page
+- `092.png` sideways: Settings › Fuels and chargers › CHAdeMO, Not starred (over the page)
+  - CHAdeMO, Not starred: changed the page
+- `093.png` sideways: Settings › Fuels and chargers › CHAdeMO, Starred (over the page)
+  - CHAdeMO, Starred: changed the page
+- `094.png` sideways: Settings › Fuels and chargers › Star my main car's fuels by itself (switched)
+  - Star my main car's fuels by itself: switched on, then back
+- `095.png` sideways: Settings › Price alerts
   - Price alerts: opened Price alerts
-- `072.png` sideways: Settings › Price alerts › Add an alert
+- `096.png` sideways: Settings › Price alerts › Add an alert
   - Add an alert: opened Add an alert
-- `073.png` sideways: Settings › Price alerts › Add an alert › Fuel (switched)
+- `097.png` sideways: Settings › Price alerts › Add an alert › Fuel (switched)
   - Fuel: switched (no change shown), then back
-- `074.png` sideways: Settings › Price alerts › Add an alert › Charging (switched)
+- `098.png` sideways: Settings › Price alerts › Add an alert › Charging (switched)
   - Charging: switched on, then back
-- `075.png` sideways: Settings › Price alerts › Add an alert › U91 (switched)
+- `099.png` sideways: Settings › Price alerts › Add an alert › U91 (switched)
   - U91: switched (no change shown), then back
-- `076.png` sideways: Settings › Price alerts › Add an alert › U95 (switched)
+- `100.png` sideways: Settings › Price alerts › Add an alert › U95 (switched)
   - U95: switched on, then back
-- `077.png` sideways: Settings › Price alerts › Add an alert › U98 (switched)
+- `101.png` sideways: Settings › Price alerts › Add an alert › U98 (switched)
   - U98: switched on, then back
-- `078.png` sideways: Settings › Price alerts › Add an alert › E10 (switched)
+- `102.png` sideways: Settings › Price alerts › Add an alert › E10 (switched)
   - E10: switched on, then back
-- `079.png` sideways: Settings › Price alerts › Add an alert › E85 (switched)
+- `103.png` sideways: Settings › Price alerts › Add an alert › E85 (switched)
   - E85: switched on, then back
-- `080.png` sideways: Settings › Price alerts › Add an alert › Diesel (switched)
+- `104.png` sideways: Settings › Price alerts › Add an alert › Diesel (switched)
   - Diesel: switched on, then back
   - Save: did nothing on screen
-- `081.png` sideways: Settings › Price alerts › Add an alert › Premium diesel (switched)
+- `105.png` sideways: Settings › Price alerts › Add an alert › Premium diesel (switched)
   - Premium diesel: switched on, then back
-- `082.png` sideways: Settings › Price alerts › Add an alert › LPG (switched)
+- `106.png` sideways: Settings › Price alerts › Add an alert › LPG (switched)
   - LPG: switched on, then back
-- `083.png` sideways: Settings › Price alerts › Add an alert › Near Home (switched)
+- `107.png` sideways: Settings › Price alerts › Add an alert › Near Home (switched)
   - Near Home: switched (no change shown), then back
-- `084.png` sideways: Settings › Price alerts › Add an alert › Near Work (switched)
+- `108.png` sideways: Settings › Price alerts › Add an alert › Near Work (switched)
   - Near Work: switched on, then back
-- `085.png` sideways: Settings › Price alerts › Add an alert › Anywhere I am (switched)
+- `109.png` sideways: Settings › Price alerts › Add an alert › Anywhere I am (switched)
   - Anywhere I am: switched on, then back
   - (asked whether to save the changes: left without saving)
-- `086.png` sideways: Settings › Price alerts › Check every, Every 30 minutes (over the page)
+- `110.png` sideways: Settings › Price alerts › Check every, Every 30 minutes (over the page)
   - Check every, Every 30 minutes: opened a dialog
-- `087.png` sideways: Settings › Price alerts › Quiet hours, 10 pm – 6 am (over the page)
+- `111.png` sideways: Settings › Price alerts › Quiet hours, 10 pm – 6 am (over the page)
   - Quiet hours, 10 pm – 6 am: opened a dialog
-- `088.png` sideways: Settings › Map and list
+- `112.png` sideways: Settings › Map and list
   - Map and list: opened Map and list
-- `089.png` sideways: Settings › Map and list › Opens on, Map (over the page)
+- `113.png` sideways: Settings › Map and list › Opens on, Map (over the page)
   - Opens on, Map: opened a dialog
-- `090.png` sideways: Settings › Map and list › Search within, 5 km (over the page)
+- `114.png` sideways: Settings › Map and list › Search within, 5 km (over the page)
   - Search within, 5 km: opened a dialog
-- `091.png` sideways: Settings › Map and list › Nearby sorts by, Price (over the page)
+- `115.png` sideways: Settings › Map and list › Nearby sorts by, Price (over the page)
   - Nearby sorts by, Price: opened a dialog
-- `092.png` sideways: Settings › Map and list › Map style, Follows the theme (over the page)
+- `116.png` sideways: Settings › Map and list › Map style, Follows the theme (over the page)
   - Map style, Follows the theme: opened a dialog
-- `093.png` sideways: Settings › Map and list › Show closed stations (switched)
+- `117.png` sideways: Settings › Map and list › Show closed stations (switched)
   - Show closed stations: switched on, then back
-- `094.png` sideways: Settings › Map and list › Show stations out of your fuel (switched)
+- `118.png` sideways: Settings › Map and list › Show stations out of your fuel (switched)
   - Show stations out of your fuel: switched (no change shown), then back
-- `095.png` sideways: Settings › Map and list › "Worth the drive?" line (switched)
+- `119.png` sideways: Settings › Map and list › "Worth the drive?" line (switched)
   - "Worth the drive?" line: switched on, then back
-- `096.png` sideways: Settings › Map and list › Home, Home (over the page)
+- `120.png` sideways: Settings › Map and list › Home, Home (over the page)
   - Home, Home: opened a dialog
-- `097.png` sideways: Settings › Map and list › Show in Home Assistant (switched)
+- `121.png` sideways: Settings › Map and list › Show in Home Assistant (switched)
   - Show in Home Assistant: switched on, then back
-- `098.png` sideways: Settings › Map and list › Work, Not set (over the page)
+- `122.png` sideways: Settings › Map and list › Work, Not set (over the page)
   - Work, Not set: opened a dialog
-- `099.png` sideways: Settings › Trends and history
-  - Trends and history: opened Trends and history
-- `100.png` sideways: Settings › Trends and history › Keep price history on this phone, 3 months (over the page)
-  - Keep price history on this phone, 3 months: opened a dialog
-- `101.png` sideways: Settings › Trends and history › Trends area, Home (over the page)
-  - Trends area, Home: opened a dialog
-- `102.png` sideways: Settings › Trends and history › Show WA's tomorrow prices (switched)
-  - Show WA's tomorrow prices: switched on, then back
