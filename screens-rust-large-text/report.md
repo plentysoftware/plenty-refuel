@@ -50,29 +50,29 @@ None.
   - Use the recycle bin: switched on, then back
 - `021.png` large-text: Settings › Your cars
   - Your cars: opened Your cars
-- `022.png` large-text: Settings › Your cars › Hatchback. Petrol · U91 · 50 L
-  - Hatchback. Petrol · U91 · 50 L: opened Hatchback
-- `023.png` large-text: Settings › Your cars › Hatchback. Petrol · U91 · 50 L › Petrol (switched)
+- `022.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L
+  - Hatchback, Main car. Petrol · U91 · 50 L: opened Hatchback
+- `023.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Petrol (switched)
   - Petrol: switched (no change shown), then back
-- `024.png` large-text: Settings › Your cars › Hatchback. Petrol · U91 · 50 L › Diesel (switched)
+- `024.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Diesel (switched)
   - Diesel: switched on, then back
-- `025.png` large-text: Settings › Your cars › Hatchback. Petrol · U91 · 50 L › LPG (switched)
+- `025.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › LPG (switched)
   - LPG: switched on, then back
-- `026.png` large-text: Settings › Your cars › Hatchback. Petrol · U91 · 50 L › Electric (switched)
+- `026.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Electric (switched)
   - Electric: switched on, then back
-- `027.png` large-text: Settings › Your cars › Hatchback. Petrol · U91 · 50 L › Plug-in hybrid (switched)
+- `027.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Plug-in hybrid (switched)
   - Plug-in hybrid: switched on, then back
-- `028.png` large-text: Settings › Your cars › Hatchback. Petrol · U91 · 50 L › U91 (switched)
+- `028.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U91 (switched)
   - U91: switched (no change shown), then back
-- `029.png` large-text: Settings › Your cars › Hatchback. Petrol · U91 · 50 L › U95 (switched)
+- `029.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U95 (switched)
   - U95: switched on, then back
-- `030.png` large-text: Settings › Your cars › Hatchback. Petrol · U91 · 50 L › U98 (switched)
+- `030.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U98 (switched)
   - U98: switched on, then back
-- `031.png` large-text: Settings › Your cars › Hatchback. Petrol · U91 · 50 L › E10 (switched)
+- `031.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E10 (switched)
   - E10: switched on, then back
-- `032.png` large-text: Settings › Your cars › Hatchback. Petrol · U91 · 50 L › E85 (switched)
+- `032.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E85 (switched)
   - E85: switched on, then back
-- `033.png` large-text: Settings › Your cars › Hatchback. Petrol · U91 · 50 L › Save
+- `033.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save
   - Save: opened Your cars
   - (came back to Settings, not Hatchback)
   - (came back to Map, not Your cars)
