@@ -113,7 +113,8 @@ fn follow_main_car(k: &mut Kept) {
     k.settings.set("fuels.starred", json!(starred));
 }
 
-/// Step 2's Done (§5.10): the car, saved as the main car, its fuel and Charging starred.
+/// Step 2's Done (§5.10): the car, saved as the main car (only when no car is kept yet: one brought in from a
+/// backup or another device stays main), its fuel and Charging starred.
 pub fn first_car(
     k: &mut Kept,
     phone: &dyn Phone,
@@ -127,6 +128,7 @@ pub fn first_car(
         RunsOn::Electric => "rf_my_ev",
         _ => "rf_my_car",
     });
+    let first = k.cars().is_empty();
     let car = Car {
         name,
         runs_on,
@@ -140,11 +142,13 @@ pub fn first_car(
             None
         },
         ac_kw: if runs_on.plugs() { Some(7.0) } else { None },
-        is_main: true,
+        is_main: first,
         ..Car::default()
     };
     let id = save(k, phone, None, Record::Car(car))?;
-    set_main(k, phone, &id);
+    if first {
+        set_main(k, phone, &id);
+    }
     k.state.welcomed = true;
     let _ = k.save();
     Ok(id)
@@ -411,6 +415,37 @@ mod tests {
         choose(&mut k, "e85", true);
         assert_eq!(k.state.look_once, "e85");
         assert_eq!(chosen(&k).code(), "e85");
+    }
+
+    #[test]
+    fn first_open_keeps_a_main_car_already_there() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut k = Kept::open(dir.path()).unwrap();
+        let p = Fake(Cell::new(1000));
+        let kept = first_car(
+            &mut k,
+            &p,
+            RunsOn::Petrol,
+            Some(Fuel::U91),
+            Some(45),
+            Vec::new(),
+            None,
+        )
+        .unwrap();
+        p.0.set(2000);
+        let again = first_car(
+            &mut k,
+            &p,
+            RunsOn::Electric,
+            None,
+            None,
+            vec![Plug::Ccs2],
+            Some(60.0),
+        )
+        .unwrap();
+        assert_ne!(kept, again);
+        assert_eq!(k.main_car().unwrap().id, kept);
+        assert_eq!(k.cars().iter().filter(|c| c.is_main).count(), 1);
     }
 
     #[test]
