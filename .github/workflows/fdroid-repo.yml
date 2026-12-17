@@ -1,0 +1,102 @@
+name: F-Droid repo
+
+# Rebuilds Plenty Refuel's own F-Droid repository (https://refuel.plentysoftware.org/) from the newest
+# GitHub releases and publishes it on GitHub Pages. Runs after each successful Release run, or by hand
+# from the Actions tab. Needs the FDROID_KEYSTORE and FDROID_KEYSTORE_PASS secrets (the repo's own key,
+# alias refuelrepo, not the app's), and Pages set to "GitHub Actions" with the custom domain
+# refuel.plentysoftware.org (done 17 Dec 2026).
+#
+# Until Declan has made the repo key and set both secrets, every run stops here with a notice and
+# nothing else: the release itself (GitHub, Obtainium) never depends on this.
+#
+# The Release workflow publishes with GitHub's own token, which doesn't start "release published"
+# workflows, so this follows the Release run instead.
+
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fdroid-repo
+  cancel-in-progress: true
+
+jobs:
+  key:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - name: Is the repo key set?
+        id: check
+        env:
+          FDROID_KEYSTORE: ${{ secrets.FDROID_KEYSTORE }}
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+        run: |
+          if [ -z "$FDROID_KEYSTORE" ] || [ -z "$FDROID_KEYSTORE_PASS" ]; then
+            echo "::notice::Plenty Refuel's F-Droid repo isn't set up yet: the FDROID_KEYSTORE and FDROID_KEYSTORE_PASS secrets aren't set (Declan makes the repo key). Nothing was published; the GitHub release and Obtainium work as they are."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: key
+    if: needs.key.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install fdroidserver segno
+
+      - name: Download the newest release APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p apks
+          # The last 5 releases, betas included (every 0.x release is a beta), every APK in each
+          # (one per phone processor, each with its own version code; F-Droid picks the phone's).
+          for tag in $(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 5 --json tagName --jq '.[].tagName'); do
+            if ! gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern '*.apk' --dir apks; then
+              echo "No APK in $tag, skipping"
+            fi
+          done
+          ls -l apks
+          if ! ls apks/*.apk >/dev/null 2>&1; then echo "::error::No release APKs to list"; exit 1; fi
+
+      - name: Build the repo
+        env:
+          FDROID_KEYSTORE: ${{ secrets.FDROID_KEYSTORE }}
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+          APK_DIR: ${{ github.workspace }}/apks
+          SITE_DIR: ${{ github.workspace }}/site
+          REPO_URL: https://refuel.plentysoftware.org/repo
+        run: |
+          bash tools/fdroid-repo/build.sh
+          echo "refuel.plentysoftware.org" > site/CNAME
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,8 +1,8 @@
 name: Release
 # Tag a version (git tag v0.1.0 && git push origin v0.1.0) to build a signed APK, publish it as a GitHub
 # release (Obtainium reads these). Plenty Refuel's own F-Droid repo (fdroid-repo.yml) rebuilds itself after each
-# successful run, at https://refuel.plentysoftware.org/
-# Needs these repository secrets: PLENTY_KEYSTORE_B64, PLENTY_KEYSTORE_PASSWORD, PLENTY_KEY_ALIAS (the app key,
+# successful run, at https://refuel.plentysoftware.org/ (once its repo key is set; until then it stops with a notice).
+# Needs these secrets (organisation secrets, 17 Dec): PLENTY_KEYSTORE_B64, PLENTY_KEYSTORE_PASSWORD, PLENTY_KEY_ALIAS (the app key,
 # shared by all Plenty apps).
 # Run it by hand (Actions > Release > Run workflow) to release the version in gradle.properties if it isn't yet.
 # It also runs when the version in gradle.properties changes on main: if that version hasn't been released

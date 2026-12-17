@@ -1,0 +1,23 @@
+# Plenty Refuel's listing in its own F-Droid repo (tools/fdroid-repo/build.sh).
+Categories:
+  - Navigation
+License: GPL-3.0-only
+AuthorName: Plenty Software
+AuthorEmail: support@plentysoftware.org
+WebSite: https://plentysoftware.org/refuel/
+SourceCode: https://github.com/plentysoftware/plenty-refuel
+IssueTracker: https://github.com/plentysoftware/plenty-refuel/issues
+Changelog: https://github.com/plentysoftware/plenty-refuel/releases
+AutoName: Refuel
+Name: Plenty Refuel
+Summary: Fuel prices and chargers near you, across Australia
+Description: |-
+  Plenty Refuel shows fuel prices and electric car chargers across Australia, straight from each state's official price scheme and open charger maps. Your location never leaves your phone.
+
+  * Map and Nearby: the cheapest and closest stations for your car's fuel, with live prices (Victoria's are yesterday's, as the state gives them; WA's tomorrow prices as a notification).
+  * Charging: chargers from OpenStreetMap, Open Charge Map and the government lists, and a charge calculator for time and cost.
+  * Saved stations and places, price alerts, Trends, and a fill-up log with L/100 km and cost per km.
+  * Your own keys: each state's price scheme gives its own key, set on the phone or once for the household on your own Plenty Connect server.
+  * Two widgets, three shortcuts, backups and CSV.
+
+  No ads, no tracking, no account. Australia only. This is a beta: please report anything wrong.
