@@ -190,15 +190,18 @@ None.
   - Charging, Not starred: changed the page
 - `087.png` large-text: Settings › Fuels and chargers › Charging, Starred (over the page)
   - Charging, Starred: changed the page
-  - CCS2 fast, Not starred: did nothing on screen
-- `088.png` large-text: Settings › Fuels and chargers › Type 2, Not starred (over the page)
+- `088.png` large-text: Settings › Fuels and chargers › CCS2 fast, Not starred (over the page)
+  - CCS2 fast, Not starred: changed the page
+- `089.png` large-text: Settings › Fuels and chargers › CCS2 fast, Starred (over the page)
+  - CCS2 fast, Starred: changed the page
+- `090.png` large-text: Settings › Fuels and chargers › Type 2, Not starred (over the page)
   - Type 2, Not starred: changed the page
-- `089.png` large-text: Settings › Fuels and chargers › Type 2, Starred (over the page)
+- `091.png` large-text: Settings › Fuels and chargers › Type 2, Starred (over the page)
   - Type 2, Starred: changed the page
-- `090.png` large-text: Settings › Fuels and chargers › CHAdeMO, Not starred (over the page)
+- `092.png` large-text: Settings › Fuels and chargers › CHAdeMO, Not starred (over the page)
   - CHAdeMO, Not starred: changed the page
-- `091.png` large-text: Settings › Fuels and chargers › CHAdeMO, Starred (over the page)
+- `093.png` large-text: Settings › Fuels and chargers › CHAdeMO, Starred (over the page)
   - CHAdeMO, Starred: changed the page
-- `092.png` large-text: Settings › Fuels and chargers › Star my main car's fuels by itself (switched)
-  - Star my main car's fuels by itself: switched on, then back
+- `094.png` large-text: Settings › Fuels and chargers › Star my main car's fuels by itself (switched)
+  - Star my main car's fuels by itself: switched (no change shown), then back
   - Price alerts: did nothing on screen
