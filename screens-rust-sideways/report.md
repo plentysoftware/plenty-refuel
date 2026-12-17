@@ -2,7 +2,7 @@
 
 ## Problems
 
-- sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save: closed Hatchback, and it couldn't be opened again from Your cars to walk the rest of it
+None.
 
 ## sideways
 
@@ -34,54 +34,191 @@
 - `015.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby
   - Send to a device nearby: opened Other ways to sync
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: did nothing on screen
+- `016.png` sideways: Settings › Your data › Transfer between devices › Scan another device's code
+  - Scan another device's code: opened Other ways to sync
   - Export fill-ups as CSV: opened another app or Android's own screen
   - Bring in fill-ups from a CSV: opened another app or Android's own screen
-- `016.png` sideways: Settings › Your data › What's stored (over the page)
+- `017.png` sideways: Settings › Your data › What's stored (over the page)
   - What's stored: changed the page
-- `017.png` sideways: Settings › Backups
+- `018.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
   - Back up now, 2 minutes ago: opened another app or Android's own screen
-- `018.png` sideways: Settings › Recycle bin
+- `019.png` sideways: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `019.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
+- `020.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `020.png` sideways: Settings › Your cars
+- `021.png` sideways: Settings › Your cars
   - Your cars: opened Your cars
-- `021.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L
+- `022.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L
   - Hatchback, Main car. Petrol · U91 · 50 L: opened Hatchback
-- `022.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Petrol (switched)
+- `023.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Petrol (switched)
   - Petrol: switched (no change shown), then back
-- `023.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Diesel (switched)
+- `024.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Diesel (switched)
   - Diesel: switched on, then back
-- `024.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › LPG (switched)
+- `025.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › LPG (switched)
   - LPG: switched on, then back
-- `025.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Electric (switched)
+- `026.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Electric (switched)
   - Electric: switched on, then back
-- `026.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Plug-in hybrid (switched)
+- `027.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Plug-in hybrid (switched)
   - Plug-in hybrid: switched on, then back
-- `027.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U91 (switched)
+- `028.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U91 (switched)
   - U91: switched (no change shown), then back
-- `028.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
+- `029.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
   - Save: closed Hatchback, back to Your cars
-- `029.png` sideways: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91
-  - Hatchback, Main car. Plug-in hybrid · U91: opened Hatchback
-- `030.png` sideways: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › U95 (switched)
+  - (opened Hatchback again to carry on)
+- `030.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U95 (switched)
   - U95: switched on, then back
-- `031.png` sideways: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › U98 (switched)
+- `031.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U98 (switched)
   - U98: switched on, then back
-- `032.png` sideways: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › E10 (switched)
+- `032.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E10 (switched)
   - E10: switched on, then back
-- `033.png` sideways: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › E85 (switched)
+- `033.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E85 (switched)
   - E85: switched on, then back
-- `034.png` sideways: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › Premium diesel (switched)
+- `034.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Premium diesel (switched)
   - Premium diesel: switched on, then back
-- `035.png` sideways: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › Type 2 (switched)
-  - Type 2: switched on, then back
-- `036.png` sideways: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › CCS2 (switched)
-  - CCS2: switched on, then back
-- `037.png` sideways: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › CHAdeMO (switched)
-  - CHAdeMO: switched on, then back
-  - (came back to Hatchback, not Your cars)
-  - (came back to Your cars, not Settings)
+  - (asked whether to save the changes: left without saving)
+- `035.png` sideways: Settings › Your cars › My car. Petrol · U91
+  - My car. Petrol · U91: opened My car
+- `036.png` sideways: Settings › Your cars › My car. Petrol · U91 › Petrol (switched)
+  - Petrol: switched (no change shown), then back
+- `037.png` sideways: Settings › Your cars › My car. Petrol · U91 › Diesel (switched)
+  - Diesel: switched on, then back
+- `038.png` sideways: Settings › Your cars › My car. Petrol · U91 › LPG (switched)
+  - LPG: switched on, then back
+- `039.png` sideways: Settings › Your cars › My car. Petrol · U91 › Electric (switched)
+  - Electric: switched on, then back
+- `040.png` sideways: Settings › Your cars › My car. Petrol · U91 › Plug-in hybrid (switched)
+  - Plug-in hybrid: switched on, then back
+- `041.png` sideways: Settings › Your cars › My car. Petrol · U91 › U91 (switched)
+  - U91: switched (no change shown), then back
+- `042.png` sideways: Settings › Your cars › My car. Petrol · U91 › Save (back to Your cars)
+  - Save: closed My car, back to Your cars
+  - (opened My car again to carry on)
+- `043.png` sideways: Settings › Your cars › My car. Petrol · U91 › U95 (switched)
+  - U95: switched on, then back
+- `044.png` sideways: Settings › Your cars › My car. Petrol · U91 › U98 (switched)
+  - U98: switched on, then back
+- `045.png` sideways: Settings › Your cars › My car. Petrol · U91 › E10 (switched)
+  - E10: switched on, then back
+- `046.png` sideways: Settings › Your cars › My car. Petrol · U91 › E85 (switched)
+  - E85: switched on, then back
+- `047.png` sideways: Settings › Your cars › My car. Petrol · U91 › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `048.png` sideways: Settings › Your cars › Add a car
+  - Add a car: opened Add a car
+- `049.png` sideways: Settings › Your cars › Add a car › Petrol (switched)
+  - Petrol: switched on, then back
+- `050.png` sideways: Settings › Your cars › Add a car › Diesel (switched)
+  - Diesel: switched on, then back
+- `051.png` sideways: Settings › Your cars › Add a car › LPG (switched)
+  - LPG: switched on, then back
+- `052.png` sideways: Settings › Your cars › Add a car › Electric (switched)
+  - Electric: switched on, then back
+- `053.png` sideways: Settings › Your cars › Add a car › Plug-in hybrid (switched)
+  - Plug-in hybrid: switched on, then back
+- `054.png` sideways: Settings › Your cars › Add a car › U91 (switched)
+  - U91: switched (no change shown), then back
+- `055.png` sideways: Settings › Your cars › Add a car › Save (back to Your cars)
+  - Save: closed Add a car, back to Your cars
+  - (opened Add a car again to carry on)
+- `056.png` sideways: Settings › Your cars › Add a car › U95 (switched)
+  - U95: switched on, then back
+- `057.png` sideways: Settings › Your cars › Add a car › U98 (switched)
+  - U98: switched on, then back
+- `058.png` sideways: Settings › Your cars › Add a car › E10 (switched)
+  - E10: switched on, then back
+- `059.png` sideways: Settings › Your cars › Add a car › E85 (switched)
+  - E85: switched on, then back
+- `060.png` sideways: Settings › Your cars › Add a car › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `061.png` sideways: Settings › Your cars › Switch cars on Nearby (switched)
+  - Switch cars on Nearby: switched on, then back
+- `062.png` sideways: Settings › Fill-ups
+  - Fill-ups: opened Fill-ups
+- `063.png` sideways: Settings › Fill-ups › Odometer on each fill-up (switched)
+  - Odometer on each fill-up: switched on, then back
+- `064.png` sideways: Settings › Fill-ups › Home electricity price, 30c/kWh (a list of 9)
+  - Home electricity price, 30c/kWh: opened a list of 9 choices
+- `065.png` sideways: Settings › Fill-ups › Remind me to log a fill-up (switched)
+  - Remind me to log a fill-up: switched on, then back
+- `066.png` sideways: Settings › Discounts
+  - Discounts: opened Discounts
+- `067.png` sideways: Settings › Discounts › Add a discount
+  - Add a discount: opened Add a discount
+- `068.png` sideways: Settings › Discounts › Add a discount › Once, until used (switched)
+  - Once, until used: switched on, then back
+- `069.png` sideways: Settings › Discounts › Add a discount › Save (over the page)
+  - Save: changed the page
+  - (asked whether to save the changes: left without saving)
+- `070.png` sideways: Settings › Discounts › Show prices with discounts taken off (switched)
+  - Show prices with discounts taken off: switched on, then back
+  - Fuels and chargers: did nothing on screen
+- `071.png` sideways: Settings › Price alerts
+  - Price alerts: opened Price alerts
+- `072.png` sideways: Settings › Price alerts › Add an alert
+  - Add an alert: opened Add an alert
+- `073.png` sideways: Settings › Price alerts › Add an alert › Fuel (switched)
+  - Fuel: switched (no change shown), then back
+- `074.png` sideways: Settings › Price alerts › Add an alert › Charging (switched)
+  - Charging: switched on, then back
+- `075.png` sideways: Settings › Price alerts › Add an alert › U91 (switched)
+  - U91: switched (no change shown), then back
+- `076.png` sideways: Settings › Price alerts › Add an alert › U95 (switched)
+  - U95: switched on, then back
+- `077.png` sideways: Settings › Price alerts › Add an alert › U98 (switched)
+  - U98: switched on, then back
+- `078.png` sideways: Settings › Price alerts › Add an alert › E10 (switched)
+  - E10: switched on, then back
+- `079.png` sideways: Settings › Price alerts › Add an alert › E85 (switched)
+  - E85: switched on, then back
+- `080.png` sideways: Settings › Price alerts › Add an alert › Diesel (switched)
+  - Diesel: switched on, then back
+  - Save: did nothing on screen
+- `081.png` sideways: Settings › Price alerts › Add an alert › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+- `082.png` sideways: Settings › Price alerts › Add an alert › LPG (switched)
+  - LPG: switched on, then back
+- `083.png` sideways: Settings › Price alerts › Add an alert › Near Home (switched)
+  - Near Home: switched (no change shown), then back
+- `084.png` sideways: Settings › Price alerts › Add an alert › Near Work (switched)
+  - Near Work: switched on, then back
+- `085.png` sideways: Settings › Price alerts › Add an alert › Anywhere I am (switched)
+  - Anywhere I am: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `086.png` sideways: Settings › Price alerts › Check every, Every 30 minutes (over the page)
+  - Check every, Every 30 minutes: opened a dialog
+- `087.png` sideways: Settings › Price alerts › Quiet hours, 10 pm – 6 am (over the page)
+  - Quiet hours, 10 pm – 6 am: opened a dialog
+- `088.png` sideways: Settings › Map and list
+  - Map and list: opened Map and list
+- `089.png` sideways: Settings › Map and list › Opens on, Map (over the page)
+  - Opens on, Map: opened a dialog
+- `090.png` sideways: Settings › Map and list › Search within, 5 km (over the page)
+  - Search within, 5 km: opened a dialog
+- `091.png` sideways: Settings › Map and list › Nearby sorts by, Price (over the page)
+  - Nearby sorts by, Price: opened a dialog
+- `092.png` sideways: Settings › Map and list › Map style, Follows the theme (over the page)
+  - Map style, Follows the theme: opened a dialog
+- `093.png` sideways: Settings › Map and list › Show closed stations (switched)
+  - Show closed stations: switched on, then back
+- `094.png` sideways: Settings › Map and list › Show stations out of your fuel (switched)
+  - Show stations out of your fuel: switched (no change shown), then back
+- `095.png` sideways: Settings › Map and list › "Worth the drive?" line (switched)
+  - "Worth the drive?" line: switched on, then back
+- `096.png` sideways: Settings › Map and list › Home, Home (over the page)
+  - Home, Home: opened a dialog
+- `097.png` sideways: Settings › Map and list › Show in Home Assistant (switched)
+  - Show in Home Assistant: switched on, then back
+- `098.png` sideways: Settings › Map and list › Work, Not set (over the page)
+  - Work, Not set: opened a dialog
+- `099.png` sideways: Settings › Trends and history
+  - Trends and history: opened Trends and history
+- `100.png` sideways: Settings › Trends and history › Keep price history on this phone, 3 months (over the page)
+  - Keep price history on this phone, 3 months: opened a dialog
+- `101.png` sideways: Settings › Trends and history › Trends area, Home (over the page)
+  - Trends area, Home: opened a dialog
+- `102.png` sideways: Settings › Trends and history › Show WA's tomorrow prices (switched)
+  - Show WA's tomorrow prices: switched on, then back
