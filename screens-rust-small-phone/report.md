@@ -79,7 +79,7 @@
 - `035.png` small-phone: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › Premium diesel (switched)
   - Premium diesel: switched on, then back
 - `036.png` small-phone: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › Type 2 (switched)
-  - Type 2: switched on, then back
+  - Type 2: switched (no change shown), then back
 - `037.png` small-phone: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › CCS2 (switched)
   - CCS2: switched on, then back
 - `038.png` small-phone: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · U91 › CHAdeMO (switched)
