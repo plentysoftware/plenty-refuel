@@ -1,19 +1,18 @@
-# screens-rust-dark: cancelled
+# screens-rust-dark: success
 
-- commit: 18d3f1d4772695f688859ce75060ce54bdb1b00c
+- commit: 6e489527df527c6e05b300d93a660519e9b38a6d
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-refuel/actions/runs/50046799083
-- time: 2026-12-17T12:04:09Z
+- run: https://github.com/plentysoftware/plenty-refuel/actions/runs/50048470040
+- time: 2026-12-17T12:41:15Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :shell-map:compileDebugKotlin NO-SOURCE
 > Task :shell:bundleLibCompileToJarDebug
+> Task :shell:mergeDebugAssets
+> Task :shell-map:compileDebugKotlin NO-SOURCE
 > Task :shell-map:compileDebugJavaWithJavac
 > Task :shell-map:generateDebugAssets UP-TO-DATE
 > Task :shell-map:bundleLibCompileToJarDebug
@@ -36,20 +35,20 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:mapDebugSourceSetPaths
 > Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources
+> Task :app:mergeExtDexDebug
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
-> Task :app:mergeExtDexDebug
+> Task :app:mergeDebugResources
+> Task :shell-map:extractDeepLinksDebug
+> Task :shell-map:processDebugManifest
+> Task :shell:mapDebugSourceSetPaths
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-refuel/plenty-refuel/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
 
-> Task :shell-map:extractDeepLinksDebug
-> Task :app:mergeDebugResources
-> Task :shell:mapDebugSourceSetPaths
-> Task :shell-map:processDebugManifest
-> Task :shell:compileDebugLibraryResources
+> Task :app:mergeLibDexDebug
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-refuel/plenty-refuel/android/app/src/main/AndroidManifest.xml:23:37-70 Warning:
@@ -64,10 +63,10 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 /home/runner/work/plenty-refuel/plenty-refuel/android/app/src/debug/AndroidManifest.xml Warning:
 	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
-> Task :app:mergeLibDexDebug
 > Task :app:processDebugManifest
-> Task :shell-map:mapDebugSourceSetPaths
 > Task :app:processDebugManifestForPackage
+> Task :shell:compileDebugLibraryResources
+> Task :shell-map:mapDebugSourceSetPaths
 > Task :shell-map:compileDebugLibraryResources
 > Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
@@ -82,8 +81,8 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :app:mergeProjectDexDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :shell:checkDebugAarMetadata
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :shell:checkDebugAarMetadata
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
 > Task :app:mergeDebugNativeLibs
 > Task :shell:extractDebugAnnotations
@@ -116,7 +115,7 @@ Unable to strip the following libraries, packaging them as they are: libmaplibre
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797508616893.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797509221408.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-refuel/plenty-refuel/android/build/reports/problems/problems-report.html
 
@@ -126,8 +125,9 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 48s
+BUILD SUCCESSFUL in 1m 55s
 91 actionable tasks: 91 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 made-up person seeded and screenshots allowed (files/rust: 2 files)
+122 screenshots, 0 problems: out/report.md
 ```
