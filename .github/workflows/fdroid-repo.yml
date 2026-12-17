@@ -4,9 +4,9 @@ name: F-Droid repo
 # GitHub releases and publishes it on GitHub Pages. Runs after each successful Release run, or by hand
 # from the Actions tab. Needs the FDROID_KEYSTORE and FDROID_KEYSTORE_PASS secrets (the repo's own key,
 # alias refuelrepo, not the app's), and Pages set to "GitHub Actions" with the custom domain
-# refuel.plentysoftware.org (done 17 Dec 2026).
+# refuel.plentysoftware.org (done 17 Dec 2026; the key set by Declan the same day).
 #
-# Until Declan has made the repo key and set both secrets, every run stops here with a notice and
+# If either secret is ever missing, every run stops here with a notice and
 # nothing else: the release itself (GitHub, Obtainium) never depends on this.
 #
 # The Release workflow publishes with GitHub's own token, which doesn't start "release published"

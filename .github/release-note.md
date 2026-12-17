@@ -10,6 +10,6 @@ Fuel prices and electric car chargers across Australia, from each state's own pr
 - **Settings › Fuel data:** every state, what it gives, and a step-by-step how-to for its key. Keys go on your phone, or once for the whole household on your own [Plenty Connect](https://plentysoftware.org/apps/connect/) server (0.34.0 or newer), which also fetches prices and chargers for everyone.
 - Home and Work from your location, the map's centre or a search; two widgets, three shortcuts, backups, CSV, and syncing through Plenty Connect or straight to another phone.
 
-Three APKs: `arm64` for most phones, `armv7` for older ones, `x86_64` for emulators. Get updates with Obtainium (it reads these releases). Plenty Refuel's own F-Droid repo (refuel.plentysoftware.org) comes later.
+Three APKs: `arm64` for most phones, `armv7` for older ones, `x86_64` for emulators. Also in Plenty Refuel's own F-Droid repo: https://refuel.plentysoftware.org/ (or get updates with Obtainium, which reads these releases).
 
 Built on Plenty Core 0.31.2.
