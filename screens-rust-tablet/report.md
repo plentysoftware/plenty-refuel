@@ -2,7 +2,7 @@
 
 ## Problems
 
-- tablet: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save: closed Hatchback, and it couldn't be opened again from Your cars to walk the rest of it
+None.
 
 ## tablet
 
@@ -43,7 +43,7 @@
 - `018.png` tablet: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-  - Back up now, 1 minute ago: opened another app or Android's own screen
+  - Back up now, 2 minutes ago: opened another app or Android's own screen
 - `019.png` tablet: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
 - `020.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
@@ -76,13 +76,78 @@
   - Premium diesel: switched (no change shown), then back
 - `034.png` tablet: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
   - Save: closed Hatchback, back to Your cars
-- `035.png` tablet: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85
-  - Hatchback, Main car. Plug-in hybrid · E85: opened Hatchback
-- `036.png` tablet: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85 › Type 2 (switched)
-  - Type 2: switched on, then back
-- `037.png` tablet: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85 › CCS2 (switched)
-  - CCS2: switched on, then back
-- `038.png` tablet: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85 › CHAdeMO (switched)
-  - CHAdeMO: switched on, then back
-  - (came back to Hatchback, not Your cars)
-  - (came back to Your cars, not Settings)
+  - (opened Hatchback again to carry on)
+- `035.png` tablet: Settings › Your cars › My car. Petrol · U91
+  - My car. Petrol · U91: opened My car
+- `036.png` tablet: Settings › Your cars › My car. Petrol · U91 › Petrol (switched)
+  - Petrol: switched (no change shown), then back
+- `037.png` tablet: Settings › Your cars › My car. Petrol · U91 › Diesel (switched)
+  - Diesel: switched on, then back
+- `038.png` tablet: Settings › Your cars › My car. Petrol · U91 › LPG (switched)
+  - LPG: switched on, then back
+- `039.png` tablet: Settings › Your cars › My car. Petrol · U91 › Electric (switched)
+  - Electric: switched on, then back
+- `040.png` tablet: Settings › Your cars › My car. Petrol · U91 › Plug-in hybrid (switched)
+  - Plug-in hybrid: switched on, then back
+- `041.png` tablet: Settings › Your cars › My car. Petrol · U91 › U91 (switched)
+  - U91: switched (no change shown), then back
+- `042.png` tablet: Settings › Your cars › My car. Petrol · U91 › U95 (switched)
+  - U95: switched on, then back
+- `043.png` tablet: Settings › Your cars › My car. Petrol · U91 › U98 (switched)
+  - U98: switched on, then back
+- `044.png` tablet: Settings › Your cars › My car. Petrol · U91 › E10 (switched)
+  - E10: switched on, then back
+- `045.png` tablet: Settings › Your cars › My car. Petrol · U91 › E85 (switched)
+  - E85: switched on, then back
+- `046.png` tablet: Settings › Your cars › My car. Petrol · U91 › Premium diesel (switched)
+  - Premium diesel: switched (no change shown), then back
+- `047.png` tablet: Settings › Your cars › My car. Petrol · U91 › Save (back to Your cars)
+  - Save: closed My car, back to Your cars
+  - (opened My car again to carry on)
+- `048.png` tablet: Settings › Your cars › Add a car
+  - Add a car: opened Add a car
+- `049.png` tablet: Settings › Your cars › Add a car › Petrol (switched)
+  - Petrol: switched on, then back
+- `050.png` tablet: Settings › Your cars › Add a car › Diesel (switched)
+  - Diesel: switched on, then back
+- `051.png` tablet: Settings › Your cars › Add a car › LPG (switched)
+  - LPG: switched on, then back
+- `052.png` tablet: Settings › Your cars › Add a car › Electric (switched)
+  - Electric: switched on, then back
+- `053.png` tablet: Settings › Your cars › Add a car › Plug-in hybrid (switched)
+  - Plug-in hybrid: switched on, then back
+- `054.png` tablet: Settings › Your cars › Add a car › U91 (switched)
+  - U91: switched (no change shown), then back
+- `055.png` tablet: Settings › Your cars › Add a car › U95 (switched)
+  - U95: switched on, then back
+- `056.png` tablet: Settings › Your cars › Add a car › U98 (switched)
+  - U98: switched on, then back
+- `057.png` tablet: Settings › Your cars › Add a car › E10 (switched)
+  - E10: switched on, then back
+- `058.png` tablet: Settings › Your cars › Add a car › E85 (switched)
+  - E85: switched on, then back
+- `059.png` tablet: Settings › Your cars › Add a car › Premium diesel (switched)
+  - Premium diesel: switched (no change shown), then back
+- `060.png` tablet: Settings › Your cars › Add a car › Save (back to Your cars)
+  - Save: closed Add a car, back to Your cars
+  - (opened Add a car again to carry on)
+- `061.png` tablet: Settings › Your cars › Switch cars on Nearby (switched)
+  - Switch cars on Nearby: switched on, then back
+- `062.png` tablet: Settings › Fill-ups
+  - Fill-ups: opened Fill-ups
+- `063.png` tablet: Settings › Fill-ups › Odometer on each fill-up (switched)
+  - Odometer on each fill-up: switched on, then back
+- `064.png` tablet: Settings › Fill-ups › Home electricity price, 30c/kWh (a list of 9)
+  - Home electricity price, 30c/kWh: opened a list of 9 choices
+- `065.png` tablet: Settings › Fill-ups › Remind me to log a fill-up (switched)
+  - Remind me to log a fill-up: switched on, then back
+- `066.png` tablet: Settings › Discounts
+  - Discounts: opened Discounts
+- `067.png` tablet: Settings › Discounts › Add a discount
+  - Add a discount: opened Add a discount
+- `068.png` tablet: Settings › Discounts › Add a discount › Once, until used (switched)
+  - Once, until used: switched on, then back
+- `069.png` tablet: Settings › Discounts › Add a discount › Save (over the page)
+  - Save: changed the page
+  - (came back to Add a discount, not Discounts)
+  - (came back to Add a discount, not Settings)
