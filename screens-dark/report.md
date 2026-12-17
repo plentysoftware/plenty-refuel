@@ -1,0 +1,224 @@
+# Screens check: org.plentysoftware.refuel.debug
+
+## Problems
+
+None.
+
+## dark
+
+- `001.png` dark: first open 1
+- `002.png` dark: first open 2
+- `003.png` dark: first open 3
+- `004.png` dark: main screen
+- `005.png` dark: Settings
+- `006.png` dark: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `007.png` dark: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `008.png` dark: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `009.png` dark: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `010.png` dark: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `011.png` dark: Settings › Your data
+  - Your data: opened Your data
+- `012.png` dark: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+- `013.png` dark: Settings › Your data › Choose what to import (over the page)
+  - Choose what to import: opened a dialog
+- `014.png` dark: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: opened another app or Android's own screen
+  - Share: opened another app or Android's own screen
+- `015.png` dark: Settings › Your data › Transfer between devices › Send to a device nearby
+  - Send to a device nearby: opened Other ways to sync
+  - From a file: opened another app or Android's own screen
+- `016.png` dark: Settings › Your data › Transfer between devices › Scan another device's code
+  - Scan another device's code: opened Other ways to sync
+  - Export fill-ups as CSV: opened another app or Android's own screen
+  - Bring in fill-ups from a CSV: opened another app or Android's own screen
+- `017.png` dark: Settings › Your data › What's stored (over the page)
+  - What's stored: changed the page
+- `018.png` dark: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+  - Back up now, 2 minutes ago: opened another app or Android's own screen
+- `019.png` dark: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `020.png` dark: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `021.png` dark: Settings › Your cars
+  - Your cars: opened Your cars
+- `022.png` dark: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L
+  - Hatchback, Main car. Petrol · U91 · 50 L: opened Hatchback
+- `023.png` dark: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Petrol (switched)
+  - Petrol: switched (no change shown), then back
+- `024.png` dark: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Diesel (switched)
+  - Diesel: switched on, then back
+- `025.png` dark: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › LPG (switched)
+  - LPG: switched on, then back
+- `026.png` dark: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Electric (switched)
+  - Electric: switched on, then back
+- `027.png` dark: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Plug-in hybrid (switched)
+  - Plug-in hybrid: switched on, then back
+- `028.png` dark: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U91 (switched)
+  - U91: switched (no change shown), then back
+- `029.png` dark: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
+  - Save: closed Hatchback, back to Your cars
+  - (opened Hatchback again to carry on)
+- `030.png` dark: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U95 (switched)
+  - U95: switched on, then back
+- `031.png` dark: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U98 (switched)
+  - U98: switched on, then back
+- `032.png` dark: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E10 (switched)
+  - E10: switched on, then back
+- `033.png` dark: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E85 (switched)
+  - E85: switched on, then back
+- `034.png` dark: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `035.png` dark: Settings › Your cars › My car. Petrol · U91
+  - My car. Petrol · U91: opened My car
+- `036.png` dark: Settings › Your cars › My car. Petrol · U91 › Petrol (switched)
+  - Petrol: switched (no change shown), then back
+- `037.png` dark: Settings › Your cars › My car. Petrol · U91 › Diesel (switched)
+  - Diesel: switched on, then back
+- `038.png` dark: Settings › Your cars › My car. Petrol · U91 › LPG (switched)
+  - LPG: switched on, then back
+- `039.png` dark: Settings › Your cars › My car. Petrol · U91 › Electric (switched)
+  - Electric: switched on, then back
+- `040.png` dark: Settings › Your cars › My car. Petrol · U91 › Plug-in hybrid (switched)
+  - Plug-in hybrid: switched on, then back
+- `041.png` dark: Settings › Your cars › My car. Petrol · U91 › U91 (switched)
+  - U91: switched (no change shown), then back
+- `042.png` dark: Settings › Your cars › My car. Petrol · U91 › Save (back to Your cars)
+  - Save: closed My car, back to Your cars
+  - (opened My car again to carry on)
+- `043.png` dark: Settings › Your cars › My car. Petrol · U91 › U95 (switched)
+  - U95: switched on, then back
+- `044.png` dark: Settings › Your cars › My car. Petrol · U91 › U98 (switched)
+  - U98: switched on, then back
+- `045.png` dark: Settings › Your cars › My car. Petrol · U91 › E10 (switched)
+  - E10: switched on, then back
+- `046.png` dark: Settings › Your cars › My car. Petrol · U91 › E85 (switched)
+  - E85: switched on, then back
+- `047.png` dark: Settings › Your cars › My car. Petrol · U91 › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `048.png` dark: Settings › Your cars › Add a car
+  - Add a car: opened Add a car
+- `049.png` dark: Settings › Your cars › Add a car › Petrol (switched)
+  - Petrol: switched on, then back
+- `050.png` dark: Settings › Your cars › Add a car › Diesel (switched)
+  - Diesel: switched on, then back
+- `051.png` dark: Settings › Your cars › Add a car › LPG (switched)
+  - LPG: switched on, then back
+- `052.png` dark: Settings › Your cars › Add a car › Electric (switched)
+  - Electric: switched on, then back
+- `053.png` dark: Settings › Your cars › Add a car › Plug-in hybrid (switched)
+  - Plug-in hybrid: switched on, then back
+- `054.png` dark: Settings › Your cars › Add a car › U91 (switched)
+  - U91: switched (no change shown), then back
+- `055.png` dark: Settings › Your cars › Add a car › Save (back to Your cars)
+  - Save: closed Add a car, back to Your cars
+  - (opened Add a car again to carry on)
+- `056.png` dark: Settings › Your cars › Add a car › U95 (switched)
+  - U95: switched on, then back
+- `057.png` dark: Settings › Your cars › Add a car › U98 (switched)
+  - U98: switched on, then back
+- `058.png` dark: Settings › Your cars › Add a car › E10 (switched)
+  - E10: switched on, then back
+- `059.png` dark: Settings › Your cars › Add a car › E85 (switched)
+  - E85: switched on, then back
+- `060.png` dark: Settings › Your cars › Add a car › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `061.png` dark: Settings › Your cars › Switch cars on Nearby (switched)
+  - Switch cars on Nearby: switched on, then back
+- `062.png` dark: Settings › Fill-ups
+  - Fill-ups: opened Fill-ups
+- `063.png` dark: Settings › Fill-ups › Odometer on each fill-up (switched)
+  - Odometer on each fill-up: switched on, then back
+- `064.png` dark: Settings › Fill-ups › Home electricity price, 30c/kWh (a list of 9)
+  - Home electricity price, 30c/kWh: opened a list of 9 choices
+- `065.png` dark: Settings › Fill-ups › Remind me to log a fill-up (switched)
+  - Remind me to log a fill-up: switched on, then back
+- `066.png` dark: Settings › Discounts
+  - Discounts: opened Discounts
+- `067.png` dark: Settings › Discounts › Add a discount
+  - Add a discount: opened Add a discount
+- `068.png` dark: Settings › Discounts › Add a discount › Once, until used (switched)
+  - Once, until used: switched on, then back
+- `069.png` dark: Settings › Discounts › Add a discount › Save (over the page)
+  - Save: changed the page
+  - (asked whether to save the changes: left without saving)
+- `070.png` dark: Settings › Discounts › Show prices with discounts taken off (switched)
+  - Show prices with discounts taken off: switched on, then back
+  - Fuels and chargers: did nothing on screen
+- `071.png` dark: Settings › Price alerts
+  - Price alerts: opened Price alerts
+- `072.png` dark: Settings › Price alerts › Add an alert
+  - Add an alert: opened Add an alert
+- `073.png` dark: Settings › Price alerts › Add an alert › Fuel (switched)
+  - Fuel: switched (no change shown), then back
+- `074.png` dark: Settings › Price alerts › Add an alert › Charging (switched)
+  - Charging: switched on, then back
+- `075.png` dark: Settings › Price alerts › Add an alert › U91 (switched)
+  - U91: switched (no change shown), then back
+- `076.png` dark: Settings › Price alerts › Add an alert › U95 (switched)
+  - U95: switched on, then back
+- `077.png` dark: Settings › Price alerts › Add an alert › U98 (switched)
+  - U98: switched on, then back
+- `078.png` dark: Settings › Price alerts › Add an alert › E10 (switched)
+  - E10: switched on, then back
+- `079.png` dark: Settings › Price alerts › Add an alert › E85 (switched)
+  - E85: switched on, then back
+- `080.png` dark: Settings › Price alerts › Add an alert › Diesel (switched)
+  - Diesel: switched on, then back
+  - Save: did nothing on screen
+- `081.png` dark: Settings › Price alerts › Add an alert › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+- `082.png` dark: Settings › Price alerts › Add an alert › LPG (switched)
+  - LPG: switched on, then back
+- `083.png` dark: Settings › Price alerts › Add an alert › Near Home (switched)
+  - Near Home: switched (no change shown), then back
+- `084.png` dark: Settings › Price alerts › Add an alert › Near Work (switched)
+  - Near Work: switched on, then back
+- `085.png` dark: Settings › Price alerts › Add an alert › Anywhere I am (switched)
+  - Anywhere I am: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `086.png` dark: Settings › Price alerts › Check every, Every 30 minutes (over the page)
+  - Check every, Every 30 minutes: opened a dialog
+- `087.png` dark: Settings › Price alerts › Quiet hours, 10 pm – 6 am (over the page)
+  - Quiet hours, 10 pm – 6 am: opened a dialog
+- `088.png` dark: Settings › Map and list
+  - Map and list: opened Map and list
+- `089.png` dark: Settings › Map and list › Opens on, Map (over the page)
+  - Opens on, Map: opened a dialog
+- `090.png` dark: Settings › Map and list › Search within, 5 km (over the page)
+  - Search within, 5 km: opened a dialog
+- `091.png` dark: Settings › Map and list › Nearby sorts by, Price (over the page)
+  - Nearby sorts by, Price: opened a dialog
+- `092.png` dark: Settings › Map and list › Map style, Follows the theme (over the page)
+  - Map style, Follows the theme: opened a dialog
+- `093.png` dark: Settings › Map and list › Show closed stations (switched)
+  - Show closed stations: switched on, then back
+- `094.png` dark: Settings › Map and list › Show stations out of your fuel (switched)
+  - Show stations out of your fuel: switched (no change shown), then back
+- `095.png` dark: Settings › Map and list › "Worth the drive?" line (switched)
+  - "Worth the drive?" line: switched on, then back
+- `096.png` dark: Settings › Map and list › Home, Home (over the page)
+  - Home, Home: opened a dialog
+- `097.png` dark: Settings › Map and list › Show in Home Assistant (switched)
+  - Show in Home Assistant: switched on, then back
+- `098.png` dark: Settings › Map and list › Work, Not set (over the page)
+  - Work, Not set: opened a dialog
+- `099.png` dark: Settings › Trends and history
+  - Trends and history: opened Trends and history
+- `100.png` dark: Settings › Trends and history › Keep price history on this phone, 3 months (over the page)
+  - Keep price history on this phone, 3 months: opened a dialog
+- `101.png` dark: Settings › Trends and history › Trends area, Home (over the page)
+  - Trends area, Home: opened a dialog
+- `102.png` dark: Settings › Trends and history › Show WA's tomorrow prices (switched)
+  - Show WA's tomorrow prices: switched on, then back
