@@ -1,34 +1,34 @@
 # screens-rust-small-phone: success
 
-- commit: 9c8e68ed40f2038e766b08ce4cf767bd9184774b
+- commit: 8e7d173e81795fc423dfdb9cdf70292f15582437
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-refuel/actions/runs/49938010831
-- time: 2026-12-17T00:12:05Z
+- run: https://github.com/plentysoftware/plenty-refuel/actions/runs/49939946278
+- time: 2026-12-17T00:32:54Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+> Task :shell:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :shell-map:compileDebugKotlin NO-SOURCE
+> Task :shell:bundleLibCompileToJarDebug
 > Task :shell-map:compileDebugJavaWithJavac
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
 > Task :shell-map:bundleLibCompileToJarDebug
-> Task :shell:mergeDebugAssets
+> Task :app:compressDebugAssets
 > Task :app:compileDebugKotlin NO-SOURCE
 > Task :app:compileDebugJavaWithJavac
-> Task :shell-map:generateDebugAssets UP-TO-DATE
-> Task :shell-map:mergeDebugAssets
-> Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets
 > Task :app:generateDebugGlobalSynthetics
 > Task :app:compressDebugJavaRes NO-SOURCE
 > Task :shell:compressDebugJavaRes NO-SOURCE
 > Task :shell-map:compressDebugJavaRes NO-SOURCE
 > Task :app:mergeDebugJavaResource
 > Task :app:desugarDebugFileDependencies
-> Task :shell-map:bundleLibRuntimeToDirDebug
 > Task :app:checkDebugDuplicateClasses
+> Task :shell-map:bundleLibRuntimeToDirDebug
 > Task :shell:bundleLibRuntimeToDirDebug
 > Task :shell:writeDebugAarMetadata
 > Task :shell-map:writeDebugAarMetadata
@@ -45,8 +45,9 @@
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:81 to replace other declarations but no other declaration present
 
 > Task :shell-map:extractDeepLinksDebug
-> Task :shell-map:processDebugManifest
 > Task :shell:mapDebugSourceSetPaths
+> Task :shell-map:processDebugManifest
+> Task :shell:compileDebugLibraryResources
 > Task :app:mergeDebugResources
 
 > Task :app:processDebugMainManifest
@@ -64,31 +65,26 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 
 > Task :app:processDebugManifest
 > Task :shell-map:mapDebugSourceSetPaths
-> Task :shell:compileDebugLibraryResources
 > Task :shell-map:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
 > Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
 > Task :shell-map:mergeDebugJniLibFolders
 > Task :shell-map:mergeDebugNativeLibs NO-SOURCE
 > Task :shell-map:copyDebugJniLibsProjectOnly
-> Task :app:mergeExtDexDebug
 > Task :app:processDebugResources
+> Task :app:mergeExtDexDebug
 > Task :app:validateSigningDebug
 > Task :app:dexBuilderDebug
 > Task :app:mergeProjectDexDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeDebugNativeLibs
 > Task :shell:checkDebugAarMetadata
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libmaplibre.so, libplenty_refuel.so. Run with --info option to learn more.
-
+> Task :app:mergeDebugNativeLibs
 > Task :shell:extractDebugAnnotations
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
@@ -96,10 +92,11 @@ Unable to strip the following libraries, packaging them as they are: libmaplibre
 > Task :shell:prepareDebugArtProfile
 > Task :shell:prepareLintJarForPublish
 > Task :shell:mergeDebugJavaResource
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libmaplibre.so, libplenty_refuel.so. Run with --info option to learn more.
+
 > Task :shell-map:checkDebugAarMetadata
-> Task :app:packageDebug
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
 > Task :shell:syncDebugLibJars
 > Task :shell:bundleDebugAar
 > Task :shell:assembleDebug
@@ -115,7 +112,10 @@ Unable to strip the following libraries, packaging them as they are: libmaplibre
 > Task :shell-map:syncDebugLibJars
 > Task :shell-map:bundleDebugAar
 > Task :shell-map:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797466079131.json
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797466802588.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-refuel/plenty-refuel/android/build/reports/problems/problems-report.html
 
@@ -125,9 +125,9 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 16s
+BUILD SUCCESSFUL in 1m 46s
 91 actionable tasks: 91 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 made-up person seeded and screenshots allowed (files/rust: 2 files)
-7 screenshots, 0 problems: out/report.md
+29 screenshots, 0 problems: out/report.md
 ```
