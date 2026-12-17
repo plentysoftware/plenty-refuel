@@ -8,6 +8,7 @@ use std::io::Cursor;
 
 use plenty_backup::csv::{line, Quote};
 use plenty_backup::everything::{self, Entry as ZipEntry, Info, Part};
+use plenty_store::binfile;
 use refuel::model::{Car, Record, COLLECTION};
 use serde_json::{json, Value};
 
@@ -49,17 +50,17 @@ pub fn backup_name(phone: &dyn Phone) -> String {
     file_name(phone, "zip")
 }
 
-/// Refuel's backup: every record (with its id and whether it's in the bin) and the settings that travel.
+/// Refuel's backup: every record (with its id), the recycle bin (Plenty Core's `bin.json`, each with its deletion
+/// day) and the settings that travel.
 pub fn backup(k: &Kept, phone: &dyn Phone) -> Result<Vec<u8>, String> {
-    // the bin's records go too (store.list leaves them out), marked as deleted
     let records: Vec<Value> = k
         .store
         .list(COLLECTION)
         .unwrap_or_default()
         .into_iter()
-        .chain(k.store.bin(COLLECTION).unwrap_or_default())
         .map(|s| json!({"id": s.id, "share": s.share, "deleted": s.deleted, "data": s.data}))
         .collect();
+    let now = phone.now();
     let data = serde_json::to_vec(&json!({"collection": COLLECTION, "records": records}))
         .map_err(|e| e.to_string())?;
     let settings = Value::Object(k.settings.travelling())
@@ -71,6 +72,9 @@ pub fn backup(k: &Kept, phone: &dyn Phone) -> Result<Vec<u8>, String> {
         }),
         Part::new("settings", &["settings"], move || {
             Ok(ZipEntry::bytes("settings.json", settings))
+        }),
+        everything::bin_part(|| {
+            binfile::write(&k.store, &[COLLECTION], now).map_err(|e| e.to_string())
         }),
     ];
     let info = Info {
@@ -113,8 +117,30 @@ fn add_record(k: &Kept, phone: &dyn Phone, id: &str, d: &Value, binned: bool) ->
     true
 }
 
-/// Brings a backup back (a zip), or an export file (`PLENTYREFUEL1:`): records that aren't here are added (the
-/// bin's stay in the bin); settings are taken in. `only` limits an export file to the parts ticked. Gives how many
+/// A backup's `bin.json` with only the parts ticked (all of it when `only` is None).
+fn bin_of(bytes: &[u8], only: Option<&[&str]>) -> Vec<u8> {
+    let Some(o) = only else {
+        return bytes.to_vec();
+    };
+    let Ok(mut v) = serde_json::from_slice::<Value>(bytes) else {
+        return bytes.to_vec();
+    };
+    if let Some(items) = v.get_mut("bin").and_then(Value::as_array_mut) {
+        items.retain(|i| {
+            let kind = i
+                .get("data")
+                .and_then(|d| d.get("kind"))
+                .and_then(Value::as_str)
+                .unwrap_or("");
+            part_of(kind).is_some_and(|p| o.contains(&p))
+        });
+    }
+    serde_json::to_vec(&v).unwrap_or_default()
+}
+
+/// Brings a backup back (a zip), or an export file (`PLENTYREFUEL1:`): records that aren't here are added, and the
+/// bin's go back into the bin with their own deletion day (Plenty Core's `bin.json`; a backup made before it kept
+/// them in `data/refuel.json` marked as deleted, and those still come back to the bin); settings are taken in. `only` limits an export file to the parts ticked. Gives how many
 /// records were added.
 pub fn restore(
     k: &mut Kept,
@@ -131,10 +157,11 @@ pub fn restore(
         return import_file(k, phone, text, only);
     }
     let mut data = Vec::new();
-    let opened = everything::open(Cursor::new(bytes), &mut data).map_err(|e| e.to_string())?;
-    if opened.is_none() {
+    let Some(opened) =
+        everything::open(Cursor::new(bytes), &mut data).map_err(|e| e.to_string())?
+    else {
         return Err(crate::w("rf_not_an_export"));
-    }
+    };
     let v: Value = serde_json::from_slice(&data).map_err(|_| crate::w("rf_not_an_export"))?;
     let mut added = 0;
     for r in v
@@ -150,10 +177,15 @@ pub fn restore(
         if only.is_some_and(|o| !part_of(kind).is_some_and(|p| o.contains(&p))) {
             continue;
         }
+        // a backup made before bin.json kept the bin's records here, marked as deleted
         let binned = r.get("deleted").and_then(Value::as_bool) == Some(true);
         if add_record(k, phone, id, d, binned) {
             added += 1;
         }
+    }
+    if let Some(bin) = opened.bin() {
+        added +=
+            binfile::restore(&k.store, &bin_of(bin, only), &[COLLECTION], phone.now()).unwrap_or(0);
     }
     let _ = k.save();
     Ok(added)
@@ -392,6 +424,57 @@ mod tests {
         assert_eq!(bin.len(), 1, "the binned fill-up is back in the bin");
         assert_eq!(bin[0].0, "f1");
         assert!(k2.fillups().is_empty(), "and not in the fill-ups");
+        // in Plenty Core's bin.json, not in the data file
+        let mut data = Vec::new();
+        let opened = everything::open(Cursor::new(&zip), &mut data)
+            .unwrap()
+            .unwrap();
+        assert!(opened.bin().is_some());
+        assert!(!String::from_utf8(data).unwrap().contains("\"f1\""));
+        // only the parts ticked
+        let c = tempfile::tempdir().unwrap();
+        let mut k3 = Kept::open(c.path()).unwrap();
+        assert_eq!(restore(&mut k3, &P, &zip, Some(&["cars"])).unwrap(), 1);
+        assert!(k3.bin().is_empty());
+    }
+
+    #[test]
+    fn a_backup_from_before_bin_json_still_brings_its_bin_back() {
+        let car = Record::Car(Car {
+            name: "Ute".into(),
+            ..Car::default()
+        });
+        let fill = Record::Fillup(Fillup {
+            car: "c1".into(),
+            at: "2026-12-09T07:40:00+10:00[Australia/Brisbane]".into(),
+            amount: 41_200,
+            ..Fillup::default()
+        });
+        let data = serde_json::to_vec(&json!({"collection": COLLECTION, "records": [
+            {"id": "c1", "share": null, "deleted": false, "data": car.to_value()},
+            {"id": "f1", "share": null, "deleted": true, "data": fill.to_value()},
+        ]}))
+        .unwrap();
+        let parts = vec![Part::new("data:refuel", &["data"], move || {
+            Ok(ZipEntry::bytes("data/refuel.json", data))
+        })];
+        let info = Info {
+            app: crate::APP_ID.into(),
+            app_name: "Plenty Refuel".into(),
+            version: Some("0.1.0".into()),
+            made: P.now(),
+        };
+        let mut zip = Cursor::new(Vec::new());
+        everything::write(&mut zip, parts, &info).unwrap();
+        let b = tempfile::tempdir().unwrap();
+        let mut k = Kept::open(b.path()).unwrap();
+        assert_eq!(restore(&mut k, &P, &zip.into_inner(), None).unwrap(), 2);
+        assert_eq!(
+            k.bin().len(),
+            1,
+            "the old file's binned fill-up is in the bin"
+        );
+        assert!(k.fillups().is_empty());
     }
 
     #[test]

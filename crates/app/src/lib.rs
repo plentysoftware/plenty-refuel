@@ -288,6 +288,7 @@ impl Ui {
                 (l.on, l.after_ms)
             },
             online: screens::online_rows(&self.k),
+            privacy: Default::default(),
         }
     }
 
@@ -700,6 +701,7 @@ fn settings_tapped(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, s: usi
                 open_colour(win, &title, key, &palette, chosen);
             }
         }
+        Tapped::Open(url) => phone.open_link(&url),
         Tapped::Nothing => {}
     }
 }
