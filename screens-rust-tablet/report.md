@@ -2,7 +2,7 @@
 
 ## Problems
 
-None.
+- tablet: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save: closed Hatchback, and it couldn't be opened again from Your cars to walk the rest of it
 
 ## tablet
 
@@ -74,8 +74,15 @@ None.
   - E85: switched on, then back
 - `033.png` tablet: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Premium diesel (switched)
   - Premium diesel: switched (no change shown), then back
-- `034.png` tablet: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save
-  - Save: opened Your cars
-  - (came back to Settings, not Hatchback)
-  - (came back to Map, not Your cars)
-  - (came back to , not Settings)
+- `034.png` tablet: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
+  - Save: closed Hatchback, back to Your cars
+- `035.png` tablet: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85
+  - Hatchback, Main car. Plug-in hybrid · E85: opened Hatchback
+- `036.png` tablet: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85 › Type 2 (switched)
+  - Type 2: switched on, then back
+- `037.png` tablet: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85 › CCS2 (switched)
+  - CCS2: switched on, then back
+- `038.png` tablet: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85 › CHAdeMO (switched)
+  - CHAdeMO: switched on, then back
+  - (came back to Hatchback, not Your cars)
+  - (came back to Your cars, not Settings)
