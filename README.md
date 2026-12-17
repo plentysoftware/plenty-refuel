@@ -108,6 +108,8 @@ cargo test --workspace
 
 No ads, no account, no analytics, no tracking. Your location stays on your phone: price and charger requests ask only for a whole state or a wide square of the map, never where you are. Your keys stay on your phone (or on your own server). Nothing goes anywhere else.
 
+How each promise is kept, and how to report a security problem privately: [SECURITY.md](SECURITY.md).
+
 ## Part of Plenty Software
 
 Plenty Refuel is made by [Plenty Software](https://plentysoftware.org/), on Plenty Core, the Rust base every Plenty app shares.
