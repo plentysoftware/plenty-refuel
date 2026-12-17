@@ -1,9 +1,9 @@
-# screens-rust-large-text: failure
+# screens-rust-large-text: success
 
-- commit: a36ca7f4ec97cdb825d184426a1af39718c1a7a3
+- commit: d0c599cbba209f21e790d5e8cde020a3aded717f
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-refuel/actions/runs/50003518072
-- time: 2026-12-17T08:16:46Z
+- run: https://github.com/plentysoftware/plenty-refuel/actions/runs/50021412593
+- time: 2026-12-17T10:03:33Z
 
 ## Errors
 ```
@@ -27,27 +27,28 @@
 > Task :shell-map:compressDebugJavaRes NO-SOURCE
 > Task :app:mergeDebugJavaResource
 > Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
 > Task :shell-map:bundleLibRuntimeToDirDebug
 > Task :shell:writeDebugAarMetadata
-> Task :app:checkDebugDuplicateClasses
-> Task :shell-map:writeDebugAarMetadata
 > Task :shell:bundleLibRuntimeToDirDebug
+> Task :shell-map:writeDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :app:checkDebugAarMetadata
+> Task :app:mergeExtDexDebug
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
-> Task :app:mergeExtDexDebug
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-refuel/plenty-refuel/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
 
 > Task :shell-map:extractDeepLinksDebug
-> Task :shell-map:processDebugManifest
-> Task :app:mergeDebugResources
 > Task :app:mergeLibDexDebug
+> Task :shell-map:processDebugManifest
+> Task :shell:mapDebugSourceSetPaths
+> Task :app:mergeDebugResources
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-refuel/plenty-refuel/android/app/src/main/AndroidManifest.xml:23:37-70 Warning:
@@ -63,7 +64,6 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
 > Task :shell-map:mapDebugSourceSetPaths
 > Task :app:processDebugManifestForPackage
 > Task :shell:compileDebugLibraryResources
@@ -71,8 +71,8 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell-map:mergeDebugJniLibFolders
 > Task :shell:copyDebugJniLibsProjectOnly
+> Task :shell-map:mergeDebugJniLibFolders
 > Task :shell-map:mergeDebugNativeLibs NO-SOURCE
 > Task :shell-map:copyDebugJniLibsProjectOnly
 > Task :app:processDebugResources
@@ -115,7 +115,7 @@ Unable to strip the following libraries, packaging them as they are: libmaplibre
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797494219640.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797500057532.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-refuel/plenty-refuel/android/build/reports/problems/problems-report.html
 
@@ -125,9 +125,9 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 54s
+BUILD SUCCESSFUL in 1m 53s
 91 actionable tasks: 91 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 made-up person seeded and screenshots allowed (files/rust: 2 files)
-38 screenshots, 1 problems: out/report.md
+92 screenshots, 0 problems: out/report.md
 ```
