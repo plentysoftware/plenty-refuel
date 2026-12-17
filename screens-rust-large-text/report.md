@@ -83,6 +83,6 @@
 - `037.png` large-text: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85 › CCS2 (switched)
   - CCS2: switched on, then back
 - `038.png` large-text: Settings › Your cars › Hatchback, Main car. Plug-in hybrid · E85 › CHAdeMO (switched)
-  - CHAdeMO: switched on, then back
+  - CHAdeMO: switched (no change shown), then back
   - (came back to Hatchback, not Your cars)
   - (came back to Your cars, not Settings)
