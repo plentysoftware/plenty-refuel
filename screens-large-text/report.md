@@ -1,0 +1,245 @@
+# Screens check: org.plentysoftware.refuel.debug
+
+## Problems
+
+None.
+
+## large-text
+
+- `001.png` large-text: first open 1
+- `002.png` large-text: first open 2
+- `003.png` large-text: first open 3
+- `004.png` large-text: main screen
+- `005.png` large-text: Settings
+- `006.png` large-text: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `007.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `008.png` large-text: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `009.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `010.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `011.png` large-text: Settings › Your data
+  - Your data: opened Your data
+- `012.png` large-text: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+- `013.png` large-text: Settings › Your data › Choose what to import (over the page)
+  - Choose what to import: opened a dialog
+- `014.png` large-text: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: opened another app or Android's own screen
+  - Share: opened another app or Android's own screen
+- `015.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby
+  - Send to a device nearby: opened Other ways to sync
+  - From a file: opened another app or Android's own screen
+- `016.png` large-text: Settings › Your data › Transfer between devices › Scan another device's code
+  - Scan another device's code: opened Other ways to sync
+  - Export fill-ups as CSV: did nothing on screen
+  - Bring in fill-ups from a CSV: opened another app or Android's own screen
+- `017.png` large-text: Settings › Your data › What's stored (over the page)
+  - What's stored: changed the page
+- `018.png` large-text: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+  - Back up now, 3 minutes ago: opened another app or Android's own screen
+- `019.png` large-text: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `020.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `021.png` large-text: Settings › Your cars
+  - Your cars: opened Your cars
+- `022.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L
+  - Hatchback, Main car. Petrol · U91 · 50 L: opened Hatchback
+- `023.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Petrol (switched)
+  - Petrol: switched (no change shown), then back
+- `024.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Diesel (switched)
+  - Diesel: switched on, then back
+- `025.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › LPG (switched)
+  - LPG: switched on, then back
+- `026.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Electric (switched)
+  - Electric: switched on, then back
+- `027.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Plug-in hybrid (switched)
+  - Plug-in hybrid: switched on, then back
+- `028.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U91 (switched)
+  - U91: switched (no change shown), then back
+- `029.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U95 (switched)
+  - U95: switched on, then back
+- `030.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U98 (switched)
+  - U98: switched on, then back
+- `031.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E10 (switched)
+  - E10: switched on, then back
+- `032.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E85 (switched)
+  - E85: switched on, then back
+- `033.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
+  - Save: closed Hatchback, back to Your cars
+  - (opened Hatchback again to carry on)
+- `034.png` large-text: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `035.png` large-text: Settings › Your cars › My car. Petrol · U91
+  - My car. Petrol · U91: opened My car
+- `036.png` large-text: Settings › Your cars › My car. Petrol · U91 › Petrol (switched)
+  - Petrol: switched (no change shown), then back
+- `037.png` large-text: Settings › Your cars › My car. Petrol · U91 › Diesel (switched)
+  - Diesel: switched on, then back
+- `038.png` large-text: Settings › Your cars › My car. Petrol · U91 › LPG (switched)
+  - LPG: switched on, then back
+- `039.png` large-text: Settings › Your cars › My car. Petrol · U91 › Electric (switched)
+  - Electric: switched on, then back
+- `040.png` large-text: Settings › Your cars › My car. Petrol · U91 › Plug-in hybrid (switched)
+  - Plug-in hybrid: switched on, then back
+- `041.png` large-text: Settings › Your cars › My car. Petrol · U91 › U91 (switched)
+  - U91: switched (no change shown), then back
+- `042.png` large-text: Settings › Your cars › My car. Petrol · U91 › U95 (switched)
+  - U95: switched on, then back
+- `043.png` large-text: Settings › Your cars › My car. Petrol · U91 › U98 (switched)
+  - U98: switched on, then back
+- `044.png` large-text: Settings › Your cars › My car. Petrol · U91 › E10 (switched)
+  - E10: switched on, then back
+- `045.png` large-text: Settings › Your cars › My car. Petrol · U91 › E85 (switched)
+  - E85: switched on, then back
+- `046.png` large-text: Settings › Your cars › My car. Petrol · U91 › Save (back to Your cars)
+  - Save: closed My car, back to Your cars
+  - (opened My car again to carry on)
+- `047.png` large-text: Settings › Your cars › My car. Petrol · U91 › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `048.png` large-text: Settings › Your cars › Add a car
+  - Add a car: opened Add a car
+- `049.png` large-text: Settings › Your cars › Add a car › Petrol (switched)
+  - Petrol: switched on, then back
+- `050.png` large-text: Settings › Your cars › Add a car › Diesel (switched)
+  - Diesel: switched on, then back
+- `051.png` large-text: Settings › Your cars › Add a car › LPG (switched)
+  - LPG: switched on, then back
+- `052.png` large-text: Settings › Your cars › Add a car › Electric (switched)
+  - Electric: switched on, then back
+- `053.png` large-text: Settings › Your cars › Add a car › Plug-in hybrid (switched)
+  - Plug-in hybrid: switched on, then back
+- `054.png` large-text: Settings › Your cars › Add a car › U91 (switched)
+  - U91: switched (no change shown), then back
+- `055.png` large-text: Settings › Your cars › Add a car › U95 (switched)
+  - U95: switched on, then back
+- `056.png` large-text: Settings › Your cars › Add a car › U98 (switched)
+  - U98: switched on, then back
+- `057.png` large-text: Settings › Your cars › Add a car › E10 (switched)
+  - E10: switched on, then back
+- `058.png` large-text: Settings › Your cars › Add a car › E85 (switched)
+  - E85: switched on, then back
+- `059.png` large-text: Settings › Your cars › Add a car › Save (back to Your cars)
+  - Save: closed Add a car, back to Your cars
+  - (opened Add a car again to carry on)
+- `060.png` large-text: Settings › Your cars › Add a car › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `061.png` large-text: Settings › Your cars › Switch cars on Nearby (switched)
+  - Switch cars on Nearby: switched on, then back
+- `062.png` large-text: Settings › Fill-ups
+  - Fill-ups: opened Fill-ups
+- `063.png` large-text: Settings › Fill-ups › Odometer on each fill-up (switched)
+  - Odometer on each fill-up: switched on, then back
+- `064.png` large-text: Settings › Fill-ups › Home electricity price, 30c/kWh (over the page)
+  - Home electricity price, 30c/kWh: opened a dialog
+- `065.png` large-text: Settings › Fill-ups › Remind me to log a fill-up (switched)
+  - Remind me to log a fill-up: switched on, then back
+- `066.png` large-text: Settings › Discounts
+  - Discounts: opened Discounts
+- `067.png` large-text: Settings › Discounts › Add a discount
+  - Add a discount: opened Add a discount
+- `068.png` large-text: Settings › Discounts › Add a discount › Once, until used (switched)
+  - Once, until used: switched on, then back
+- `069.png` large-text: Settings › Discounts › Add a discount › Save (over the page)
+  - Save: changed the page
+  - (asked whether to save the changes: left without saving)
+- `070.png` large-text: Settings › Discounts › Show prices with discounts taken off (switched)
+  - Show prices with discounts taken off: switched on, then back
+- `071.png` large-text: Settings › Fuels and chargers
+  - Fuels and chargers: opened Fuels and chargers
+- `072.png` large-text: Settings › Fuels and chargers › U91, Not starred (over the page)
+  - U91, Not starred: changed the page
+- `073.png` large-text: Settings › Fuels and chargers › U91, Starred (over the page)
+  - U91, Starred: changed the page
+- `074.png` large-text: Settings › Fuels and chargers › U95, Not starred (over the page)
+  - U95, Not starred: changed the page
+- `075.png` large-text: Settings › Fuels and chargers › U95, Starred (over the page)
+  - U95, Starred: changed the page
+- `076.png` large-text: Settings › Fuels and chargers › U98, Not starred (over the page)
+  - U98, Not starred: changed the page
+- `077.png` large-text: Settings › Fuels and chargers › U98, Starred (over the page)
+  - U98, Starred: changed the page
+- `078.png` large-text: Settings › Fuels and chargers › E10, Not starred (over the page)
+  - E10, Not starred: changed the page
+- `079.png` large-text: Settings › Fuels and chargers › E10, Starred (over the page)
+  - E10, Starred: changed the page
+- `080.png` large-text: Settings › Fuels and chargers › E85, Not starred (over the page)
+  - E85, Not starred: changed the page
+- `081.png` large-text: Settings › Fuels and chargers › E85, Starred (over the page)
+  - E85, Starred: changed the page
+- `082.png` large-text: Settings › Fuels and chargers › Diesel, Not starred (over the page)
+  - Diesel, Not starred: changed the page
+- `083.png` large-text: Settings › Fuels and chargers › Diesel, Starred (over the page)
+  - Diesel, Starred: changed the page
+- `084.png` large-text: Settings › Fuels and chargers › Premium diesel, Not starred (over the page)
+  - Premium diesel, Not starred: changed the page
+- `085.png` large-text: Settings › Fuels and chargers › Premium diesel, Starred (over the page)
+  - Premium diesel, Starred: changed the page
+- `086.png` large-text: Settings › Fuels and chargers › LPG, Not starred (over the page)
+  - LPG, Not starred: changed the page
+- `087.png` large-text: Settings › Fuels and chargers › LPG, Starred (over the page)
+  - LPG, Starred: changed the page
+- `088.png` large-text: Settings › Fuels and chargers › Charging, Not starred (over the page)
+  - Charging, Not starred: changed the page
+- `089.png` large-text: Settings › Fuels and chargers › Charging, Starred (over the page)
+  - Charging, Starred: changed the page
+- `090.png` large-text: Settings › Fuels and chargers › CCS2 fast, Not starred (over the page)
+  - CCS2 fast, Not starred: changed the page
+- `091.png` large-text: Settings › Fuels and chargers › CCS2 fast, Starred (over the page)
+  - CCS2 fast, Starred: changed the page
+- `092.png` large-text: Settings › Fuels and chargers › Type 2, Not starred (over the page)
+  - Type 2, Not starred: changed the page
+- `093.png` large-text: Settings › Fuels and chargers › Type 2, Starred (over the page)
+  - Type 2, Starred: changed the page
+- `094.png` large-text: Settings › Fuels and chargers › CHAdeMO, Not starred (over the page)
+  - CHAdeMO, Not starred: changed the page
+- `095.png` large-text: Settings › Fuels and chargers › CHAdeMO, Starred (over the page)
+  - CHAdeMO, Starred: changed the page
+- `096.png` large-text: Settings › Fuels and chargers › Star my main car's fuels by itself (switched)
+  - Star my main car's fuels by itself: switched on, then back
+- `097.png` large-text: Settings › Price alerts
+  - Price alerts: opened Price alerts
+- `098.png` large-text: Settings › Price alerts › Add an alert
+  - Add an alert: opened Add an alert
+- `099.png` large-text: Settings › Price alerts › Add an alert › Fuel (switched)
+  - Fuel: switched (no change shown), then back
+- `100.png` large-text: Settings › Price alerts › Add an alert › Charging (switched)
+  - Charging: switched on, then back
+- `101.png` large-text: Settings › Price alerts › Add an alert › U91 (switched)
+  - U91: switched (no change shown), then back
+- `102.png` large-text: Settings › Price alerts › Add an alert › U95 (switched)
+  - U95: switched on, then back
+- `103.png` large-text: Settings › Price alerts › Add an alert › U98 (switched)
+  - U98: switched on, then back
+- `104.png` large-text: Settings › Price alerts › Add an alert › E10 (switched)
+  - E10: switched on, then back
+- `105.png` large-text: Settings › Price alerts › Add an alert › E85 (switched)
+  - E85: switched on, then back
+- `106.png` large-text: Settings › Price alerts › Add an alert › Diesel (switched)
+  - Diesel: switched on, then back
+  - Save: did nothing on screen
+- `107.png` large-text: Settings › Price alerts › Add an alert › Premium diesel (switched)
+  - Premium diesel: switched on, then back
+- `108.png` large-text: Settings › Price alerts › Add an alert › LPG (switched)
+  - LPG: switched on, then back
+- `109.png` large-text: Settings › Price alerts › Add an alert › Near Home (switched)
+  - Near Home: switched (no change shown), then back
+- `110.png` large-text: Settings › Price alerts › Add an alert › Near Work (switched)
+  - Near Work: switched on, then back
+- `111.png` large-text: Settings › Price alerts › Add an alert › Anywhere I am (switched)
+  - Anywhere I am: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `112.png` large-text: Settings › Price alerts › Check every, Every 30 minutes (over the page)
+  - Check every, Every 30 minutes: opened a dialog
+- `113.png` large-text: Settings › Price alerts › Quiet hours, 10 pm – 6 am (over the page)
+  - Quiet hours, 10 pm – 6 am: opened a dialog
