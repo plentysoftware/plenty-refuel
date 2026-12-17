@@ -154,110 +154,70 @@ None.
   - (asked whether to save the changes: left without saving)
 - `069.png` normal: Settings › Discounts › Show prices with discounts taken off (switched)
   - Show prices with discounts taken off: switched on, then back
-- `070.png` normal: Settings › Fuels and chargers
-  - Fuels and chargers: opened Fuels and chargers
-- `071.png` normal: Settings › Fuels and chargers › U91, Not starred (over the page)
-  - U91, Not starred: changed the page
-- `072.png` normal: Settings › Fuels and chargers › U91, Starred (over the page)
-  - U91, Starred: changed the page
-- `073.png` normal: Settings › Fuels and chargers › U95, Not starred (over the page)
-  - U95, Not starred: changed the page
-- `074.png` normal: Settings › Fuels and chargers › U95, Starred (over the page)
-  - U95, Starred: changed the page
-- `075.png` normal: Settings › Fuels and chargers › U98, Not starred (over the page)
-  - U98, Not starred: changed the page
-- `076.png` normal: Settings › Fuels and chargers › U98, Starred (over the page)
-  - U98, Starred: changed the page
-- `077.png` normal: Settings › Fuels and chargers › E10, Not starred (over the page)
-  - E10, Not starred: changed the page
-- `078.png` normal: Settings › Fuels and chargers › E10, Starred (over the page)
-  - E10, Starred: changed the page
-- `079.png` normal: Settings › Fuels and chargers › E85, Not starred (over the page)
-  - E85, Not starred: changed the page
-- `080.png` normal: Settings › Fuels and chargers › E85, Starred (over the page)
-  - E85, Starred: changed the page
-- `081.png` normal: Settings › Fuels and chargers › Diesel, Not starred (over the page)
-  - Diesel, Not starred: changed the page
-- `082.png` normal: Settings › Fuels and chargers › Diesel, Starred (over the page)
-  - Diesel, Starred: changed the page
-- `083.png` normal: Settings › Fuels and chargers › Premium diesel, Not starred (over the page)
-  - Premium diesel, Not starred: changed the page
-- `084.png` normal: Settings › Fuels and chargers › Premium diesel, Starred (over the page)
-  - Premium diesel, Starred: changed the page
-- `085.png` normal: Settings › Fuels and chargers › LPG, Not starred (over the page)
-  - LPG, Not starred: changed the page
-- `086.png` normal: Settings › Fuels and chargers › LPG, Starred (over the page)
-  - LPG, Starred: changed the page
-- `087.png` normal: Settings › Fuels and chargers › Charging, Not starred (over the page)
-  - Charging, Not starred: changed the page
-- `088.png` normal: Settings › Fuels and chargers › Charging, Starred (over the page)
-  - Charging, Starred: changed the page
-  - CCS2 fast, Not starred: did nothing on screen
-- `089.png` normal: Settings › Fuels and chargers › Type 2, Not starred (over the page)
-  - Type 2, Not starred: changed the page
-- `090.png` normal: Settings › Fuels and chargers › Type 2, Starred (over the page)
-  - Type 2, Starred: changed the page
-- `091.png` normal: Settings › Fuels and chargers › CHAdeMO, Not starred (over the page)
-  - CHAdeMO, Not starred: changed the page
-- `092.png` normal: Settings › Fuels and chargers › CHAdeMO, Starred (over the page)
-  - CHAdeMO, Starred: changed the page
-- `093.png` normal: Settings › Fuels and chargers › Star my main car's fuels by itself (switched)
-  - Star my main car's fuels by itself: switched on, then back
-- `094.png` normal: Settings › Price alerts
+  - Fuels and chargers: did nothing on screen
+- `070.png` normal: Settings › Price alerts
   - Price alerts: opened Price alerts
-- `095.png` normal: Settings › Price alerts › Add an alert
+- `071.png` normal: Settings › Price alerts › Add an alert
   - Add an alert: opened Add an alert
-- `096.png` normal: Settings › Price alerts › Add an alert › Fuel (switched)
+- `072.png` normal: Settings › Price alerts › Add an alert › Fuel (switched)
   - Fuel: switched (no change shown), then back
-- `097.png` normal: Settings › Price alerts › Add an alert › Charging (switched)
+- `073.png` normal: Settings › Price alerts › Add an alert › Charging (switched)
   - Charging: switched on, then back
-- `098.png` normal: Settings › Price alerts › Add an alert › U91 (switched)
+- `074.png` normal: Settings › Price alerts › Add an alert › U91 (switched)
   - U91: switched (no change shown), then back
-- `099.png` normal: Settings › Price alerts › Add an alert › U95 (switched)
+- `075.png` normal: Settings › Price alerts › Add an alert › U95 (switched)
   - U95: switched on, then back
-- `100.png` normal: Settings › Price alerts › Add an alert › U98 (switched)
+- `076.png` normal: Settings › Price alerts › Add an alert › U98 (switched)
   - U98: switched on, then back
-- `101.png` normal: Settings › Price alerts › Add an alert › E10 (switched)
+- `077.png` normal: Settings › Price alerts › Add an alert › E10 (switched)
   - E10: switched on, then back
-- `102.png` normal: Settings › Price alerts › Add an alert › E85 (switched)
+- `078.png` normal: Settings › Price alerts › Add an alert › E85 (switched)
   - E85: switched on, then back
-- `103.png` normal: Settings › Price alerts › Add an alert › Diesel (switched)
+- `079.png` normal: Settings › Price alerts › Add an alert › Diesel (switched)
   - Diesel: switched on, then back
   - Save: did nothing on screen
-- `104.png` normal: Settings › Price alerts › Add an alert › Premium diesel (switched)
+- `080.png` normal: Settings › Price alerts › Add an alert › Premium diesel (switched)
   - Premium diesel: switched on, then back
-- `105.png` normal: Settings › Price alerts › Add an alert › LPG (switched)
+- `081.png` normal: Settings › Price alerts › Add an alert › LPG (switched)
   - LPG: switched on, then back
-- `106.png` normal: Settings › Price alerts › Add an alert › Near Home (switched)
+- `082.png` normal: Settings › Price alerts › Add an alert › Near Home (switched)
   - Near Home: switched (no change shown), then back
-- `107.png` normal: Settings › Price alerts › Add an alert › Near Work (switched)
+- `083.png` normal: Settings › Price alerts › Add an alert › Near Work (switched)
   - Near Work: switched on, then back
-- `108.png` normal: Settings › Price alerts › Add an alert › Anywhere I am (switched)
+- `084.png` normal: Settings › Price alerts › Add an alert › Anywhere I am (switched)
   - Anywhere I am: switched on, then back
   - (asked whether to save the changes: left without saving)
-- `109.png` normal: Settings › Price alerts › Check every, Every 30 minutes (over the page)
+- `085.png` normal: Settings › Price alerts › Check every, Every 30 minutes (over the page)
   - Check every, Every 30 minutes: opened a dialog
-- `110.png` normal: Settings › Price alerts › Quiet hours, 10 pm – 6 am (over the page)
+- `086.png` normal: Settings › Price alerts › Quiet hours, 10 pm – 6 am (over the page)
   - Quiet hours, 10 pm – 6 am: opened a dialog
-- `111.png` normal: Settings › Map and list
+- `087.png` normal: Settings › Map and list
   - Map and list: opened Map and list
-- `112.png` normal: Settings › Map and list › Opens on, Map (over the page)
+- `088.png` normal: Settings › Map and list › Opens on, Map (over the page)
   - Opens on, Map: opened a dialog
-- `113.png` normal: Settings › Map and list › Search within, 5 km (over the page)
+- `089.png` normal: Settings › Map and list › Search within, 5 km (over the page)
   - Search within, 5 km: opened a dialog
-- `114.png` normal: Settings › Map and list › Nearby sorts by, Price (over the page)
+- `090.png` normal: Settings › Map and list › Nearby sorts by, Price (over the page)
   - Nearby sorts by, Price: opened a dialog
-- `115.png` normal: Settings › Map and list › Map style, Follows the theme (over the page)
+- `091.png` normal: Settings › Map and list › Map style, Follows the theme (over the page)
   - Map style, Follows the theme: opened a dialog
-- `116.png` normal: Settings › Map and list › Show closed stations (switched)
+- `092.png` normal: Settings › Map and list › Show closed stations (switched)
   - Show closed stations: switched on, then back
-- `117.png` normal: Settings › Map and list › Show stations out of your fuel (switched)
+- `093.png` normal: Settings › Map and list › Show stations out of your fuel (switched)
   - Show stations out of your fuel: switched (no change shown), then back
-- `118.png` normal: Settings › Map and list › "Worth the drive?" line (switched)
+- `094.png` normal: Settings › Map and list › "Worth the drive?" line (switched)
   - "Worth the drive?" line: switched on, then back
-- `119.png` normal: Settings › Map and list › Home, Home (over the page)
+- `095.png` normal: Settings › Map and list › Home, Home (over the page)
   - Home, Home: opened a dialog
-- `120.png` normal: Settings › Map and list › Show in Home Assistant (switched)
+- `096.png` normal: Settings › Map and list › Show in Home Assistant (switched)
   - Show in Home Assistant: switched on, then back
-- `121.png` normal: Settings › Map and list › Work, Not set (over the page)
+- `097.png` normal: Settings › Map and list › Work, Not set (over the page)
   - Work, Not set: opened a dialog
+- `098.png` normal: Settings › Trends and history
+  - Trends and history: opened Trends and history
+- `099.png` normal: Settings › Trends and history › Keep price history on this phone, 3 months (over the page)
+  - Keep price history on this phone, 3 months: opened a dialog
+- `100.png` normal: Settings › Trends and history › Trends area, Home (over the page)
+  - Trends area, Home: opened a dialog
+- `101.png` normal: Settings › Trends and history › Show WA's tomorrow prices (switched)
+  - Show WA's tomorrow prices: switched on, then back
