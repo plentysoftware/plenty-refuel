@@ -52,7 +52,7 @@
 - **App** (`crates/app`, its own workspace, lib `plenty_refuel`): `ui/refuel.slint` (`RefuelWindow`: tabs Map·Nearby·Saved·Trends·Fill-ups with `ChipsWithMore`/`ChipsMenu`, `PinMap` with the floating card, `NumbersUnitsRow`, `BandChart`; station, charger, calculator and state pages; forms; first open and Step 1/2; Settings; bin; dialogs; colour; App lock), `lib.rs` (Little Joey's Settings pattern), `screens.rs`, `android.rs` (hooks: background refresh and charger lists, widgets `CheapestWidget`/`SavedWidget`, shortcuts nearby/charging/calculator, `plenty_shell::map`, location only while open, Keystore secrets).
 - **Build** has Little Joey's app steps (Slint download, cargo-deny for crates/app, app tests, Android clippy, cargo ndk, `assembleDebug`, artifact `plenty-refuel-debug`).
 - **Core** `refuel-core` unchanged this session (6d9940c, contains 0.28.0); nothing needed fixing.
-- **Plenty Connect**: done by its own helper (PR #4); its endpoints are `/api/v1/refuel/…`.
+- **Plenty Connect**: done by its own helper (PR #4); its endpoints are `/api/v1/refuel/…`. **Released in Plenty Connect 0.34.0 (17 Dec, merged through Connect's PR #11).**
 
 ## Next (exactly where to start): part B on the Pixel
 1. `gh run download 49823715944 -n plenty-refuel-debug`; install the arm64 debug APK (uninstall an older debug build first). Read the screen as text first.
@@ -64,7 +64,7 @@
    - Map's search: "Home", a station's name, a suburb or postcode from the cached stations; the map moves there.
    - Settings › Your data: Choose what to export (ticks, share sheet, a `.plentyrefuel` file), bring it back in (only what isn't there), Export fill-ups as CSV and bring it in; Transfer between devices.
    - Backups: Back up now (share sheet), Choose folder (a folder under Download/plenty-test), the first copy there.
-   - Plenty Connect: needs a server with PR #4 (`refuel-connect`); if none, check the page unjoined and that pasting a bad link says so. Joined: status card, Prices from your server, Use the server's prices first, Sync now, Disconnect.
+   - Plenty Connect: needs a server with PR #4 (`refuel-connect`); if none, check the page unjoined and that pasting a bad link says so. Joined: status card, Prices from your server, Use the server's prices first, Sync now, Disconnect. **Released in Plenty Connect 0.34.0 (17 Dec, merged through Connect's PR #11).**
    - Other ways to sync: the pair page shows a code (a second phone isn't needed to see it; closing it stops it).
    - Notifications: WA's tomorrow and Fill-up reminders channels exist (turning Remind me to log a fill-up on turns its channel on).
 3. Fix anything found in one or two pushes, Build green, then screenshots (made-up data), STATUS, REWRITE, the release note, the card and the log.
