@@ -522,10 +522,21 @@ pub fn card_tapped(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
         open_form(win, st, phone, "fillup", Some(f));
         return;
     }
+    // on a tablet or sideways a station or charger shows beside the list (Plenty Core 0.33.0's two columns)
+    let beside =
+        win.get_screen() == screen::TABS && win.get_tab() != tab::MAP && win.get_list_wide();
     if st.k.stations().iter().any(|s| s.id == id) {
-        go_page(win, st, phone, PageKind::Station(id.into()));
+        if beside {
+            show_beside(win, st, phone, PageKind::Station(id.into()));
+        } else {
+            go_page(win, st, phone, PageKind::Station(id.into()));
+        }
     } else if st.k.chargers().iter().any(|s| s.id == id) {
-        go_page(win, st, phone, PageKind::Charger(id.into()));
+        if beside {
+            show_beside(win, st, phone, PageKind::Charger(id.into()));
+        } else {
+            go_page(win, st, phone, PageKind::Charger(id.into()));
+        }
     } else if let Some(Record::Place(p)) = st.k.record(id) {
         if let (Some(lat), Some(lon)) = (p.lat, p.lon) {
             st.here = Some((lat, lon));
@@ -856,7 +867,33 @@ pub fn open_calc(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, site: Op
 }
 
 /// Back from a page.
+/// A station or charger beside the list: its page's own pieces, drawn into the right-hand side.
+fn show_beside(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, kind: PageKind) {
+    st.back_to.clear();
+    st.page = kind;
+    if st.map_open {
+        phone.map_close();
+        st.map_open = false;
+    }
+    win.set_side_empty(w("rf_side_empty").into());
+    win.set_side_open(true);
+    show_page(win, st, phone);
+}
+
+/// Closes what's beside the list (a tab change, or Back on a wide screen).
+pub fn close_beside(win: &RefuelWindow, st: &mut Ui) {
+    if win.get_side_open() {
+        win.set_side_open(false);
+        st.page = PageKind::None;
+    }
+}
+
 pub fn page_back(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    if win.get_screen() == screen::TABS && win.get_side_open() {
+        close_beside(win, st);
+        refresh(win, st, phone);
+        return;
+    }
     let (to, page) = st.back_to.pop().unwrap_or((screen::TABS, PageKind::None));
     st.page = page;
     win.set_screen(to);
