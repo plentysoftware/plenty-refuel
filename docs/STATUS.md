@@ -1,5 +1,54 @@
 # Plenty Refuel: status
 
+## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released
+- **Paused (18 Dec, heat):** b4475ee: Build 50245239346 green; Screens 50245239509 was running (dark, large text, tablet green so far). Next: watch it to the end, fix what it finds.
+Refuel is Australia-only with its own F-Droid repo and its own release workflow: **not released by this round's
+helper**; the main session decides when.
+- **Version** 0.22.0, VERSION_CODE 11 (APKs 111, 112, 113). Submodule at Core `origin/main` 43bf3ad (0.32.0's content).
+  Release note `.github/release-note.md` written for Declan's users.
+- **Core 0.32.0 moves:** `Tapped::Move` answered in `more::moved` (Save to a folder now saves through `save_file`, it
+  shared before; Send to a device nearby with `lan::send` and its QR code, it opened Other ways to sync before; Scan
+  another device's code with `lan::receive`; What's stored as a dialog with cars, fill-ups and places); the round uses
+  `Engine::ready_to_push` (the main car and Nearby's car follow their records' ids after) and `sync_restoring` with
+  `StoreRestore`; `rekey.rs` gone; Slint from `tools/slint.sh` (Build, Release, Screens); licence GPL-3.0-only
+  (already); Screens job 150 min. The word `plenty_move_failed` (never defined, so the key showed) is now
+  `rf_move_failed`.
+- **Phone findings fixed** (click-through 1.2.0 §4): Map search finds Australia's cities and larger towns before any
+  prices have come in (`refuel::find::TOWNS`, kept on the phone) and says when nothing matches; Home or Work from a
+  search works the same way; Nearby and Trends offer **Save Home** beside Allow location; Trends says "Within 5 km"
+  until there's a Home; a fill-up (and a car, alert or discount) can be **deleted from its own form** (to the bin, with
+  Undo); first open asks what you drive once (step 2 keeps step 1's Runs on) and its line says where prices come from
+  (WA none, other states a free key in Settings › Fuel data); form choices are one row each that opens the choices;
+  fill-up rows say "190.0c/L" and a screen reader hears no stray commas; the car chip with one car opens the car.
+- **Alignment findings** (part 3 §8): the held "Plenty Connect map tiles" is built: the household server's country
+  map is used when it has one (Plenty Connect 0.34.0's maps), OpenFreeMap only when it hasn't and Map tiles is on.
+- **Left, and why:**
+  - Join Plenty Connect's QR scan and "use the Plenty Connect on this phone": Core 0.33.0's Join flow, per the brief.
+  - A Household check (part 3 §0.2): written with Core 0.33.0's join flow (its walk joins through it).
+  - Pop-ups as radio dialogs with Cancel / Use (finding 10) and forms moving with the keyboard (finding 8): Plenty
+    Core's `Choice` dialog and the window's keyboard handling, the same in every app: Core items.
+  - The "Other" chip's lightning icon (finding 6): Core's `ChipsWithMore` draws it; a Core item.
+  - A street address search: needs a geocoder; none in Plenty Core or Plenty Connect yet (Plenty Connect item).
+  - A password on the export file: waits for Plenty Core's lock on Your data for every app (Core item).
+
+### Feature parity (0.22.0)
+Refuel is new (no Kotlin app): parity is the outline (inbox `4-Apps/Refuel/`), the README and its F-Droid description,
+and what was decided since.
+- [x] Map and Nearby: cheapest and closest for the car's fuel, live prices where the state gives them, the pin's card
+- [x] Your fuels: starred chips, dragged into order, look once
+- [x] Charging: OpenStreetMap, Open Charge Map and the government lists; the charge calculator
+- [x] Saved stations and places, hold to choose, Move earlier/later, price alerts (area, station, charging)
+- [x] Trends (7/30 days, 3/12 months, by brand) and fill-ups (cars, discounts, L/100 km, per km); **delete a fill-up (0.22.0)**
+- [x] Fuel data: every state, what it gives, how to get a key; keys on the phone or on Plenty Connect
+- [x] Home and Work three ways (here, the map's middle, a search; **search finds cities, 0.22.0**), Show in Home Assistant
+- [x] Widgets (Cheapest nearby, Saved), three shortcuts, WA's tomorrow prices and fill-up reminders as notifications
+- [x] Your data: backups (with the bin), CSV in and out, Choose what to export/import; **Transfer between devices and What's stored (0.22.0)**
+- [x] Sync: Plenty Connect (keys and fetching on the server) and Sync with another device
+- [x] **The household server's map (0.22.0)**, OpenFreeMap otherwise
+- [ ] Charging networks' own feeds: none are public (decided 16 Dec; the page says "None yet").
+- [ ] A street address search: see Left (needs a geocoder on Plenty Connect).
+- [ ] A password on the export file: see Left (Core item).
+
 ## Released: 0.1.0 (beta), 17 December 2026
 - GitHub pre-release `v0.1.0` at 6e48952 (https://github.com/plentysoftware/plenty-refuel/releases/tag/v0.1.0): three APKs, VERSION_CODE 10 (101 armv7, 102 x86_64, 103 arm64), each checked with the family fingerprint `1a5e1a45…d83b`. App ID `org.plentysoftware.refuel`. On Plenty Core 0.31.2. `rust` and `main` at 6e48952: Build 50048469774 and Screens 50048470040 green on `rust`; Release 50055774701 green.
 - **Its own F-Droid repo:** https://refuel.plentysoftware.org/ (add link `https://refuel.plentysoftware.org/repo?fingerprint=6a94abd579fd712b6882ae1217a32e36e3f95c8763b78605f4b41e7cf2a33e76`; repo key SHA-256 `6A:94:AB:D5:79:FD:71:2B:68:82:AE:12:17:A3:2E:36:E3:F9:5C:87:63:B7:86:05:F4:B4:1E:7C:F2:A3:3E:76`, `CN=Plenty Refuel F-Droid repo`, alias `refuelrepo`). Made by Declan on 17 Dec (repo secrets `FDROID_KEYSTORE`, `FDROID_KEYSTORE_PASS`); `fdroid-repo.yml` (copied from Little Joey's, with `tools/fdroid-repo/`) rebuilds it on GitHub Pages after each Release run, and stops with a notice, publishing nothing, if a secret is ever missing. First build: run 50058520940, the index lists 0.1.0. Obtainium reads the GitHub releases.
