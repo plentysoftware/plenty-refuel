@@ -29,7 +29,8 @@ component StationCard inherits Rectangle {
     accessible-role: button;
     accessible-checkable: root.c.selected;
     accessible-checked: root.c.selected;
-    accessible-label: root.c.name + ", " + root.c.big + " " + root.c.small + ", " + root.c.line2 + ", " + root.c.line3 + (root.c.tag == 1 ? ", " + root.cheapest-word : root.c.tag == 2 ? ", " + root.closest-word : "");
+    // only the parts a card has, so an empty one never leaves a stray comma (", $76.00 U91, …, ": the phone check)
+    accessible-label: (root.c.name != "" ? root.c.name + ", " : "") + root.c.big + (root.c.small != "" ? " " + root.c.small : "") + (root.c.line2 != "" ? ", " + root.c.line2 : "") + (root.c.line3 != "" ? ", " + root.c.line3 : "") + (root.c.tag == 1 ? ", " + root.cheapest-word : root.c.tag == 2 ? ", " + root.closest-word : "");
     accessible-action-default => { root.clicked(); }
     accessible-action-expand => { root.held(); }
     ta := TouchArea {
@@ -210,6 +211,8 @@ export component RefuelWindow inherits PlentyWindow {
     callback card-tapped(string);
     callback card-held(string);
     callback empty-tapped();
+    in property <string> empty-second;
+    callback empty-second-tapped();
     in property <bool> charging;
     in property <string> w-calculator: "Charge calculator";
     callback calculator-opened();
@@ -315,6 +318,10 @@ export component RefuelWindow inherits PlentyWindow {
     callback fm-save();
     callback form-back();
     callback fm-pick(int, bool);
+    callback fm-choose(int);
+    callback fm-delete();
+    in property <bool> fm-can-delete;
+    in property <string> w-delete: "Delete";
     // the date and time pickers (Plenty Core's)
     in property <string> pick-date-title: "Date";
     in property <string> pick-time-title: "Time";
@@ -498,6 +505,8 @@ export component RefuelWindow inherits PlentyWindow {
                         spacing: 16px;
                         Text { text: root.empty-line; color: PlentyTheme.quiet; font-size: 1.071rem; horizontal-alignment: center; wrap: word-wrap; }
                         if root.empty-button != "": Button { label: root.empty-button; main: true; clicked => { root.empty-tapped(); } }
+                        // the other way in: Save Home without location (the line said "or save Home" with no button)
+                        if root.empty-second != "": Button { label: root.empty-second; tonal: true; clicked => { root.empty-second-tapped(); } }
                     }
                     Rectangle { height: 72px; }
                 }
@@ -640,11 +649,9 @@ export component RefuelWindow inherits PlentyWindow {
                         input-type: f.kind == 1 ? InputType.decimal : InputType.text;
                         edited(t) => { root.fm-text(i, t); }
                     }
-                    if f.kind == 2: Text { text: f.label; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 600; }
-                    if f.kind == 2: VerticalLayout {
-                        spacing: 6px;
-                        for o[j] in f.options: Chip { label: o; chosen: f.chosen == j; clicked => { root.fm-chip(i, j); } }
-                    }
+                    // a choice is one row with what's chosen, opening its choices (a column of full-width chips made the
+                    // forms run far below Save: the phone check of 18 Dec)
+                    if f.kind == 2: Row { label: f.label; value: f.options[f.chosen]; opens: true; clicked => { root.fm-choose(i); } }
                     if f.kind == 3: SwitchRow { label: f.label; on: f.value == "on"; toggled(on) => { root.fm-switch(i, on); } }
                     if f.kind == 4: Text { text: f.label; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
                     if f.kind == 5: Segmented { options: f.options; chosen: f.chosen; picked(j) => { root.fm-chip(i, j); } }
@@ -656,6 +663,8 @@ export component RefuelWindow inherits PlentyWindow {
                     }
                 }
                 if root.fm-problem != "": Text { text: root.fm-problem; color: PlentyTheme.danger; font-size: 0.929rem; wrap: word-wrap; }
+                // a saved fill-up, car, alert or discount can be deleted from its own form (there was no way to)
+                if root.fm-can-delete: Button { label: root.w-delete; danger: true; clicked => { root.fm-delete(); } }
             }
         }
         VerticalLayout {

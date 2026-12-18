@@ -25,6 +25,86 @@ pub struct Found {
     pub station: Option<String>,
 }
 
+/// Australia's cities and larger towns (their middles, to about a kilometre), for a search before any prices have come
+/// in: without location or a state's key there are no stations yet, and "Sydney" found nothing (the phone check of
+/// 18 Dec 2026). Kept on the phone, as everything here.
+pub const TOWNS: &[(&str, f64, f64)] = &[
+    ("Sydney", -33.869, 151.209),
+    ("Melbourne", -37.814, 144.963),
+    ("Brisbane", -27.470, 153.026),
+    ("Perth", -31.952, 115.861),
+    ("Adelaide", -34.929, 138.601),
+    ("Hobart", -42.882, 147.327),
+    ("Darwin", -12.463, 130.842),
+    ("Canberra", -35.281, 149.130),
+    ("Gold Coast", -28.017, 153.400),
+    ("Sunshine Coast", -26.650, 153.067),
+    ("Newcastle", -32.928, 151.782),
+    ("Wollongong", -34.425, 150.893),
+    ("Geelong", -38.149, 144.361),
+    ("Townsville", -19.259, 146.817),
+    ("Cairns", -16.919, 145.771),
+    ("Toowoomba", -27.561, 151.954),
+    ("Ballarat", -37.562, 143.850),
+    ("Bendigo", -36.757, 144.279),
+    ("Albury", -36.080, 146.916),
+    ("Wodonga", -36.122, 146.888),
+    ("Launceston", -41.437, 147.139),
+    ("Mackay", -21.141, 149.186),
+    ("Rockhampton", -23.378, 150.512),
+    ("Bundaberg", -24.866, 152.349),
+    ("Hervey Bay", -25.288, 152.768),
+    ("Gladstone", -23.843, 151.256),
+    ("Wagga Wagga", -35.115, 147.368),
+    ("Coffs Harbour", -30.296, 153.114),
+    ("Port Macquarie", -31.430, 152.909),
+    ("Tamworth", -31.091, 150.930),
+    ("Orange", -33.284, 149.100),
+    ("Dubbo", -32.249, 148.601),
+    ("Bathurst", -33.420, 149.578),
+    ("Lismore", -28.814, 153.278),
+    ("Armidale", -30.513, 151.666),
+    ("Shepparton", -36.380, 145.399),
+    ("Mildura", -34.206, 142.136),
+    ("Warrnambool", -38.383, 142.483),
+    ("Traralgon", -38.195, 146.540),
+    ("Mount Gambier", -37.829, 140.783),
+    ("Whyalla", -33.033, 137.584),
+    ("Port Augusta", -32.493, 137.766),
+    ("Murray Bridge", -35.120, 139.273),
+    ("Bunbury", -33.327, 115.641),
+    ("Geraldton", -28.774, 114.615),
+    ("Kalgoorlie", -30.749, 121.466),
+    ("Albany", -35.023, 117.884),
+    ("Broome", -17.962, 122.236),
+    ("Karratha", -20.736, 116.846),
+    ("Port Hedland", -20.311, 118.575),
+    ("Mandurah", -32.529, 115.722),
+    ("Busselton", -33.652, 115.345),
+    ("Alice Springs", -23.698, 133.881),
+    ("Katherine", -14.465, 132.264),
+    ("Devonport", -41.180, 146.346),
+    ("Burnie", -41.052, 145.906),
+    ("Mount Isa", -20.725, 139.497),
+    ("Emerald", -23.527, 148.160),
+    ("Gympie", -26.190, 152.665),
+    ("Maryborough", -25.540, 152.702),
+    ("Ipswich", -27.614, 152.758),
+    ("Logan", -27.639, 153.109),
+    ("Penrith", -33.751, 150.694),
+    ("Parramatta", -33.815, 151.001),
+    ("Gosford", -33.425, 151.342),
+    ("Nowra", -34.874, 150.600),
+    ("Goulburn", -34.755, 149.718),
+    ("Queanbeyan", -35.354, 149.232),
+    ("Broken Hill", -31.954, 141.453),
+    ("Griffith", -34.288, 146.051),
+    ("Horsham", -36.712, 142.200),
+    ("Echuca", -36.130, 144.750),
+    ("Sale", -38.104, 147.068),
+    ("Frankston", -38.144, 145.126),
+];
+
 fn words_in(hay: &str, q: &str) -> bool {
     let hay = hay.to_lowercase();
     hay.match_indices(q).any(|(i, _)| {
@@ -74,7 +154,21 @@ pub fn place(query: &str, saved: &[(String, f64, f64)], stations: &[Station]) ->
         .filter(|s| words_in(&s.address, &q))
         .collect();
     if there.is_empty() {
-        return None;
+        // a city or larger town kept on the phone (no stations there yet)
+        let t = TOWNS
+            .iter()
+            .find(|(n, _, _)| n.to_lowercase() == q)
+            .or_else(|| {
+                TOWNS
+                    .iter()
+                    .find(|(n, _, _)| n.to_lowercase().starts_with(&q))
+            })?;
+        return Some(Found {
+            name: t.0.to_string(),
+            lat: t.1,
+            lon: t.2,
+            station: None,
+        });
     }
     let name = there
         .first()
@@ -106,6 +200,15 @@ mod tests {
             lon,
             ..Station::default()
         }
+    }
+
+    #[test]
+    fn a_city_is_found_before_any_prices_come_in() {
+        let f = place("Sydney", &[], &[]).unwrap();
+        assert_eq!(f.name, "Sydney");
+        assert!((f.lat + 33.87).abs() < 0.1 && (f.lon - 151.21).abs() < 0.1);
+        assert_eq!(place("wagga", &[], &[]).unwrap().name, "Wagga Wagga");
+        assert!(place("Nowhereville", &[], &[]).is_none());
     }
 
     #[test]

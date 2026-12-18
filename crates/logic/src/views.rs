@@ -879,7 +879,8 @@ pub fn fillups_view(k: &Kept, car: &str, search: &str, now: i64, zone: &str) -> 
         let at = if f.kind == FillType::Charge {
             per_kwh(f.price)
         } else {
-            price(f.price)
+            // with its unit ("190.0c/L"; it read "190.0")
+            format!("{}c/L", price(f.price))
         };
         let line2 = format!("{day} · {} {unit} at {at}", refuel::money::amount(f.amount));
         let line3 = per

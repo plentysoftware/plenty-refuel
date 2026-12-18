@@ -10,7 +10,6 @@
 //! - [`views`]: what each screen shows.
 //! - [`server`]: the household's server's prices and chargers (`refuel-prices`, `refuel-chargers`).
 //! - [`sync`]: Plenty Connect's round; [`devices`]: Other ways to sync; [`data`]: Your data and Backups.
-//! - [`rekey`]: records made before joining Plenty Connect take this phone's ids when it joins.
 
 #![cfg_attr(
     test,
@@ -30,7 +29,6 @@ pub mod pages;
 pub mod phone;
 pub mod plan;
 pub mod refresh;
-pub mod rekey;
 pub mod server;
 pub mod sync;
 pub mod views;
@@ -44,7 +42,10 @@ pub const APP: &str = refuel::APP_KEY;
 /// The app's ID.
 pub const APP_ID: &str = refuel::APP_ID;
 /// The version.
-pub const VERSION: &str = "0.1.0";
+pub const VERSION: &str = "0.22.0";
+
+/// Plenty Core's backups, for Transfer between devices' Send to a device nearby (`lan`).
+pub use plenty_backup;
 
 /// A word: Refuel's own, else Plenty Core's.
 pub fn w(key: &str) -> String {

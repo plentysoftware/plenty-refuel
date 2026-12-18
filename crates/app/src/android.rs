@@ -25,6 +25,10 @@ static HOOKS: Mutex<()> = Mutex::new(());
 /// Plenty Connect's client, made once.
 static CLIENT: OnceLock<Option<Arc<Client>>> = OnceLock::new();
 
+/// The household server's country maps and their token, and when they were last asked for (Plenty Connect 0.34.0's
+/// maps, as Plenty Find uses them).
+static MAPS: Mutex<(Option<plenty_sync::maptiles::Maps>, i64)> = Mutex::new((None, 0));
+
 /// The client: its details in a store in the app's own folder (`connect`), signing with a Keystore key.
 fn client(p: &ShellPhone) -> Option<Arc<Client>> {
     CLIENT
@@ -310,6 +314,40 @@ impl crate::AppPhone for Android<'static> {
     fn client(&self) -> Option<Arc<Client>> {
         client(self.0)
     }
+    fn map_style(&self, dark: bool, fallback: bool) -> String {
+        let now = crate::now_ms();
+        let joined = client(self.0).filter(|c| c.is_joined());
+        if let Some(c) = joined.clone() {
+            // asked again at most once an hour, away from the screen; the next map opened uses the answer
+            let due = MAPS.lock().map(|m| now - m.1 > 3_600_000).unwrap_or(false);
+            if due {
+                if let Ok(mut m) = MAPS.lock() {
+                    m.1 = now;
+                }
+                std::thread::spawn(move || {
+                    if let Ok(maps) = plenty_sync::maptiles::list(&c) {
+                        if let Ok(mut m) = MAPS.lock() {
+                            m.0 = Some(maps);
+                        }
+                    }
+                });
+            }
+        }
+        let base = joined.and_then(|c| c.last_worked().or_else(|| c.home()).or_else(|| c.away()));
+        if let (Some(base), Ok(m)) = (base, MAPS.lock()) {
+            if let Some(maps) = m.0.as_ref().filter(|x| x.token_ok(now)) {
+                let files = plenty_sync::maptiles::server_files(&base, maps);
+                if !files.tiles.is_empty() {
+                    return plenty_sync::maptiles::style(&files, dark, false);
+                }
+            }
+        }
+        if fallback {
+            plenty_ui::pins::style(&plenty_ui::pins::Tiles::OpenFreeMap, dark)
+        } else {
+            String::new()
+        }
+    }
     fn device_name(&self) -> String {
         plenty_shell::phone::device_name(self.0)
     }
@@ -320,11 +358,34 @@ impl crate::AppPhone for Android<'static> {
         let mut paths = Vec::new();
         for (name, mime, bytes) in files {
             let path = plenty_shell::files::shared_file(self.0, name)
-                .ok_or_else(|| w("plenty_move_failed"))?;
-            std::fs::write(&path, bytes).map_err(|_| w("plenty_move_failed"))?;
+                .ok_or_else(|| w("rf_move_failed"))?;
+            std::fs::write(&path, bytes).map_err(|_| w("rf_move_failed"))?;
             paths.push((path, mime.clone()));
         }
         plenty_shell::files::share_files(self.0, &paths, "Plenty Refuel")
+    }
+    fn save_file(
+        &self,
+        name: &str,
+        mime: &str,
+        bytes: Vec<u8>,
+        then: Box<dyn FnOnce(bool) + Send>,
+    ) {
+        let p: &'static ShellPhone = self.0;
+        let _ =
+            plenty_shell::files::pick(
+                p,
+                &plenty_shell::files::Pick::Create(mime.into(), name.into()),
+                move |got| {
+                    then(got.is_some_and(|address| {
+                        plenty_shell::files::write(p, &address, &bytes).is_ok()
+                    }))
+                },
+            );
+    }
+    fn nearby(&self) -> Option<(String, String)> {
+        let host = plenty_shell::net::local_address(self.0)?.to_string();
+        Some((host, plenty_shell::phone::package(self.0)?))
     }
     fn pick_file(&self, mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
         let p: &'static ShellPhone = self.0;
