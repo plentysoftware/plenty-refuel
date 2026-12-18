@@ -462,58 +462,22 @@ fn leave(win: &RefuelWindow, phone: &dyn AppPhone, all: bool) {
     });
 }
 
-/// The paste-a-link dialog (dialog 8).
-pub fn open_link_dialog(win: &RefuelWindow) {
-    win.set_link_title(w("rf_join_connect").into());
-    win.set_link_hint(w("plenty_connect_paste").into());
-    win.set_link_text(SharedString::new());
-    win.set_link_problem(SharedString::new());
-    win.set_dialog(8);
-}
-
-/// A join link pasted or scanned: joins, then a first sync and the server's prices.
-pub fn link_done(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, text: &str) {
-    let Some(link) = plenty_sync::link::JoinLink::parse(text) else {
-        win.set_link_problem(w("plenty_connect_bad_link").into());
-        return;
-    };
-    let Some(client) = phone.client() else {
-        win.set_link_problem(w("plenty_connect_bad_link").into());
-        return;
-    };
-    match client.join(&link, &phone.device_name(), None) {
-        Ok(_) => {
-            win.set_dialog(0);
-            let _ = client.hello();
-            phone.every(jobs::SYNC, 15);
-            phone.run_job(jobs::SYNC, true);
-            phone.run_job(jobs::REFRESH, true);
-            crate::say(win, &w("rf_joined"), false);
-            if !st.k.state.welcomed {
-                crate::screens::step1(win, st);
-            } else if win.get_screen() == crate::screen::SETTINGS {
-                crate::show_settings(win, st, phone);
-            } else {
-                crate::refresh(win, st, phone);
-            }
-        }
-        Err(e) => win.set_link_problem(e.message.into()),
+/// Joined through Plenty Core's flow: a first sync and the server's prices, then on to where the person was.
+pub fn joined_now(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    if let Some(client) = phone.client() {
+        let _ = client.hello();
     }
-}
-
-/// Scans a join code with the camera.
-pub fn scan_join(phone: &dyn AppPhone) {
-    phone.scan_code(
-        &w("plenty_connect_scan"),
-        Box::new(move |code| {
-            let Some(code) = code else { return };
-            later(move |win, st, phone| {
-                open_link_dialog(win);
-                win.set_link_text(code.as_str().into());
-                link_done(win, st, phone, &code);
-            });
-        }),
-    );
+    phone.every(jobs::SYNC, 15);
+    phone.run_job(jobs::SYNC, true);
+    phone.run_job(jobs::REFRESH, true);
+    crate::say(win, &w("rf_joined"), false);
+    if !st.k.state.welcomed {
+        crate::screens::step1(win, st);
+    } else if win.get_screen() == crate::screen::SETTINGS {
+        crate::show_settings(win, st, phone);
+    } else {
+        crate::refresh(win, st, phone);
+    }
 }
 
 /// Settings › Plenty Connect: Plenty Core's page from the client, then Refuel's **Prices from your server** (which

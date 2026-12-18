@@ -1,6 +1,13 @@
 ## Plenty Refuel 0.22.0 (beta): fixes from the first phone check
 
-Fuel prices and electric car chargers across Australia, from each state's own price scheme and open charger maps. Your location never leaves your phone. Plenty Refuel is now on the same Plenty Core (0.32.0) as every Plenty app, so it looks and works the same way they do.
+Fuel prices and electric car chargers across Australia, from each state's own price scheme and open charger maps. Your location never leaves your phone. Plenty Refuel is now on the same Plenty Core (0.33.0) as every Plenty app, so it looks and works the same way they do.
+
+- **Join Plenty Connect the easy way:** if the Plenty Connect app or another Plenty app on your phone is already joined, one tap joins Refuel too. Otherwise scan the QR code or paste a join link, on one page.
+- **Your country's map on your phone,** for no signal (Settings › Map and list › On this phone), from your household's server over Wi-Fi. It carries on where it stopped.
+- **Two columns on a tablet or sideways:** a station or charger beside the list.
+- **Help and Send feedback** are pages in the app.
+- **Privacy and security** has offline mode, a proxy or Tor, What this app sent, and Is this app genuine?.
+- One tap picks from a list (no more Use button).
 
 - **Search finds a city or town straight away,** even before any prices have come in ("Sydney" found nothing before), and says so when nothing matches. The same search sets Home or Work.
 - **Without location, Nearby and Trends offer Save Home** beside Allow location, and Trends says "Within 5 km" until you have a Home.
@@ -14,4 +21,4 @@ Fuel prices and electric car chargers across Australia, from each state's own pr
 
 Three APKs: `arm64` for most phones, `armv7` for older ones, `x86_64` for emulators. Also in Plenty Refuel's own F-Droid repo: https://refuel.plentysoftware.org/ (or get updates with Obtainium, which reads these releases).
 
-App 0.22.0 · Plenty Core 0.32.0.
+App 0.22.0 · Plenty Core 0.33.0.

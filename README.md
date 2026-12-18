@@ -32,7 +32,7 @@
 
 Plenty Refuel shows fuel prices and electric car chargers across Australia, straight from each state's official price scheme and open charger maps. It works on its own, and your location never leaves your phone. Australia only.
 
-> **Beta.** Plenty Refuel is in beta (versions 0.x; the badge above shows the newest). It works, but expect the odd rough edge. Releases are marked "(beta)". 0.1.0 passed every automatic check but was released before its final hands-on check on a real phone. Please report anything wrong (Settings › Send feedback, or [Issues](https://github.com/plentysoftware/plenty-refuel/issues)).
+> **Beta.** Plenty Refuel is in beta (versions 0.x; the badge above shows the newest). It works, but expect the odd rough edge. Releases are marked "(beta)". Version 0.22.0 is on Plenty Core 0.33.0, as every Plenty app. Please report anything wrong (Settings › Send feedback, or [Issues](https://github.com/plentysoftware/plenty-refuel/issues)).
 
 ## What it does
 
@@ -42,7 +42,8 @@ Plenty Refuel shows fuel prices and electric car chargers across Australia, stra
 - **Saved and alerts:** saved stations and places, and an alert when a price drops under yours.
 - **Trends and fill-ups:** price trends near you, and a fill-up log for each car with discounts, L/100 km (or kWh/100 km) and cost per km.
 - **Fuel data:** Settings › Fuel data lists every state, what it gives, and a step-by-step how-to for its key.
-- **Home and Work:** from your location, the map's centre or a search on the phone.
+- **Home and Work:** from your location, the map's centre or a search on the phone (cities and towns found before any prices come in).
+- **Maps:** your household server's own map of the country when it has one, kept on the phone too for no signal; OpenFreeMap otherwise, if you allow it. On a tablet or sideways, a station shows beside the list.
 - **Quick to reach:** two widgets (Cheapest nearby, Saved stations) and three shortcuts.
 - **Your data:** a backup a day (the newest 7, in a folder you pick if you like), fill-ups as CSV both ways, and moving everything to a new phone.
 - **Sync:** through your own [Plenty Connect](https://plentysoftware.org/apps/connect/) server (0.34.0 or newer), which can also hold the state keys and fetch prices and chargers once for the whole household, or straight to another phone.
