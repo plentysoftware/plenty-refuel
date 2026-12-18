@@ -1019,6 +1019,7 @@ fn words(win: &RefuelWindow) {
     win.set_w_move_earlier(w("rf_move_earlier").into());
     win.set_w_move_later(w("rf_move_later").into());
     win.set_w_delete(w("rf_delete_to_bin").into());
+    win.set_w_delete_one(w("rf_delete").into());
     win.set_w_stop_selecting(w("rf_stop_selecting").into());
     win.set_w_cancel(w("cancel").into());
     win.set_w_close(w("rf_close").into());
