@@ -39,7 +39,7 @@ impl SyncSource for Source<'_> {
     }
 }
 
-/// A record's id once the phone has joined, for one made before (`crate::rekey`): a car, place, discount, alert or
+/// A record's id once the phone has joined, for one made before (`plenty_store::rekey`): a car, place, discount, alert or
 /// fill-up (hex, `crate::act::next_id` with no prefix) takes the phone's prefix.
 pub fn joined_id(id: &str, prefix: &str) -> Option<String> {
     (id.len() >= 17
@@ -49,12 +49,19 @@ pub fn joined_id(id: &str, prefix: &str) -> Option<String> {
     .then(|| format!("{prefix}{id}"))
 }
 
-/// Records made before joining take this phone's ids (`crate::rekey`); the main car (Settings) and the car chosen on
+/// Records made before joining take this phone's ids (`plenty_store::rekey`); the main car (Settings) and the car chosen on
 /// Nearby follow theirs.
-pub fn own_ids(k: &mut Kept, prefix: &str) -> Result<crate::rekey::Moves, String> {
-    let moves = crate::rekey::on_join(&k.store, refuel::model::COLLECTION, prefix, |id, _| {
-        joined_id(id, prefix)
-    })?;
+pub fn own_ids(k: &mut Kept, prefix: &str) -> Result<plenty_store::rekey::Moves, String> {
+    let moves =
+        plenty_store::rekey::on_join(&k.store, refuel::model::COLLECTION, prefix, |id, _| {
+            joined_id(id, prefix)
+        })?;
+    follow(k, &moves);
+    Ok(moves)
+}
+
+/// The main car (Settings) and the car chosen on Nearby follow their records' new ids.
+fn follow(k: &mut Kept, moves: &plenty_store::rekey::Moves) {
     let mut changed = false;
     if let Some(to) = moves.get(&k.settings.text("cars.main")) {
         k.settings.set("cars.main", serde_json::json!(to));
@@ -67,31 +74,37 @@ pub fn own_ids(k: &mut Kept, prefix: &str) -> Result<crate::rekey::Moves, String
     if changed {
         let _ = k.save();
     }
-    Ok(moves)
 }
 
-/// Before the first push to a server: what's there comes down first (a paired phone's records, already sent under
-/// its prefix), then the records made before joining take this phone's ids. Nothing is sent until that's done.
-fn ready(client: &Client, k: &mut Kept) -> Result<(), plenty_sync::SyncError> {
-    let prefix = client.prefix().unwrap_or_default();
-    if !crate::rekey::due(&k.store, refuel::model::COLLECTION, &prefix) {
-        return Ok(());
-    }
-    let mut report = plenty_sync::Report::default();
-    Engine::new(client, &Source(&k.store)).pull(&mut report)?;
-    own_ids(k, &prefix)
-        .map(|_| ())
-        .map_err(|e| plenty_sync::SyncError::new("store", e))
-}
-
-/// One round with the server: what was sent and fetched, or the problem in plain words. When it worked or not is
-/// kept for Settings › Plenty Connect's status card.
+/// One round with the server: before the first push what's there comes down first and the records made before
+/// joining take this phone's ids (Plenty Core's `Engine::ready_to_push`); then your own things come back after a
+/// reinstall or on a new phone (`Engine::sync_restoring`), and what's waiting is sent and what's new fetched. What was
+/// sent and fetched, or the problem in plain words. When it worked or not is kept for Settings › Plenty Connect's
+/// status card.
 pub fn round(client: &Client, k: &mut Kept, phone: &dyn Phone) -> Result<(usize, usize), String> {
     let _ = client.hello();
-    let result = match ready(client, k) {
-        Ok(()) => Engine::new(client, &Source(&k.store)).sync(),
-        Err(e) => Err(e),
-    };
+    let prefix = client.prefix().unwrap_or_default();
+    let due = plenty_store::rekey::due(&k.store, refuel::model::COLLECTION, &prefix);
+    let mut moved = None;
+    let ready = Engine::new(client, &Source(&k.store)).ready_to_push(due, || {
+        moved = Some(plenty_store::rekey::on_join(
+            &k.store,
+            refuel::model::COLLECTION,
+            &prefix,
+            |id, _| joined_id(id, &prefix),
+        )?);
+        Ok(())
+    });
+    if let Some(m) = moved {
+        follow(k, &m);
+    }
+    let result = ready.and_then(|()| {
+        let restore =
+            plenty_store::StoreRestore::new(&k.store, &prefix, &[refuel::model::COLLECTION]);
+        Engine::new(client, &Source(&k.store))
+            .sync_restoring(&restore)
+            .map(|(r, _)| r)
+    });
     let mut asked = k.asked();
     let out = match result {
         Ok(r) => {

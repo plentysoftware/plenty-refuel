@@ -62,6 +62,8 @@ const CHIPS: i32 = 2;
 const SWITCH: i32 = 3;
 const NOTE: i32 = 4;
 const SEGMENTED: i32 = 5;
+/// Kept in the form, not shown.
+const HIDDEN: i32 = 7;
 /// A date and a time, each picked with Plenty Core's pickers (value `2026-12-09 07:40`).
 const PICK: i32 = 6;
 
@@ -148,11 +150,11 @@ pub fn show_map(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, cards: &[
             .map(|v| ((v.south + v.north) / 2.0, (v.west + v.east) / 2.0))
             .or_else(|| st.at())
             .unwrap_or((-27.47, 153.03));
-        let style = if st.k.settings.text("map.style") == "light" {
-            plenty_ui::pins::style(&tiles, false)
-        } else {
-            plenty_ui::pins::style(&tiles, dark)
-        };
+        // the household's own map first (Plenty Connect's maps), then OpenFreeMap when allowed
+        let style = phone.map_style(
+            st.k.settings.text("map.style") != "light" && dark,
+            st.k.settings.bool("online.tiles"),
+        );
         phone.map_open(&style, at, 13.0);
         phone.map_me(st.here);
         st.map_open = true;
@@ -221,20 +223,21 @@ pub fn locate(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone) {
 pub fn show_trends(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let fuel = act::chosen(&st.k).fuel().unwrap_or(Fuel::U91);
     let area = st.k.settings.text("trends.area");
-    let place =
+    let labelled =
         st.k.labelled(if area == "work" { "work" } else { "home" })
-            .and_then(|p| Some((p.lat?, p.lon?)))
-            .or_else(|| st.at());
+            .and_then(|p| Some((p.lat?, p.lon?)));
+    let place = labelled.or_else(|| st.at());
     let (label, days) = crate::PERIODS
         .get(st.period)
         .copied()
         .unwrap_or(("rf_30_days", 30));
+    // "of Home" only when there is a Home (it said so with none saved: the phone check of 18 Dec)
     win.set_pills(strings(vec![
         fill(
-            if area == "work" {
-                "rf_within_of_work"
-            } else {
-                "rf_within_of_home"
+            match (labelled.is_some(), area == "work") {
+                (true, true) => "rf_within_of_work",
+                (true, false) => "rf_within_of_home",
+                _ => "rf_within",
             },
             &[&trim(st.radius())],
         ),
@@ -242,6 +245,8 @@ pub fn show_trends(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone) {
     ]));
     let Some(at) = place else {
         win.set_empty_line(w("rf_no_place").into());
+        win.set_empty_button(w("rf_allow_location").into());
+        win.set_empty_second(w("rf_save_home").into());
         return;
     };
     let t = views::trends(
@@ -357,6 +362,11 @@ pub fn pill_tapped(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, i: usi
                     win.set_dialog(1);
                     return;
                 }
+                // one car (or switching off): the car's own page, so the chip always does something
+                if let Some(c) = st.k.current_car() {
+                    open_form(win, st, phone, "car", Some(&c.id));
+                    return;
+                }
             } else {
                 st.choosing = "radius".into();
                 win.set_choice_title(w("rf_search_within").into());
@@ -398,6 +408,13 @@ pub fn chose(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, i: i32) {
     if i < 0 {
         return;
     }
+    if let Some(f) = what
+        .strip_prefix("form:")
+        .and_then(|f| f.parse::<usize>().ok())
+    {
+        form_set(win, st, f, None, Some(i as usize));
+        return;
+    }
     if what == "radius" {
         if let Some(km) = [2, 5, 10, 20].get(i as usize) {
             act::set(&mut st.k, phone, "list.radius_km", serde_json::json!(km));
@@ -426,7 +443,7 @@ fn place_name(label: &str) -> String {
 
 /// Home or Work set one of three ways (Settings › Map and list › Home and Work): 0 where the phone is, 1 the middle
 /// of the map as last seen, 2 a place searched for on the phone (Map's own search; nothing typed is sent).
-fn set_place(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, label: &str, how: i32) {
+pub fn set_place(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, label: &str, how: i32) {
     let name = place_name(label);
     match how {
         0 => match phone.here() {
@@ -585,6 +602,10 @@ pub fn map_search(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, text: &
             .filter_map(|p| Some((p.name.clone(), p.lat?, p.lon?)))
             .collect();
     let Some(f) = refuel::find::place(text, &saved, &st.k.stations()) else {
+        // said, not silent (the phone check of 18 Dec)
+        if text.trim().chars().count() >= 3 {
+            say(win, &w("rf_place_not_found"), false);
+        }
         return;
     };
     let key = format!("{}|{}|{}", f.name, f.lat, f.lon);
@@ -1033,9 +1054,17 @@ pub fn step1_done(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone) {
     fields.retain(|f| {
         f.key != "name" && f.key != "fill" && f.key != "uses" && f.key != "ac" && f.key != "dc"
     });
+    hide_runs(&mut fields);
     st.form.fields = fields;
     win.set_fm_title(w("rf_your_car").into());
     show_form(win, st);
+}
+
+/// First open's step 2 keeps step 1's answer (Runs on) without asking it again (it asked twice: the phone check).
+fn hide_runs(fields: &mut [Field]) {
+    for f in fields.iter_mut().filter(|f| f.key == "runs") {
+        f.kind = HIDDEN;
+    }
 }
 
 fn car_fields(c: &Car) -> Vec<Field> {
@@ -1417,7 +1446,37 @@ pub fn open_form(
     show_form(win, st);
 }
 
+/// A form's choice row: its choices in the choice dialog (`chose` takes the answer as `form:<row>`).
+pub fn form_choose(win: &RefuelWindow, st: &mut Ui, i: usize) {
+    let Some(f) = st.form.fields.get(i) else {
+        return;
+    };
+    st.choosing = format!("form:{i}");
+    win.set_choice_title(f.label.clone().into());
+    win.set_choice_options(strings(f.options.clone()));
+    win.set_choice_index(f.chosen);
+    win.set_dialog(1);
+}
+
+/// A saved thing's form: Delete asks first, then it goes to the bin with Undo.
+pub fn form_delete(win: &RefuelWindow, st: &mut Ui) {
+    let Some(id) = st.form.edit.clone() else {
+        return;
+    };
+    st.asking = format!("delete:{id}");
+    win.set_ask_title(w("rf_delete_title").into());
+    win.set_ask_text(w("rf_delete_text").into());
+    win.set_ask_yes(w("rf_delete").into());
+    win.set_ask_no(w("cancel").into());
+    win.set_ask_danger(true);
+    win.set_dialog(9);
+}
+
 fn show_form(win: &RefuelWindow, st: &Ui) {
+    win.set_fm_can_delete(
+        st.form.edit.is_some()
+            && ["fillup", "car", "alert", "discount"].contains(&st.form.kind.as_str()),
+    );
     win.set_fm_fields(model(
         st.form
             .fields
@@ -1468,6 +1527,7 @@ pub fn form_set(
                         && f.key != "ac"
                         && f.key != "dc"
                 });
+                hide_runs(&mut fields);
             }
             st.form.fields = fields;
         }
@@ -1750,7 +1810,11 @@ pub fn asked(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, yes: bool) {
             act::delete(&mut st.k, phone, id);
             st.undo = Some((id.to_string(), true));
             say(win, &w("rf_removed_undo"), true);
-            if win.get_screen() == screen::SETTINGS {
+            if win.get_screen() == screen::FORM {
+                // deleted from its own form: back to where the form was opened from
+                st.form.changed = false;
+                page_back(win, st, phone);
+            } else if win.get_screen() == screen::SETTINGS {
                 show_settings(win, st, phone);
             } else {
                 refresh(win, st, phone);

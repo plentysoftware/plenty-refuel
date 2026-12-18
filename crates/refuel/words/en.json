@@ -411,7 +411,7 @@
     "rf_tab_trends": "Trends",
     "rf_tell_me_when": "Tell me when",
     "rf_what_drive": "What do you drive?",
-    "rf_what_drive_line": "Refuel stars your fuel and works out fill-up costs and charge times. You can add more cars later.",
+    "rf_what_drive_line": "Refuel stars your fuel and works out fill-up costs and charge times. You can add more cars later. Prices come from each state's own fuel data: Western Australia's needs nothing, the other states a free key you add in Settings › Fuel data.",
     "rf_when_problem": "Type the time like 2026-12-09 07:40.",
     "rf_widget_empty": "Save Home to see the cheapest near it",
     "rf_widget_saved": "Saved stations",
@@ -474,6 +474,16 @@
     "rf_stop_selecting": "Stop choosing",
     "rf_close": "Close",
     "rf_pick_date": "Date",
-    "rf_pick_time": "Time"
+    "rf_pick_time": "Time",
+    "rf_move_failed": "That didn't come across. Check both devices are on the same Wi-Fi, then try again.",
+    "rf_move_saved": "Everything in Refuel is saved where you chose.",
+    "rf_move_receiving": "Getting it from the other device…",
+    "rf_stored_cars": "Cars: %1$s",
+    "rf_stored_fillups": "Fill-ups: %1$s",
+    "rf_stored_places": "Places: %1$s",
+    "rf_delete": "Delete",
+    "rf_delete_title": "Delete this?",
+    "rf_delete_text": "It goes to the recycle bin for 30 days, and you can undo it straight away.",
+    "rf_save_home": "Save Home"
   }
 }

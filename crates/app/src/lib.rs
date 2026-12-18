@@ -129,6 +129,15 @@ pub trait AppPhone: Phone {
     }
     /// Sets the icon's shortcuts (Nearby, Charging, Charge calculator).
     fn set_shortcuts(&self) {}
+    /// The map's style: the household's own map when its server has the country (Plenty Connect's maps), else
+    /// OpenFreeMap when `fallback` allows it, else "" (no map).
+    fn map_style(&self, dark: bool, fallback: bool) -> String {
+        if fallback {
+            plenty_ui::pins::style(&plenty_ui::pins::Tiles::OpenFreeMap, dark)
+        } else {
+            String::new()
+        }
+    }
     /// Opens the shared map under the screen (a style address, a centre, a zoom).
     fn map_open(&self, _style: &str, _at: (f64, f64), _zoom: f64) {}
     /// Takes the map away.
@@ -159,9 +168,23 @@ pub trait AppPhone: Phone {
     }
     /// Android's share sheet with files: (name, type, bytes) each.
     fn share_files(&self, _files: &[(String, String, Vec<u8>)]) -> Result<(), String> {
-        Err(w("plenty_move_failed"))
+        Err(w("rf_move_failed"))
     }
     /// Opens one file the person picks: its bytes.
+    /// Saves a file where the person chooses (Android's "create a document" picker): whether it was written.
+    fn save_file(
+        &self,
+        _name: &str,
+        _mime: &str,
+        _bytes: Vec<u8>,
+        then: Box<dyn FnOnce(bool) + Send>,
+    ) {
+        then(false);
+    }
+    /// This phone's address on the Wi-Fi and the app's package, for Send to a device nearby; None off the Wi-Fi.
+    fn nearby(&self) -> Option<(String, String)> {
+        None
+    }
     fn pick_file(&self, _mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
         then(None);
     }
@@ -504,6 +527,7 @@ fn clear_tab(win: &RefuelWindow) {
     win.set_tab_items(model(Vec::new()));
     win.set_empty_line(SharedString::new());
     win.set_empty_button(SharedString::new());
+    win.set_empty_second(SharedString::new());
 }
 
 const PERIODS: [(&str, i64); 4] = [
@@ -560,6 +584,7 @@ fn show_tab(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone) {
             if st.at().is_none() {
                 win.set_empty_line(w("rf_no_place").into());
                 win.set_empty_button(w("rf_allow_location").into());
+                win.set_empty_second(w("rf_save_home").into());
             } else if chosen.charging() {
                 win.set_empty_line(w("rf_nothing_near_chargers").into());
                 win.set_empty_button(w("rf_open_charger_maps").into());
@@ -702,6 +727,7 @@ fn settings_tapped(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, s: usi
             }
         }
         Tapped::Open(url) => phone.open_link(&url),
+        Tapped::Move(m) => more::moved(win, st, phone, m),
         Tapped::Nothing => {}
     }
 }
@@ -1066,6 +1092,9 @@ fn wire(win: &RefuelWindow, st: &St, phone: &Rc<dyn AppPhone>) {
     on!(on_card_held, |win, st, phone, id: SharedString| {
         screens::card_held(&win, st, phone, &id);
     });
+    on!(on_empty_second_tapped, |win, st, phone| {
+        screens::set_place(&win, st, phone, "home", 2);
+    });
     on!(on_empty_tapped, |win, st, phone| {
         screens::empty_tapped(&win, st, phone);
     });
@@ -1196,6 +1225,14 @@ fn wire(win: &RefuelWindow, st: &St, phone: &Rc<dyn AppPhone>) {
     on!(on_fm_chip, |win, st, phone, i: i32, j: i32| {
         let _ = phone;
         screens::form_set(&win, st, i.max(0) as usize, None, Some(j.max(0) as usize));
+    });
+    on!(on_fm_choose, |win, st, phone, i: i32| {
+        let _ = phone;
+        screens::form_choose(&win, st, i.max(0) as usize);
+    });
+    on!(on_fm_delete, |win, st, phone| {
+        let _ = phone;
+        screens::form_delete(&win, st);
     });
     on!(on_fm_switch, |win, st, phone, i: i32, on: bool| {
         let _ = phone;

@@ -43,6 +43,7 @@ fn ask(
 pub fn asked(win: &RefuelWindow, phone: &dyn AppPhone, what: &str, yes: bool) -> bool {
     match what {
         "pair" => pair_answered(yes),
+        "stored" => {}
         "leave_one" | "leave_all" => {
             if yes {
                 leave(win, phone, what == "leave_all");
@@ -138,33 +139,159 @@ fn bring_in(win: &RefuelWindow, phone: &dyn AppPhone, only: Option<Vec<&'static 
                     return;
                 };
                 crate::with_state(|st, phone| {
-                    let said = if csv {
-                        let text = String::from_utf8_lossy(&bytes).to_string();
-                        data::csv_import(&mut st.k, phone, &prefix(phone), &text)
-                    } else {
-                        match data::restore(&mut st.k, phone, &bytes, only.as_deref()) {
-                            Ok(n) => fill("rf_restored", &[&n.to_string()]),
-                            Err(e) => e,
-                        }
-                    };
-                    phone.run_job(jobs::SYNC, true);
-                    phone.widgets_changed();
-                    crate::say(&win, &said, false);
-                    if win.get_screen() == crate::screen::SETTINGS {
-                        crate::show_settings(&win, st, phone);
-                    } else {
-                        if win.get_screen() == crate::screen::FIRST_OPEN
-                            && !st.k.records().is_empty()
-                        {
-                            refuel_logic::act::welcomed(&mut st.k);
-                            win.set_screen(crate::screen::TABS);
-                        }
-                        crate::refresh(&win, st, phone);
-                    }
+                    take_in(&win, st, phone, &bytes, only.as_deref(), csv)
                 });
             });
         }),
     );
+}
+
+/// A picked file, or what a device nearby sent, brought in: a spreadsheet of fill-ups, or a backup.
+fn take_in(
+    win: &RefuelWindow,
+    st: &mut Ui,
+    phone: &dyn AppPhone,
+    bytes: &[u8],
+    only: Option<&[&'static str]>,
+    csv: bool,
+) {
+    let said = if csv {
+        let text = String::from_utf8_lossy(bytes).to_string();
+        data::csv_import(&mut st.k, phone, &prefix(phone), &text)
+    } else {
+        match data::restore(&mut st.k, phone, bytes, only) {
+            Ok(n) => fill("rf_restored", &[&n.to_string()]),
+            Err(e) => e,
+        }
+    };
+    phone.run_job(jobs::SYNC, true);
+    phone.widgets_changed();
+    crate::say(win, &said, false);
+    if win.get_screen() == crate::screen::SETTINGS {
+        crate::show_settings(win, st, phone);
+    } else {
+        if win.get_screen() == crate::screen::FIRST_OPEN && !st.k.records().is_empty() {
+            refuel_logic::act::welcomed(&mut st.k);
+            win.set_screen(crate::screen::TABS);
+        }
+        crate::refresh(win, st, phone);
+    }
+}
+
+/// Transfer between devices' buttons and Your data's What's stored (Plenty Core 0.32.0's `Tapped::Move`): each does
+/// what it says (Save to a folder shared the file and Send to a device nearby opened another page before).
+pub fn moved(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, m: plenty_ui::transfer::Move) {
+    use plenty_ui::transfer::Move;
+    match m {
+        Move::Save => match data::backup(&st.k, phone) {
+            Ok(zip) => phone.save_file(
+                &data::backup_name(phone),
+                "application/zip",
+                zip,
+                Box::new(|ok| {
+                    later(move |win, _st, _phone| {
+                        if ok {
+                            crate::say(win, &w("rf_move_saved"), false);
+                        }
+                    });
+                }),
+            ),
+            Err(e) => crate::say(win, &e, false),
+        },
+        Move::Share => {
+            let _ = data_action(win, st, phone, "move_share");
+        }
+        Move::FromFile => bring_in(win, phone, None, false),
+        Move::Nearby => send_nearby(win, st, phone),
+        Move::Scan => phone.scan_code(
+            &w("plenty_move_scan"),
+            Box::new(|code| {
+                let Some(code) = code else { return };
+                later(move |win, _st, _phone| receive_nearby(win, &code));
+            }),
+        ),
+        Move::WhatsStored => {
+            let k = &st.k;
+            let count = |kind: &str| {
+                k.records()
+                    .iter()
+                    .filter(|r| r.kind() == kind)
+                    .count()
+                    .to_string()
+            };
+            let own = vec![
+                fill("rf_stored_cars", &[&count("car")]),
+                fill("rf_stored_fillups", &[&count("fillup")]),
+                fill("rf_stored_places", &[&count("place")]),
+            ];
+            let dir = phone.data_dir();
+            let (title, text) = plenty_ui::transfer::whats_stored(dir.as_deref(), &own);
+            ask(win, st, "stored", &title, &text, &w("ok"), false);
+            win.set_ask_no(slint::SharedString::new());
+        }
+    }
+}
+
+/// Send to a device nearby: everything offered once over the Wi-Fi, its code shown for the other device to scan.
+fn send_nearby(win: &RefuelWindow, st: &Ui, phone: &dyn AppPhone) {
+    let Some((host, package)) = phone.nearby() else {
+        crate::say(win, &w("plenty_move_no_wifi"), false);
+        return;
+    };
+    let zip = match data::backup(&st.k, phone) {
+        Ok(z) => z,
+        Err(e) => {
+            crate::say(win, &e, false);
+            return;
+        }
+    };
+    let app = w("app_home_name");
+    match refuel_logic::plenty_backup::lan::send(&host, &package, &app, zip) {
+        Ok((offer, sender)) => {
+            win.set_qr_title(w("plenty_move_nearby").into());
+            if let Some((wd, ht, px)) = plenty_ui::qr::rgba(&offer.link(), 6) {
+                let buf =
+                    slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(&px, wd, ht);
+                win.set_qr_code(slint::Image::from_rgba8(buf));
+            }
+            win.set_qr_hint(fill("plenty_move_nearby_hint", &[&app]).into());
+            win.set_dialog(12);
+            std::thread::spawn(move || {
+                let sent = sender.join().unwrap_or(false);
+                later(move |win, _st, _phone| {
+                    if win.get_dialog() == 12
+                        && win.get_qr_title().as_str() == w("plenty_move_nearby")
+                    {
+                        win.set_dialog(0);
+                    }
+                    if sent {
+                        crate::say(win, &w("plenty_move_nearby_done"), false);
+                    }
+                });
+            });
+        }
+        Err(_) => crate::say(win, &w("plenty_move_no_wifi"), false),
+    }
+}
+
+/// Scan another device's code: what it offers, fetched over the Wi-Fi and brought in as a backup file would be.
+fn receive_nearby(win: &RefuelWindow, code: &str) {
+    let Some(offer) = refuel_logic::plenty_backup::lan::Offer::parse(code.trim()) else {
+        crate::say(win, &w("rf_move_failed"), false);
+        return;
+    };
+    crate::say(win, &w("rf_move_receiving"), false);
+    std::thread::spawn(move || {
+        let mut got = Vec::new();
+        let ok = refuel_logic::plenty_backup::lan::receive(&offer, &mut got).is_ok();
+        later(move |win, st, phone| {
+            if ok && !got.is_empty() {
+                take_in(win, st, phone, &got, None, false);
+            } else {
+                crate::say(win, &w("rf_move_failed"), false);
+            }
+        });
+    });
 }
 
 /// Your data's, Transfer between devices' and Backups' actions; true when it was one of them.
@@ -172,7 +299,7 @@ pub fn data_action(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
     match id {
         "choose_export" => open_parts(win, st, "export"),
         "choose_import" => open_parts(win, st, "import"),
-        "backup_now" | "move_share" | "move_save" => match data::backup(&st.k, phone) {
+        "backup_now" | "move_share" => match data::backup(&st.k, phone) {
             Ok(zip) => {
                 if let Some(dir) = phone.data_dir() {
                     let _ = data::daily_backup(&st.k, phone, &dir.join("backups"));
@@ -186,10 +313,6 @@ pub fn data_action(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
             Err(e) => crate::say(win, &e, false),
         },
         "move_from_file" | "restore" | "backup_restore" => bring_in(win, phone, None, false),
-        "move_nearby" | "move_scan" => {
-            st.nav.open(plenty_ui::settings::ids::OTHER_SYNC);
-            crate::show_settings(win, st, phone);
-        }
         "rf_export_csv" => {
             let csv = data::csv(&st.k).into_bytes();
             if let Err(e) = phone.share_files(&[(
@@ -201,50 +324,10 @@ pub fn data_action(win: &RefuelWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
             }
         }
         "rf_import_csv" => bring_in(win, phone, None, true),
-        "whats_stored" => {
-            let line = match phone.data_dir() {
-                Some(dir) => {
-                    let cache = dir_bytes(&dir.join("cache"));
-                    let files = dir_bytes(&dir).saturating_sub(cache);
-                    format!(
-                        "{} {} · {} {}",
-                        w("plenty_stored_files"),
-                        size_words(files),
-                        w("plenty_stored_cache"),
-                        size_words(cache)
-                    )
-                }
-                None => w("plenty_stored_intro"),
-            };
-            crate::say(win, &line, false);
-        }
         "backup_folder" | "choose_folder" => pick_backup_folder(win, phone),
         _ => return false,
     }
     true
-}
-
-/// The bytes of every file under a folder (0 when it isn't there).
-fn dir_bytes(dir: &std::path::Path) -> u64 {
-    let Ok(entries) = std::fs::read_dir(dir) else {
-        return 0;
-    };
-    entries
-        .flatten()
-        .map(|e| match e.metadata() {
-            Ok(m) if m.is_dir() => dir_bytes(&e.path()),
-            Ok(m) => m.len(),
-            Err(_) => 0,
-        })
-        .sum()
-}
-
-fn size_words(bytes: u64) -> String {
-    if bytes >= 1_000_000 {
-        format!("{:.1} MB", bytes as f64 / 1_000_000.0)
-    } else {
-        format!("{} KB", bytes.div_ceil(1000))
-    }
 }
 
 /// Picks the folder backups go to (kept on this phone only), and puts a first copy there now.
