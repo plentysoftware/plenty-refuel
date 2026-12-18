@@ -6,7 +6,7 @@
 use plenty_ui::settings::{make, Page, Row, Section};
 use refuel_logic::phone::jobs;
 use refuel_logic::{data, fill, w};
-use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
+use slint::{ComponentHandle, ModelRc, VecModel};
 
 use crate::{strings, AppPhone, RefuelWindow, Ui};
 
