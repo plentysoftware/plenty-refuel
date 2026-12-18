@@ -255,6 +255,8 @@ mod tests {
             place("irwa", &[], &[st("e", "E", "Kirwan", 0.0, 0.0)]).is_none(),
             "whole words only"
         );
-        assert!(place("Darwin", &saved, &list).is_none());
+        // a city kept on the phone is found without stations (Darwin was "nothing" before 0.22.0)
+        assert_eq!(place("Darwin", &saved, &list).unwrap().name, "Darwin");
+        assert!(place("Nowhereville", &saved, &list).is_none());
     }
 }

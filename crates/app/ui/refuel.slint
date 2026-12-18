@@ -321,7 +321,7 @@ export component RefuelWindow inherits PlentyWindow {
     callback fm-choose(int);
     callback fm-delete();
     in property <bool> fm-can-delete;
-    in property <string> w-delete: "Delete";
+    in property <string> w-delete-one: "Delete";
     // the date and time pickers (Plenty Core's)
     in property <string> pick-date-title: "Date";
     in property <string> pick-time-title: "Time";
@@ -664,7 +664,7 @@ export component RefuelWindow inherits PlentyWindow {
                 }
                 if root.fm-problem != "": Text { text: root.fm-problem; color: PlentyTheme.danger; font-size: 0.929rem; wrap: word-wrap; }
                 // a saved fill-up, car, alert or discount can be deleted from its own form (there was no way to)
-                if root.fm-can-delete: Button { label: root.w-delete; danger: true; clicked => { root.fm-delete(); } }
+                if root.fm-can-delete: Button { label: root.w-delete-one; danger: true; clicked => { root.fm-delete(); } }
             }
         }
         VerticalLayout {
