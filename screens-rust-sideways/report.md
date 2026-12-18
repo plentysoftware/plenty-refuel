@@ -4,261 +4,316 @@
 
 None.
 
+The app's language: en-AU.
+
+(sideways: Android didn't turn the screen; it's made 2400 × 1080 instead)
+
 ## sideways
 
 - `001.png` sideways: first open 1
 - `002.png` sideways: first open 2
 - `003.png` sideways: first open 3
-- `004.png` sideways: main screen
-- `005.png` sideways: Settings
-- `006.png` sideways: Settings › Plenty Connect
+- `004.png` sideways: first open 4
+- `005.png` sideways: main screen
+- `006.png` sideways: the Nearby tab
+  - Nearby tab: pictured
+- `007.png` sideways: the Saved tab
+  - Saved tab: pictured
+- `008.png` sideways: the Trends tab
+  - Trends tab: pictured
+- `009.png` sideways: the Fill-ups tab
+  - Fill-ups tab: pictured
+- `010.png` sideways: Settings
+- `011.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `007.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
+- `012.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `008.png` sideways: Settings › Other ways to sync
+- `013.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `009.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+- `014.png` sideways: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `010.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `015.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `011.png` sideways: Settings › Your data
+- `016.png` sideways: Settings › Your data
   - Your data: opened Your data
-- `012.png` sideways: Settings › Your data › Choose what to export (over the page)
-  - Choose what to export: opened a dialog
-- `013.png` sideways: Settings › Your data › Choose what to import (over the page)
+  - Choose what to export: did nothing on screen
+- `017.png` sideways: Settings › Your data › Choose what to import (over the page)
   - Choose what to import: opened a dialog
-- `014.png` sideways: Settings › Your data › Transfer between devices
+- `018.png` sideways: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
   - Save to a folder: opened another app or Android's own screen
   - Share: opened another app or Android's own screen
-- `015.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby
-  - Send to a device nearby: opened Other ways to sync
+- `019.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-- `016.png` sideways: Settings › Your data › Transfer between devices › Scan another device's code
-  - Scan another device's code: opened Other ways to sync
+- `020.png` sideways: Settings › Your data › Transfer between devices › Scan another device's code
+  - Scan another device's code: opened Barcode Scanner
   - Export fill-ups as CSV: opened another app or Android's own screen
   - Bring in fill-ups from a CSV: opened another app or Android's own screen
-- `017.png` sideways: Settings › Your data › What's stored (over the page)
-  - What's stored: changed the page
-- `018.png` sideways: Settings › Backups
+- `021.png` sideways: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `022.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-  - Back up now, 2 minutes ago: opened another app or Android's own screen
-- `019.png` sideways: Settings › Recycle bin
-  - Recycle bin: opened Recycle bin
-- `020.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
-  - Use the recycle bin: switched on, then back
-- `021.png` sideways: Settings › Your cars
+  - Back up now, 3 minutes ago: opened another app or Android's own screen
+  - Recycle bin: did nothing on screen
+- `023.png` sideways: Settings › Your cars
   - Your cars: opened Your cars
-- `022.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L
+- `024.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L
   - Hatchback, Main car. Petrol · U91 · 50 L: opened Hatchback
-- `023.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Petrol (switched)
-  - Petrol: switched (no change shown), then back
-- `024.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Diesel (switched)
-  - Diesel: switched on, then back
-- `025.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › LPG (switched)
-  - LPG: switched on, then back
-- `026.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Electric (switched)
-  - Electric: switched on, then back
-- `027.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Plug-in hybrid (switched)
-  - Plug-in hybrid: switched on, then back
-- `028.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U91 (switched)
-  - U91: switched (no change shown), then back
-- `029.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
+- `025.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Runs on, Petrol (over the page)
+  - Runs on, Petrol: opened a dialog
+- `026.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `027.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
   - Save: closed Hatchback, back to Your cars
   - (opened Hatchback again to carry on)
-- `030.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U95 (switched)
-  - U95: switched on, then back
-- `031.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U98 (switched)
-  - U98: switched on, then back
-- `032.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E10 (switched)
-  - E10: switched on, then back
-- `033.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E85 (switched)
-  - E85: switched on, then back
-- `034.png` sideways: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Premium diesel (switched)
-  - Premium diesel: switched on, then back
-  - (asked whether to save the changes: left without saving)
-- `035.png` sideways: Settings › Your cars › My car. Petrol · U91
+- `028.png` sideways: Settings › Your cars › My car. Petrol · U91
   - My car. Petrol · U91: opened My car
-- `036.png` sideways: Settings › Your cars › My car. Petrol · U91 › Petrol (switched)
-  - Petrol: switched (no change shown), then back
-- `037.png` sideways: Settings › Your cars › My car. Petrol · U91 › Diesel (switched)
-  - Diesel: switched on, then back
-- `038.png` sideways: Settings › Your cars › My car. Petrol · U91 › LPG (switched)
-  - LPG: switched on, then back
-- `039.png` sideways: Settings › Your cars › My car. Petrol · U91 › Electric (switched)
-  - Electric: switched on, then back
-- `040.png` sideways: Settings › Your cars › My car. Petrol · U91 › Plug-in hybrid (switched)
-  - Plug-in hybrid: switched on, then back
-- `041.png` sideways: Settings › Your cars › My car. Petrol · U91 › U91 (switched)
-  - U91: switched (no change shown), then back
-- `042.png` sideways: Settings › Your cars › My car. Petrol · U91 › Save (back to Your cars)
+- `029.png` sideways: Settings › Your cars › My car. Petrol · U91 › Runs on, Petrol (over the page)
+  - Runs on, Petrol: opened a dialog
+- `030.png` sideways: Settings › Your cars › My car. Petrol · U91 › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `031.png` sideways: Settings › Your cars › My car. Petrol · U91 › Save (back to Your cars)
   - Save: closed My car, back to Your cars
   - (opened My car again to carry on)
-- `043.png` sideways: Settings › Your cars › My car. Petrol · U91 › U95 (switched)
-  - U95: switched on, then back
-- `044.png` sideways: Settings › Your cars › My car. Petrol · U91 › U98 (switched)
-  - U98: switched on, then back
-- `045.png` sideways: Settings › Your cars › My car. Petrol · U91 › E10 (switched)
-  - E10: switched on, then back
-- `046.png` sideways: Settings › Your cars › My car. Petrol · U91 › E85 (switched)
-  - E85: switched on, then back
-- `047.png` sideways: Settings › Your cars › My car. Petrol · U91 › Premium diesel (switched)
-  - Premium diesel: switched on, then back
-  - (asked whether to save the changes: left without saving)
-- `048.png` sideways: Settings › Your cars › Add a car
+- `032.png` sideways: Settings › Your cars › Add a car
   - Add a car: opened Add a car
-- `049.png` sideways: Settings › Your cars › Add a car › Petrol (switched)
-  - Petrol: switched on, then back
-- `050.png` sideways: Settings › Your cars › Add a car › Diesel (switched)
-  - Diesel: switched on, then back
-- `051.png` sideways: Settings › Your cars › Add a car › LPG (switched)
-  - LPG: switched on, then back
-- `052.png` sideways: Settings › Your cars › Add a car › Electric (switched)
-  - Electric: switched on, then back
-- `053.png` sideways: Settings › Your cars › Add a car › Plug-in hybrid (switched)
-  - Plug-in hybrid: switched on, then back
-- `054.png` sideways: Settings › Your cars › Add a car › U91 (switched)
-  - U91: switched (no change shown), then back
-- `055.png` sideways: Settings › Your cars › Add a car › Save (back to Your cars)
+- `033.png` sideways: Settings › Your cars › Add a car › Runs on, Petrol (over the page)
+  - Runs on, Petrol: opened a dialog
+- `034.png` sideways: Settings › Your cars › Add a car › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `035.png` sideways: Settings › Your cars › Add a car › Save (back to Your cars)
   - Save: closed Add a car, back to Your cars
   - (opened Add a car again to carry on)
-- `056.png` sideways: Settings › Your cars › Add a car › U95 (switched)
-  - U95: switched on, then back
-- `057.png` sideways: Settings › Your cars › Add a car › U98 (switched)
-  - U98: switched on, then back
-- `058.png` sideways: Settings › Your cars › Add a car › E10 (switched)
-  - E10: switched on, then back
-- `059.png` sideways: Settings › Your cars › Add a car › E85 (switched)
-  - E85: switched on, then back
-- `060.png` sideways: Settings › Your cars › Add a car › Premium diesel (switched)
-  - Premium diesel: switched on, then back
-  - (asked whether to save the changes: left without saving)
-- `061.png` sideways: Settings › Your cars › Switch cars on Nearby (switched)
-  - Switch cars on Nearby: switched on, then back
-- `062.png` sideways: Settings › Fill-ups
-  - Fill-ups: opened Fill-ups
-- `063.png` sideways: Settings › Fill-ups › Odometer on each fill-up (switched)
-  - Odometer on each fill-up: switched on, then back
-- `064.png` sideways: Settings › Fill-ups › Home electricity price, 30c/kWh (a list of 9)
-  - Home electricity price, 30c/kWh: opened a list of 9 choices
-- `065.png` sideways: Settings › Fill-ups › Remind me to log a fill-up (switched)
-  - Remind me to log a fill-up: switched on, then back
-- `066.png` sideways: Settings › Discounts
+- `036.png` sideways: Settings › Your cars › Switch cars on Nearby (switched)
+  - Switch cars on Nearby: switched (no change shown), then back
+  - Fill-ups: did nothing on screen
+- `037.png` sideways: Settings › Discounts
   - Discounts: opened Discounts
-- `067.png` sideways: Settings › Discounts › Add a discount
+- `038.png` sideways: Settings › Discounts › Add a discount
   - Add a discount: opened Add a discount
-- `068.png` sideways: Settings › Discounts › Add a discount › Once, until used (switched)
-  - Once, until used: switched on, then back
-- `069.png` sideways: Settings › Discounts › Add a discount › Save (over the page)
-  - Save: changed the page
-  - (asked whether to save the changes: left without saving)
-- `070.png` sideways: Settings › Discounts › Show prices with discounts taken off (switched)
-  - Show prices with discounts taken off: switched on, then back
-- `071.png` sideways: Settings › Fuels and chargers
-  - Fuels and chargers: opened Fuels and chargers
-- `072.png` sideways: Settings › Fuels and chargers › U91, Not starred (over the page)
-  - U91, Not starred: changed the page
-- `073.png` sideways: Settings › Fuels and chargers › U91, Starred (over the page)
-  - U91, Starred: changed the page
-- `074.png` sideways: Settings › Fuels and chargers › U95, Not starred (over the page)
-  - U95, Not starred: changed the page
-- `075.png` sideways: Settings › Fuels and chargers › U95, Starred (over the page)
-  - U95, Starred: changed the page
-- `076.png` sideways: Settings › Fuels and chargers › U98, Not starred (over the page)
-  - U98, Not starred: changed the page
-- `077.png` sideways: Settings › Fuels and chargers › U98, Starred (over the page)
-  - U98, Starred: changed the page
-- `078.png` sideways: Settings › Fuels and chargers › E10, Not starred (over the page)
-  - E10, Not starred: changed the page
-- `079.png` sideways: Settings › Fuels and chargers › E10, Starred (over the page)
-  - E10, Starred: changed the page
-- `080.png` sideways: Settings › Fuels and chargers › E85, Not starred (over the page)
-  - E85, Not starred: changed the page
-- `081.png` sideways: Settings › Fuels and chargers › E85, Starred (over the page)
-  - E85, Starred: changed the page
-- `082.png` sideways: Settings › Fuels and chargers › Diesel, Not starred (over the page)
-  - Diesel, Not starred: changed the page
-- `083.png` sideways: Settings › Fuels and chargers › Diesel, Starred (over the page)
-  - Diesel, Starred: changed the page
-- `084.png` sideways: Settings › Fuels and chargers › Premium diesel, Not starred (over the page)
-  - Premium diesel, Not starred: changed the page
-- `085.png` sideways: Settings › Fuels and chargers › Premium diesel, Starred (over the page)
-  - Premium diesel, Starred: changed the page
-- `086.png` sideways: Settings › Fuels and chargers › LPG, Not starred (over the page)
-  - LPG, Not starred: changed the page
-- `087.png` sideways: Settings › Fuels and chargers › LPG, Starred (over the page)
-  - LPG, Starred: changed the page
-- `088.png` sideways: Settings › Fuels and chargers › Charging, Not starred (over the page)
-  - Charging, Not starred: changed the page
-- `089.png` sideways: Settings › Fuels and chargers › Charging, Starred (over the page)
-  - Charging, Starred: changed the page
-  - CCS2 fast, Not starred: did nothing on screen
-- `090.png` sideways: Settings › Fuels and chargers › Type 2, Not starred (over the page)
-  - Type 2, Not starred: changed the page
-- `091.png` sideways: Settings › Fuels and chargers › Type 2, Starred (over the page)
-  - Type 2, Starred: changed the page
-- `092.png` sideways: Settings › Fuels and chargers › CHAdeMO, Not starred (over the page)
-  - CHAdeMO, Not starred: changed the page
-- `093.png` sideways: Settings › Fuels and chargers › CHAdeMO, Starred (over the page)
-  - CHAdeMO, Starred: changed the page
-- `094.png` sideways: Settings › Fuels and chargers › Star my main car's fuels by itself (switched)
-  - Star my main car's fuels by itself: switched on, then back
-- `095.png` sideways: Settings › Price alerts
-  - Price alerts: opened Price alerts
-- `096.png` sideways: Settings › Price alerts › Add an alert
-  - Add an alert: opened Add an alert
-- `097.png` sideways: Settings › Price alerts › Add an alert › Fuel (switched)
-  - Fuel: switched (no change shown), then back
-- `098.png` sideways: Settings › Price alerts › Add an alert › Charging (switched)
-  - Charging: switched on, then back
-- `099.png` sideways: Settings › Price alerts › Add an alert › U91 (switched)
-  - U91: switched (no change shown), then back
-- `100.png` sideways: Settings › Price alerts › Add an alert › U95 (switched)
-  - U95: switched on, then back
-- `101.png` sideways: Settings › Price alerts › Add an alert › U98 (switched)
-  - U98: switched on, then back
-- `102.png` sideways: Settings › Price alerts › Add an alert › E10 (switched)
-  - E10: switched on, then back
-- `103.png` sideways: Settings › Price alerts › Add an alert › E85 (switched)
-  - E85: switched on, then back
-- `104.png` sideways: Settings › Price alerts › Add an alert › Diesel (switched)
-  - Diesel: switched on, then back
   - Save: did nothing on screen
-- `105.png` sideways: Settings › Price alerts › Add an alert › Premium diesel (switched)
-  - Premium diesel: switched on, then back
-- `106.png` sideways: Settings › Price alerts › Add an alert › LPG (switched)
-  - LPG: switched on, then back
-- `107.png` sideways: Settings › Price alerts › Add an alert › Near Home (switched)
-  - Near Home: switched (no change shown), then back
-- `108.png` sideways: Settings › Price alerts › Add an alert › Near Work (switched)
-  - Near Work: switched on, then back
-- `109.png` sideways: Settings › Price alerts › Add an alert › Anywhere I am (switched)
-  - Anywhere I am: switched on, then back
+- `039.png` sideways: Settings › Discounts › Add a discount › Once, until used (switched)
+  - Once, until used: switched on, then back
   - (asked whether to save the changes: left without saving)
-- `110.png` sideways: Settings › Price alerts › Check every, Every 30 minutes (over the page)
+- `040.png` sideways: Settings › Discounts › Show prices with discounts taken off (switched)
+  - Show prices with discounts taken off: switched on, then back
+- `041.png` sideways: Settings › Fuels and chargers
+  - Fuels and chargers: opened Fuels and chargers
+- `042.png` sideways: Settings › Fuels and chargers › U91, Not starred (over the page)
+  - U91, Not starred: changed the page
+- `043.png` sideways: Settings › Fuels and chargers › U91, Starred (over the page)
+  - U91, Starred: changed the page
+  - U95, Not starred: did nothing on screen
+- `044.png` sideways: Settings › Fuels and chargers › U98, Not starred (over the page)
+  - U98, Not starred: changed the page
+- `045.png` sideways: Settings › Fuels and chargers › U98, Starred (over the page)
+  - U98, Starred: changed the page
+- `046.png` sideways: Settings › Fuels and chargers › E10, Not starred (over the page)
+  - E10, Not starred: changed the page
+- `047.png` sideways: Settings › Fuels and chargers › E10, Starred (over the page)
+  - E10, Starred: changed the page
+  - E85, Not starred: did nothing on screen
+- `048.png` sideways: Settings › Fuels and chargers › Diesel, Not starred (over the page)
+  - Diesel, Not starred: changed the page
+- `049.png` sideways: Settings › Fuels and chargers › Diesel, Starred (over the page)
+  - Diesel, Starred: changed the page
+- `050.png` sideways: Settings › Fuels and chargers › Premium diesel, Not starred (over the page)
+  - Premium diesel, Not starred: changed the page
+- `051.png` sideways: Settings › Fuels and chargers › Premium diesel, Starred (over the page)
+  - Premium diesel, Starred: changed the page
+- `052.png` sideways: Settings › Fuels and chargers › LPG, Not starred (over the page)
+  - LPG, Not starred: changed the page
+- `053.png` sideways: Settings › Fuels and chargers › LPG, Starred (over the page)
+  - LPG, Starred: changed the page
+- `054.png` sideways: Settings › Fuels and chargers › Charging, Not starred (over the page)
+  - Charging, Not starred: changed the page
+- `055.png` sideways: Settings › Fuels and chargers › Charging, Starred (over the page)
+  - Charging, Starred: changed the page
+- `056.png` sideways: Settings › Fuels and chargers › CCS2 fast, Not starred (over the page)
+  - CCS2 fast, Not starred: changed the page
+- `057.png` sideways: Settings › Fuels and chargers › CCS2 fast, Starred (over the page)
+  - CCS2 fast, Starred: changed the page
+- `058.png` sideways: Settings › Fuels and chargers › Type 2, Not starred (over the page)
+  - Type 2, Not starred: changed the page
+- `059.png` sideways: Settings › Fuels and chargers › Type 2, Starred (over the page)
+  - Type 2, Starred: changed the page
+- `060.png` sideways: Settings › Fuels and chargers › CHAdeMO, Not starred (over the page)
+  - CHAdeMO, Not starred: changed the page
+- `061.png` sideways: Settings › Fuels and chargers › CHAdeMO, Starred (over the page)
+  - CHAdeMO, Starred: changed the page
+- `062.png` sideways: Settings › Fuels and chargers › Star my main car's fuels by itself (switched)
+  - Star my main car's fuels by itself: switched on, then back
+- `063.png` sideways: Settings › Price alerts
+  - Price alerts: opened Price alerts
+- `064.png` sideways: Settings › Price alerts › Add an alert
+  - Add an alert: opened Add an alert
+- `065.png` sideways: Settings › Price alerts › Add an alert › Fuel (switched)
+  - Fuel: switched (no change shown), then back
+- `066.png` sideways: Settings › Price alerts › Add an alert › Charging (switched)
+  - Charging: switched on, then back
+- `067.png` sideways: Settings › Price alerts › Add an alert › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+  - Save: did nothing on screen
+- `068.png` sideways: Settings › Price alerts › Add an alert › Where, Near Home (over the page)
+  - Where, Near Home: opened a dialog
+  - (asked whether to save the changes: left without saving)
+- `069.png` sideways: Settings › Price alerts › Check every, Every 30 minutes (over the page)
   - Check every, Every 30 minutes: opened a dialog
-- `111.png` sideways: Settings › Price alerts › Quiet hours, 10 pm – 6 am (over the page)
+- `070.png` sideways: Settings › Price alerts › Quiet hours, 10 pm – 6 am (over the page)
   - Quiet hours, 10 pm – 6 am: opened a dialog
-- `112.png` sideways: Settings › Map and list
+- `071.png` sideways: Settings › Map and list
   - Map and list: opened Map and list
-- `113.png` sideways: Settings › Map and list › Opens on, Map (over the page)
+- `072.png` sideways: Settings › Map and list › Opens on, Map (over the page)
   - Opens on, Map: opened a dialog
-- `114.png` sideways: Settings › Map and list › Search within, 5 km (over the page)
+- `073.png` sideways: Settings › Map and list › Search within, 5 km (over the page)
   - Search within, 5 km: opened a dialog
-- `115.png` sideways: Settings › Map and list › Nearby sorts by, Price (over the page)
+- `074.png` sideways: Settings › Map and list › Nearby sorts by, Price (over the page)
   - Nearby sorts by, Price: opened a dialog
-- `116.png` sideways: Settings › Map and list › Map style, Follows the theme (over the page)
+- `075.png` sideways: Settings › Map and list › Map style, Follows the theme (over the page)
   - Map style, Follows the theme: opened a dialog
-- `117.png` sideways: Settings › Map and list › Show closed stations (switched)
+- `076.png` sideways: Settings › Map and list › Show closed stations (switched)
   - Show closed stations: switched on, then back
-- `118.png` sideways: Settings › Map and list › Show stations out of your fuel (switched)
-  - Show stations out of your fuel: switched (no change shown), then back
-- `119.png` sideways: Settings › Map and list › "Worth the drive?" line (switched)
+- `077.png` sideways: Settings › Map and list › Show stations out of your fuel (switched)
+  - Show stations out of your fuel: switched on, then back
+- `078.png` sideways: Settings › Map and list › "Worth the drive?" line (switched)
   - "Worth the drive?" line: switched on, then back
-- `120.png` sideways: Settings › Map and list › Home, Home (over the page)
+- `079.png` sideways: Settings › Map and list › Home, Home (over the page)
   - Home, Home: opened a dialog
-- `121.png` sideways: Settings › Map and list › Show in Home Assistant (switched)
+- `080.png` sideways: Settings › Map and list › Show in Home Assistant (switched)
   - Show in Home Assistant: switched on, then back
-- `122.png` sideways: Settings › Map and list › Work, Not set (over the page)
+- `081.png` sideways: Settings › Map and list › Work, Not set (over the page)
   - Work, Not set: opened a dialog
+  - Trends and history: did nothing on screen
+- `082.png` sideways: Settings › Fuel data
+  - Fuel data: opened Fuel data
+- `083.png` sideways: Settings › Fuel data › Queensland. Add a key · Tap for the steps to get your own key
+  - Queensland. Add a key · Tap for the steps to get your own key: opened Queensland
+- `084.png` sideways: Settings › Fuel data › Queensland. Add a key · Tap for the steps to get your own key › Add your key (over the page)
+  - Add your key: changed the page
+- `085.png` sideways: Settings › Fuel data › Queensland. Add a key · Tap for the steps to get your own key › Save (over the page)
+  - Save: changed the page
+  - Open the sign-up page: opened another app or Android's own screen
+- `086.png` sideways: Settings › Fuel data › New South Wales, ACT and Tasmania. Add a key · Also the ACT and Tasmania · 2,500 free calls a month
+  - New South Wales, ACT and Tasmania. Add a key · Also the ACT and Tasmania · 2,500 free calls a month: opened New South Wales, ACT and Tasmania
+- `087.png` sideways: Settings › Fuel data › New South Wales, ACT and Tasmania. Add a key · Also the ACT and Tasmania · 2,500 free calls a month › Add your key (over the page)
+  - Add your key: changed the page
+- `088.png` sideways: Settings › Fuel data › New South Wales, ACT and Tasmania. Add a key · Also the ACT and Tasmania · 2,500 free calls a month › Save (over the page)
+  - Save: changed the page
+  - Open the sign-up page: opened another app or Android's own screen
+- `089.png` sideways: Settings › Fuel data › Western Australia. Live · Tomorrow's prices too · no key needed
+  - Western Australia. Live · Tomorrow's prices too · no key needed: opened Western Australia
+  - Open the sign-up page: opened another app or Android's own screen
+- `090.png` sideways: Settings › Fuel data › South Australia. Add a key · Tap for the steps to get your own key
+  - South Australia. Add a key · Tap for the steps to get your own key: opened South Australia
+- `091.png` sideways: Settings › Fuel data › South Australia. Add a key · Tap for the steps to get your own key › Add your key (over the page)
+  - Add your key: changed the page
+- `092.png` sideways: Settings › Fuel data › South Australia. Add a key · Tap for the steps to get your own key › Save (over the page)
+  - Save: changed the page
+  - Open the sign-up page: opened another app or Android's own screen
+  - Victoria. Add a key · Yesterday's prices: Victoria releases them a day late: did nothing on screen
+- `093.png` sideways: Settings › Fuel data › Northern Territory. Not offered · The NT doesn't share prices with apps yet
+  - Northern Territory. Not offered · The NT doesn't share prices with apps yet: opened Northern Territory
+  - Open MyFuel NT: opened another app or Android's own screen
+- `094.png` sideways: Settings › Fuel data › Refresh every, Every 30 minutes (over the page)
+  - Refresh every, Every 30 minutes: opened a dialog
+- `095.png` sideways: Settings › Fuel data › Only refresh on Wi-Fi (switched)
+  - Only refresh on Wi-Fi: switched on, then back
+  - Charger maps: did nothing on screen
+- `096.png` sideways: Settings › Notifications
+  - Notifications: opened Notifications
+- `097.png` sideways: Settings › Notifications › Price alerts (switched)
+  - Price alerts: switched on, then back
+- `098.png` sideways: Settings › Notifications › Big changes at saved stations (10c or more) (switched)
+  - Big changes at saved stations (10c or more): switched on, then back
+- `099.png` sideways: Settings › Notifications › WA's tomorrow prices (about 2:30 pm, saved WA stations) (switched)
+  - WA's tomorrow prices (about 2:30 pm, saved WA stations): switched on, then back
+- `100.png` sideways: Settings › Notifications › A price source stopped working (switched)
+  - A price source stopped working: switched on, then back
+- `101.png` sideways: Settings › Notifications › Fill-up reminders (switched)
+  - Fill-up reminders: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `102.png` sideways: Settings › Permissions
+  - Permissions: opened Permissions
+  - Location, Allowed: opened another app or Android's own screen
+  - Notifications, Allowed: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `103.png` sideways: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Cheapest nearby widget: opened another app or Android's own screen
+  - Add the Saved stations widget: did nothing on screen
+- `104.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `105.png` sideways: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `106.png` sideways: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `107.png` sideways: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `108.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `109.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `110.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `111.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+  - Names under the tabs, Always: did nothing on screen
+  - Accessibility: did nothing on screen
+- `112.png` sideways: Settings › Language and region
+  - Language and region: opened Language and region
+- `113.png` sideways: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `114.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `115.png` sideways: Settings › Language and region › Format
+  - Format: opened Format
+- `116.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+  - Temperature, Region default: Celsius (°C): did nothing on screen
+- `117.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `118.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+  - Energy, Region default: Kilojoules (kJ): did nothing on screen
+- `119.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+  - Time format, Region default: 12-hour: did nothing on screen
+- `120.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `121.png` sideways: Settings › Format
+  - Format: opened Format
+- `122.png` sideways: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `123.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+  - App lock, Off: opened a list of 12 choices
+- `124.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `125.png` sideways: Settings › Privacy and security › Your Plenty Connect server (switched)
+  - Your Plenty Connect server: switched on, then back
+- `126.png` sideways: Settings › Privacy and security › Queensland fuel prices (fuelpricesqld.com.au) (switched)
+  - Queensland fuel prices (fuelpricesqld.com.au): switched on, then back
+- `127.png` sideways: Settings › Privacy and security › NSW, ACT and Tasmania fuel prices (api.nsw.gov.au) (switched)
+  - NSW, ACT and Tasmania fuel prices (api.nsw.gov.au): switched on, then back
+- `128.png` sideways: Settings › Privacy and security › WA FuelWatch (fuelwatch.wa.gov.au) (switched)
+  - WA FuelWatch (fuelwatch.wa.gov.au): switched on, then back
+- `129.png` sideways: Settings › Privacy and security › South Australian fuel prices (switched)
+  - South Australian fuel prices: switched on, then back
+- `130.png` sideways: Settings › Privacy and security › Victoria (Service Victoria) (switched)
+  - Victoria (Service Victoria): switched (no change shown), then back
+- `131.png` sideways: Settings › Privacy and security › Open Charge Map (switched)
+  - Open Charge Map: switched on, then back
+- `132.png` sideways: Settings › Privacy and security › OpenStreetMap charger search (switched)
+  - OpenStreetMap charger search: switched on, then back
+- `133.png` sideways: Settings › Privacy and security › Map tiles (OpenFreeMap, when your server has no maps) (switched)
+  - Map tiles (OpenFreeMap, when your server has no maps): switched on, then back
+  - Help: opened another app or Android's own screen
+- `134.png` sideways: Settings › About
+  - About: opened About
+  - App version, 0.22.0: did nothing on screen
+  - Core version, 0.31.2: did nothing on screen
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
