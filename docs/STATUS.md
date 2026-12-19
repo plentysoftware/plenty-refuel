@@ -1,6 +1,7 @@
 # Plenty Refuel: status
 
 ## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released
+- **On Plenty Core 0.33.0 (19 Dec):** submodule at v0.33.0 (b75dbcd). Join Plenty Connect is Core's one flow (Use Plenty Connect, or Scan and Paste; a plentyconnect://join link opened from outside opens it with the link in its box); Help and Send feedback are Core's pages (Help's More help on the web is plentysoftware.org); the privacy round (offline, proxy or Tor, What this app sent, Is this app genuine?) on at the start, when its switches change and before each background job; ChoiceDialog acts on one tap; the country's map kept on the phone (Settings › Map and list › On this phone, Core's download that carries on, Wi-Fi only); a station or charger beside the list on a tablet or sideways (ListDetail). Household check added (joined, then uninstalled, installed again and joined with a new code; the first walk's problems kept so the second always runs). One debug key in the repo. **All green at 50e31b6:** Build 50375852441, Screens 50375852380, Household 50375852615. Released by the main session (the push to main is the main session's).
 - **Paused (18 Dec, heat):** b4475ee: Build 50245239346 green; Screens 50245239509 was running (dark, large text, tablet green so far). Next: watch it to the end, fix what it finds.
 Refuel is Australia-only with its own F-Droid repo and its own release workflow: **not released by this round's
 helper**; the main session decides when.
