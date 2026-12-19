@@ -4,261 +4,399 @@
 
 None.
 
+The app's language: en-AU.
+
 ## small-phone
 
 - `001.png` small-phone: first open 1
 - `002.png` small-phone: first open 2
 - `003.png` small-phone: first open 3
-- `004.png` small-phone: main screen
-- `005.png` small-phone: Settings
-- `006.png` small-phone: Settings › Plenty Connect
+- `004.png` small-phone: first open 4
+- `005.png` small-phone: Join Plenty Connect
+- `006.png` small-phone: Join Plenty Connect › why the camera
+- `007.png` small-phone: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `008.png` small-phone: main screen
+- `009.png` small-phone: the Nearby tab
+  - Nearby tab: pictured
+- `010.png` small-phone: the Saved tab
+  - Saved tab: pictured
+- `011.png` small-phone: the Trends tab
+  - Trends tab: pictured
+- `012.png` small-phone: the Fill-ups tab
+  - Fill-ups tab: pictured
+- `013.png` small-phone: Settings
+- `014.png` small-phone: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `007.png` small-phone: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `008.png` small-phone: Settings › Other ways to sync
+- `015.png` small-phone: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `016.png` small-phone: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `009.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
+- `017.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `010.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `018.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `011.png` small-phone: Settings › Your data
+- `019.png` small-phone: Settings › Your data
   - Your data: opened Your data
-- `012.png` small-phone: Settings › Your data › Choose what to export (over the page)
+- `020.png` small-phone: Settings › Your data › Choose what to export (over the page)
   - Choose what to export: opened a dialog
-- `013.png` small-phone: Settings › Your data › Choose what to import (over the page)
+- `021.png` small-phone: Settings › Your data › Choose what to import (over the page)
   - Choose what to import: opened a dialog
-- `014.png` small-phone: Settings › Your data › Transfer between devices
+- `022.png` small-phone: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
   - Save to a folder: opened another app or Android's own screen
   - Share: did nothing on screen
-- `015.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby
-  - Send to a device nearby: opened Other ways to sync
+- `023.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-- `016.png` small-phone: Settings › Your data › Transfer between devices › Scan another device's code
-  - Scan another device's code: opened Other ways to sync
   - Export fill-ups as CSV: opened another app or Android's own screen
   - Bring in fill-ups from a CSV: opened another app or Android's own screen
-- `017.png` small-phone: Settings › Your data › What's stored (over the page)
-  - What's stored: changed the page
-- `018.png` small-phone: Settings › Backups
+- `024.png` small-phone: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `025.png` small-phone: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-  - Back up now, 3 minutes ago: opened another app or Android's own screen
-- `019.png` small-phone: Settings › Recycle bin
+  - Back up now, 7 minutes ago: opened another app or Android's own screen
+- `026.png` small-phone: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `020.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+- `027.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `021.png` small-phone: Settings › Your cars
+- `028.png` small-phone: Settings › Your cars
   - Your cars: opened Your cars
-- `022.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L
+- `029.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L
   - Hatchback, Main car. Petrol · U91 · 50 L: opened Hatchback
-- `023.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Petrol (switched)
-  - Petrol: switched (no change shown), then back
-- `024.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Diesel (switched)
-  - Diesel: switched on, then back
-- `025.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › LPG (switched)
-  - LPG: switched on, then back
-- `026.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Electric (switched)
-  - Electric: switched on, then back
-- `027.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Plug-in hybrid (switched)
-  - Plug-in hybrid: switched on, then back
-- `028.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U91 (switched)
-  - U91: switched (no change shown), then back
-- `029.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
+- `030.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Runs on, Petrol (over the page)
+  - Runs on, Petrol: opened a dialog
+- `031.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `032.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
   - Save: closed Hatchback, back to Your cars
   - (opened Hatchback again to carry on)
-- `030.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U95 (switched)
-  - U95: switched on, then back
-- `031.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › U98 (switched)
-  - U98: switched on, then back
-- `032.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E10 (switched)
-  - E10: switched on, then back
-- `033.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › E85 (switched)
-  - E85: switched on, then back
-- `034.png` small-phone: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Premium diesel (switched)
-  - Premium diesel: switched on, then back
-  - (asked whether to save the changes: left without saving)
-- `035.png` small-phone: Settings › Your cars › My car. Petrol · U91
+- `033.png` small-phone: Settings › Your cars › My car. Petrol · U91
   - My car. Petrol · U91: opened My car
-- `036.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Petrol (switched)
-  - Petrol: switched (no change shown), then back
-- `037.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Diesel (switched)
-  - Diesel: switched on, then back
-- `038.png` small-phone: Settings › Your cars › My car. Petrol · U91 › LPG (switched)
-  - LPG: switched on, then back
-- `039.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Electric (switched)
-  - Electric: switched on, then back
-- `040.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Plug-in hybrid (switched)
-  - Plug-in hybrid: switched on, then back
-- `041.png` small-phone: Settings › Your cars › My car. Petrol · U91 › U91 (switched)
-  - U91: switched (no change shown), then back
-- `042.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Save (back to Your cars)
+- `034.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Runs on, Petrol (over the page)
+  - Runs on, Petrol: opened a dialog
+- `035.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `036.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Save (back to Your cars)
   - Save: closed My car, back to Your cars
   - (opened My car again to carry on)
-- `043.png` small-phone: Settings › Your cars › My car. Petrol · U91 › U95 (switched)
-  - U95: switched on, then back
-- `044.png` small-phone: Settings › Your cars › My car. Petrol · U91 › U98 (switched)
-  - U98: switched on, then back
-- `045.png` small-phone: Settings › Your cars › My car. Petrol · U91 › E10 (switched)
-  - E10: switched on, then back
-- `046.png` small-phone: Settings › Your cars › My car. Petrol · U91 › E85 (switched)
-  - E85: switched on, then back
-- `047.png` small-phone: Settings › Your cars › My car. Petrol · U91 › Premium diesel (switched)
-  - Premium diesel: switched on, then back
-  - (asked whether to save the changes: left without saving)
-- `048.png` small-phone: Settings › Your cars › Add a car
+- `037.png` small-phone: Settings › Your cars › Add a car
   - Add a car: opened Add a car
-- `049.png` small-phone: Settings › Your cars › Add a car › Petrol (switched)
-  - Petrol: switched on, then back
-- `050.png` small-phone: Settings › Your cars › Add a car › Diesel (switched)
-  - Diesel: switched on, then back
-- `051.png` small-phone: Settings › Your cars › Add a car › LPG (switched)
-  - LPG: switched on, then back
-- `052.png` small-phone: Settings › Your cars › Add a car › Electric (switched)
-  - Electric: switched on, then back
-- `053.png` small-phone: Settings › Your cars › Add a car › Plug-in hybrid (switched)
-  - Plug-in hybrid: switched on, then back
-- `054.png` small-phone: Settings › Your cars › Add a car › U91 (switched)
-  - U91: switched (no change shown), then back
-- `055.png` small-phone: Settings › Your cars › Add a car › Save (back to Your cars)
+- `038.png` small-phone: Settings › Your cars › Add a car › Runs on, Petrol (over the page)
+  - Runs on, Petrol: opened a dialog
+- `039.png` small-phone: Settings › Your cars › Add a car › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `040.png` small-phone: Settings › Your cars › Add a car › Save (back to Your cars)
   - Save: closed Add a car, back to Your cars
   - (opened Add a car again to carry on)
-- `056.png` small-phone: Settings › Your cars › Add a car › U95 (switched)
-  - U95: switched on, then back
-- `057.png` small-phone: Settings › Your cars › Add a car › U98 (switched)
-  - U98: switched on, then back
-- `058.png` small-phone: Settings › Your cars › Add a car › E10 (switched)
-  - E10: switched on, then back
-- `059.png` small-phone: Settings › Your cars › Add a car › E85 (switched)
-  - E85: switched on, then back
-- `060.png` small-phone: Settings › Your cars › Add a car › Premium diesel (switched)
-  - Premium diesel: switched on, then back
-  - (asked whether to save the changes: left without saving)
-- `061.png` small-phone: Settings › Your cars › Switch cars on Nearby (switched)
+- `041.png` small-phone: Settings › Your cars › Switch cars on Nearby (switched)
   - Switch cars on Nearby: switched on, then back
-- `062.png` small-phone: Settings › Fill-ups
+- `042.png` small-phone: Settings › Fill-ups
   - Fill-ups: opened Fill-ups
-- `063.png` small-phone: Settings › Fill-ups › Odometer on each fill-up (switched)
+- `043.png` small-phone: Settings › Fill-ups › Odometer on each fill-up (switched)
   - Odometer on each fill-up: switched on, then back
-- `064.png` small-phone: Settings › Fill-ups › Home electricity price, 30c/kWh (a list of 9)
-  - Home electricity price, 30c/kWh: opened a list of 9 choices
-- `065.png` small-phone: Settings › Fill-ups › Remind me to log a fill-up (switched)
+- `044.png` small-phone: Settings › Fill-ups › Home electricity price, 30c/kWh (over the page)
+  - Home electricity price, 30c/kWh: opened a dialog
+- `045.png` small-phone: Settings › Fill-ups › Remind me to log a fill-up (switched)
   - Remind me to log a fill-up: switched on, then back
-- `066.png` small-phone: Settings › Discounts
+- `046.png` small-phone: Settings › Discounts
   - Discounts: opened Discounts
-- `067.png` small-phone: Settings › Discounts › Add a discount
+- `047.png` small-phone: Settings › Discounts › Add a discount
   - Add a discount: opened Add a discount
-- `068.png` small-phone: Settings › Discounts › Add a discount › Once, until used (switched)
+- `048.png` small-phone: Settings › Discounts › Add a discount › Once, until used (switched)
   - Once, until used: switched on, then back
-- `069.png` small-phone: Settings › Discounts › Add a discount › Save (over the page)
+- `049.png` small-phone: Settings › Discounts › Add a discount › Save (over the page)
   - Save: changed the page
   - (asked whether to save the changes: left without saving)
-- `070.png` small-phone: Settings › Discounts › Show prices with discounts taken off (switched)
+- `050.png` small-phone: Settings › Discounts › Show prices with discounts taken off (switched)
   - Show prices with discounts taken off: switched on, then back
-- `071.png` small-phone: Settings › Fuels and chargers
+- `051.png` small-phone: Settings › Fuels and chargers
   - Fuels and chargers: opened Fuels and chargers
-- `072.png` small-phone: Settings › Fuels and chargers › U91, Not starred (over the page)
+- `052.png` small-phone: Settings › Fuels and chargers › U91, Not starred (over the page)
   - U91, Not starred: changed the page
-- `073.png` small-phone: Settings › Fuels and chargers › U91, Starred (over the page)
+- `053.png` small-phone: Settings › Fuels and chargers › U91, Starred (over the page)
   - U91, Starred: changed the page
-- `074.png` small-phone: Settings › Fuels and chargers › U95, Not starred (over the page)
+- `054.png` small-phone: Settings › Fuels and chargers › U95, Not starred (over the page)
   - U95, Not starred: changed the page
-- `075.png` small-phone: Settings › Fuels and chargers › U95, Starred (over the page)
+- `055.png` small-phone: Settings › Fuels and chargers › U95, Starred (over the page)
   - U95, Starred: changed the page
-- `076.png` small-phone: Settings › Fuels and chargers › U98, Not starred (over the page)
+- `056.png` small-phone: Settings › Fuels and chargers › U98, Not starred (over the page)
   - U98, Not starred: changed the page
-- `077.png` small-phone: Settings › Fuels and chargers › U98, Starred (over the page)
+- `057.png` small-phone: Settings › Fuels and chargers › U98, Starred (over the page)
   - U98, Starred: changed the page
-- `078.png` small-phone: Settings › Fuels and chargers › E10, Not starred (over the page)
+- `058.png` small-phone: Settings › Fuels and chargers › E10, Not starred (over the page)
   - E10, Not starred: changed the page
-- `079.png` small-phone: Settings › Fuels and chargers › E10, Starred (over the page)
+- `059.png` small-phone: Settings › Fuels and chargers › E10, Starred (over the page)
   - E10, Starred: changed the page
-- `080.png` small-phone: Settings › Fuels and chargers › E85, Not starred (over the page)
+- `060.png` small-phone: Settings › Fuels and chargers › E85, Not starred (over the page)
   - E85, Not starred: changed the page
-- `081.png` small-phone: Settings › Fuels and chargers › E85, Starred (over the page)
+- `061.png` small-phone: Settings › Fuels and chargers › E85, Starred (over the page)
   - E85, Starred: changed the page
-- `082.png` small-phone: Settings › Fuels and chargers › Diesel, Not starred (over the page)
+- `062.png` small-phone: Settings › Fuels and chargers › Diesel, Not starred (over the page)
   - Diesel, Not starred: changed the page
-- `083.png` small-phone: Settings › Fuels and chargers › Diesel, Starred (over the page)
+- `063.png` small-phone: Settings › Fuels and chargers › Diesel, Starred (over the page)
   - Diesel, Starred: changed the page
-- `084.png` small-phone: Settings › Fuels and chargers › Premium diesel, Not starred (over the page)
+- `064.png` small-phone: Settings › Fuels and chargers › Premium diesel, Not starred (over the page)
   - Premium diesel, Not starred: changed the page
-- `085.png` small-phone: Settings › Fuels and chargers › Premium diesel, Starred (over the page)
+- `065.png` small-phone: Settings › Fuels and chargers › Premium diesel, Starred (over the page)
   - Premium diesel, Starred: changed the page
-- `086.png` small-phone: Settings › Fuels and chargers › LPG, Not starred (over the page)
+- `066.png` small-phone: Settings › Fuels and chargers › LPG, Not starred (over the page)
   - LPG, Not starred: changed the page
-- `087.png` small-phone: Settings › Fuels and chargers › LPG, Starred (over the page)
+- `067.png` small-phone: Settings › Fuels and chargers › LPG, Starred (over the page)
   - LPG, Starred: changed the page
-- `088.png` small-phone: Settings › Fuels and chargers › Charging, Not starred (over the page)
+- `068.png` small-phone: Settings › Fuels and chargers › Charging, Not starred (over the page)
   - Charging, Not starred: changed the page
-- `089.png` small-phone: Settings › Fuels and chargers › Charging, Starred (over the page)
+- `069.png` small-phone: Settings › Fuels and chargers › Charging, Starred (over the page)
   - Charging, Starred: changed the page
   - CCS2 fast, Not starred: did nothing on screen
-- `090.png` small-phone: Settings › Fuels and chargers › Type 2, Not starred (over the page)
+- `070.png` small-phone: Settings › Fuels and chargers › Type 2, Not starred (over the page)
   - Type 2, Not starred: changed the page
-- `091.png` small-phone: Settings › Fuels and chargers › Type 2, Starred (over the page)
+- `071.png` small-phone: Settings › Fuels and chargers › Type 2, Starred (over the page)
   - Type 2, Starred: changed the page
-- `092.png` small-phone: Settings › Fuels and chargers › CHAdeMO, Not starred (over the page)
+- `072.png` small-phone: Settings › Fuels and chargers › CHAdeMO, Not starred (over the page)
   - CHAdeMO, Not starred: changed the page
-- `093.png` small-phone: Settings › Fuels and chargers › CHAdeMO, Starred (over the page)
+- `073.png` small-phone: Settings › Fuels and chargers › CHAdeMO, Starred (over the page)
   - CHAdeMO, Starred: changed the page
-- `094.png` small-phone: Settings › Fuels and chargers › Star my main car's fuels by itself (switched)
+- `074.png` small-phone: Settings › Fuels and chargers › Star my main car's fuels by itself (switched)
   - Star my main car's fuels by itself: switched on, then back
-- `095.png` small-phone: Settings › Price alerts
+- `075.png` small-phone: Settings › Price alerts
   - Price alerts: opened Price alerts
-- `096.png` small-phone: Settings › Price alerts › Add an alert
+- `076.png` small-phone: Settings › Price alerts › Add an alert
   - Add an alert: opened Add an alert
-- `097.png` small-phone: Settings › Price alerts › Add an alert › Fuel (switched)
+- `077.png` small-phone: Settings › Price alerts › Add an alert › Fuel (switched)
   - Fuel: switched (no change shown), then back
-- `098.png` small-phone: Settings › Price alerts › Add an alert › Charging (switched)
+- `078.png` small-phone: Settings › Price alerts › Add an alert › Charging (switched)
   - Charging: switched on, then back
-- `099.png` small-phone: Settings › Price alerts › Add an alert › U91 (switched)
-  - U91: switched (no change shown), then back
-- `100.png` small-phone: Settings › Price alerts › Add an alert › U95 (switched)
-  - U95: switched on, then back
-- `101.png` small-phone: Settings › Price alerts › Add an alert › U98 (switched)
-  - U98: switched on, then back
-- `102.png` small-phone: Settings › Price alerts › Add an alert › E10 (switched)
-  - E10: switched on, then back
-- `103.png` small-phone: Settings › Price alerts › Add an alert › E85 (switched)
-  - E85: switched on, then back
-- `104.png` small-phone: Settings › Price alerts › Add an alert › Diesel (switched)
-  - Diesel: switched on, then back
+- `079.png` small-phone: Settings › Price alerts › Add an alert › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `080.png` small-phone: Settings › Price alerts › Add an alert › Where, Near Home (over the page)
+  - Where, Near Home: opened a dialog
   - Save: did nothing on screen
-- `105.png` small-phone: Settings › Price alerts › Add an alert › Premium diesel (switched)
-  - Premium diesel: switched on, then back
-- `106.png` small-phone: Settings › Price alerts › Add an alert › LPG (switched)
-  - LPG: switched on, then back
-- `107.png` small-phone: Settings › Price alerts › Add an alert › Near Home (switched)
-  - Near Home: switched (no change shown), then back
-- `108.png` small-phone: Settings › Price alerts › Add an alert › Near Work (switched)
-  - Near Work: switched on, then back
-- `109.png` small-phone: Settings › Price alerts › Add an alert › Anywhere I am (switched)
-  - Anywhere I am: switched on, then back
   - (asked whether to save the changes: left without saving)
-- `110.png` small-phone: Settings › Price alerts › Check every, Every 30 minutes (over the page)
+- `081.png` small-phone: Settings › Price alerts › Check every, Every 30 minutes (over the page)
   - Check every, Every 30 minutes: opened a dialog
-- `111.png` small-phone: Settings › Price alerts › Quiet hours, 10 pm – 6 am (over the page)
+- `082.png` small-phone: Settings › Price alerts › Quiet hours, 10 pm – 6 am (over the page)
   - Quiet hours, 10 pm – 6 am: opened a dialog
-- `112.png` small-phone: Settings › Map and list
+- `083.png` small-phone: Settings › Map and list
   - Map and list: opened Map and list
-- `113.png` small-phone: Settings › Map and list › Opens on, Map (over the page)
+- `084.png` small-phone: Settings › Map and list › Opens on, Map (over the page)
   - Opens on, Map: opened a dialog
-- `114.png` small-phone: Settings › Map and list › Search within, 5 km (over the page)
+- `085.png` small-phone: Settings › Map and list › Search within, 5 km (over the page)
   - Search within, 5 km: opened a dialog
-- `115.png` small-phone: Settings › Map and list › Nearby sorts by, Price (over the page)
+- `086.png` small-phone: Settings › Map and list › Nearby sorts by, Price (over the page)
   - Nearby sorts by, Price: opened a dialog
-- `116.png` small-phone: Settings › Map and list › Map style, Follows the theme (over the page)
+- `087.png` small-phone: Settings › Map and list › Map style, Follows the theme (over the page)
   - Map style, Follows the theme: opened a dialog
-- `117.png` small-phone: Settings › Map and list › Show closed stations (switched)
+- `088.png` small-phone: Settings › Map and list › Show closed stations (switched)
   - Show closed stations: switched on, then back
-- `118.png` small-phone: Settings › Map and list › Show stations out of your fuel (switched)
+- `089.png` small-phone: Settings › Map and list › Show stations out of your fuel (switched)
   - Show stations out of your fuel: switched on, then back
-- `119.png` small-phone: Settings › Map and list › "Worth the drive?" line (switched)
+- `090.png` small-phone: Settings › Map and list › "Worth the drive?" line (switched)
   - "Worth the drive?" line: switched on, then back
-- `120.png` small-phone: Settings › Map and list › Home, Home (over the page)
+- `091.png` small-phone: Settings › Map and list › Home, Home (over the page)
   - Home, Home: opened a dialog
-- `121.png` small-phone: Settings › Map and list › Show in Home Assistant (switched)
+- `092.png` small-phone: Settings › Map and list › Show in Home Assistant (switched)
   - Show in Home Assistant: switched on, then back
-- `122.png` small-phone: Settings › Map and list › Work, Not set (over the page)
-  - Work, Not set: opened a dialog
+  - Work, Not set: did nothing on screen
+- `093.png` small-phone: Settings › Trends and history
+  - Trends and history: opened Trends and history
+- `094.png` small-phone: Settings › Trends and history › Keep price history on this phone, 3 months (over the page)
+  - Keep price history on this phone, 3 months: opened a dialog
+- `095.png` small-phone: Settings › Trends and history › Trends area, Home (over the page)
+  - Trends area, Home: opened a dialog
+- `096.png` small-phone: Settings › Trends and history › Show WA's tomorrow prices (switched)
+  - Show WA's tomorrow prices: switched on, then back
+- `097.png` small-phone: Settings › Fuel data
+  - Fuel data: opened Fuel data
+- `098.png` small-phone: Settings › Fuel data › Queensland. Add a key · Tap for the steps to get your own key
+  - Queensland. Add a key · Tap for the steps to get your own key: opened Queensland
+  - Open the sign-up page: opened another app or Android's own screen
+- `099.png` small-phone: Settings › Fuel data › Queensland. Add a key · Tap for the steps to get your own key › Add your key (over the page)
+  - Add your key: changed the page
+- `100.png` small-phone: Settings › Fuel data › Queensland. Add a key · Tap for the steps to get your own key › Save (over the page)
+  - Save: changed the page
+- `101.png` small-phone: Settings › Fuel data › New South Wales, ACT and Tasmania. Add a key · Also the ACT and Tasmania · 2,500 free calls a month
+  - New South Wales, ACT and Tasmania. Add a key · Also the ACT and Tasmania · 2,500 free calls a month: opened New South Wales, ACT and Tasmania
+- `102.png` small-phone: Settings › Fuel data › New South Wales, ACT and Tasmania. Add a key · Also the ACT and Tasmania · 2,500 free calls a month › Add your key (over the page)
+  - Add your key: changed the page
+- `103.png` small-phone: Settings › Fuel data › New South Wales, ACT and Tasmania. Add a key · Also the ACT and Tasmania · 2,500 free calls a month › Save (over the page)
+  - Save: changed the page
+  - Open the sign-up page: opened another app or Android's own screen
+- `104.png` small-phone: Settings › Fuel data › Western Australia. Live · Tomorrow's prices too · no key needed
+  - Western Australia. Live · Tomorrow's prices too · no key needed: opened Western Australia
+  - Open the sign-up page: opened another app or Android's own screen
+- `105.png` small-phone: Settings › Fuel data › South Australia. Add a key · Tap for the steps to get your own key
+  - South Australia. Add a key · Tap for the steps to get your own key: opened South Australia
+  - Open the sign-up page: opened another app or Android's own screen
+- `106.png` small-phone: Settings › Fuel data › South Australia. Add a key · Tap for the steps to get your own key › Add your key (over the page)
+  - Add your key: changed the page
+- `107.png` small-phone: Settings › Fuel data › South Australia. Add a key · Tap for the steps to get your own key › Save (over the page)
+  - Save: changed the page
+  - Victoria. Add a key · Yesterday's prices: Victoria releases them a day late: did nothing on screen
+- `108.png` small-phone: Settings › Fuel data › Northern Territory. Not offered · The NT doesn't share prices with apps yet
+  - Northern Territory. Not offered · The NT doesn't share prices with apps yet: opened Northern Territory
+  - Open MyFuel NT: opened another app or Android's own screen
+- `109.png` small-phone: Settings › Fuel data › Refresh every, Every 30 minutes (over the page)
+  - Refresh every, Every 30 minutes: opened a dialog
+- `110.png` small-phone: Settings › Fuel data › Only refresh on Wi-Fi (switched)
+  - Only refresh on Wi-Fi: switched on, then back
+- `111.png` small-phone: Settings › Charger maps
+  - Charger maps: opened Charger maps
+- `112.png` small-phone: Settings › Charger maps › OpenStreetMap. No key needed (switched)
+  - OpenStreetMap. No key needed: switched on, then back
+- `113.png` small-phone: Settings › Charger maps › OpenStreetMap (switched)
+  - OpenStreetMap: switched on, then back
+- `114.png` small-phone: Settings › Charger maps › Open Charge Map. Key on this phone · its credit shows on each charger (switched)
+  - Open Charge Map. Key on this phone · its credit shows on each charger: switched on, then back
+- `115.png` small-phone: Settings › Charger maps › Open Charge Map (switched)
+  - Open Charge Map: switched on, then back
+- `116.png` small-phone: Settings › Charger maps › Government charger lists. Queensland, New South Wales and Victoria (switched)
+  - Government charger lists. Queensland, New South Wales and Victoria: switched on, then back
+- `117.png` small-phone: Settings › Charger maps › Government charger lists (switched)
+  - Government charger lists: switched on, then back
+- `118.png` small-phone: Settings › Charger maps › Charging networks
+  - Charging networks: opened Charging networks
+- `119.png` small-phone: Settings › Charger maps › Refresh charger lists, Every week (over the page)
+  - Refresh charger lists, Every week: opened a dialog
+- `120.png` small-phone: Settings › Notifications
+  - Notifications: opened Notifications
+- `121.png` small-phone: Settings › Notifications › Price alerts (switched)
+  - Price alerts: switched on, then back
+- `122.png` small-phone: Settings › Notifications › Big changes at saved stations (10c or more) (switched)
+  - Big changes at saved stations (10c or more): switched on, then back
+- `123.png` small-phone: Settings › Notifications › WA's tomorrow prices (about 2:30 pm, saved WA stations) (switched)
+  - WA's tomorrow prices (about 2:30 pm, saved WA stations): switched on, then back
+- `124.png` small-phone: Settings › Notifications › A price source stopped working (switched)
+  - A price source stopped working: switched on, then back
+- `125.png` small-phone: Settings › Notifications › Fill-up reminders (switched)
+  - Fill-up reminders: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `126.png` small-phone: Settings › Permissions
+  - Permissions: opened Permissions
+  - Location, Allowed: opened another app or Android's own screen
+  - Notifications, Allowed: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `127.png` small-phone: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Cheapest nearby widget: opened another app or Android's own screen
+  - Add the Saved stations widget: did nothing on screen
+- `128.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `129.png` small-phone: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `130.png` small-phone: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `131.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `132.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `133.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `134.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `135.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `136.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `137.png` small-phone: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `138.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `139.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `140.png` small-phone: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `141.png` small-phone: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `142.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `143.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `144.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `145.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `146.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `147.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `148.png` small-phone: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `149.png` small-phone: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `150.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `151.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: did nothing on screen
+- `152.png` small-phone: Settings › Language and region
+  - Language and region: opened Language and region
+- `153.png` small-phone: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `154.png` small-phone: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `155.png` small-phone: Settings › Language and region › Format
+  - Format: opened Format
+- `156.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `157.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `158.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `159.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `160.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `161.png` small-phone: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+- `162.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `163.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `164.png` small-phone: Settings › Format
+  - Format: opened Format
+- `165.png` small-phone: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `166.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `167.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `168.png` small-phone: Settings › Privacy and security › Your Plenty Connect server (switched)
+  - Your Plenty Connect server: switched on, then back
+- `169.png` small-phone: Settings › Privacy and security › Queensland fuel prices (fuelpricesqld.com.au) (switched)
+  - Queensland fuel prices (fuelpricesqld.com.au): switched on, then back
+- `170.png` small-phone: Settings › Privacy and security › NSW, ACT and Tasmania fuel prices (api.nsw.gov.au) (switched)
+  - NSW, ACT and Tasmania fuel prices (api.nsw.gov.au): switched on, then back
+- `171.png` small-phone: Settings › Privacy and security › WA FuelWatch (fuelwatch.wa.gov.au) (switched)
+  - WA FuelWatch (fuelwatch.wa.gov.au): switched on, then back
+- `172.png` small-phone: Settings › Privacy and security › South Australian fuel prices (switched)
+  - South Australian fuel prices: switched on, then back
+- `173.png` small-phone: Settings › Privacy and security › Victoria (Service Victoria) (switched)
+  - Victoria (Service Victoria): switched on, then back
+- `174.png` small-phone: Settings › Privacy and security › Open Charge Map (switched)
+  - Open Charge Map: switched on, then back
+- `175.png` small-phone: Settings › Privacy and security › OpenStreetMap charger search (switched)
+  - OpenStreetMap charger search: switched on, then back
+- `176.png` small-phone: Settings › Privacy and security › Map tiles (OpenFreeMap, when your server has no maps) (switched)
+  - Map tiles (OpenFreeMap, when your server has no maps): switched (no change shown), then back
+- `177.png` small-phone: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `178.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `179.png` small-phone: Settings › Privacy and security › What this app sent. 5 addresses this month
+  - What this app sent. 5 addresses this month: opened What this app sent
+- `180.png` small-phone: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `181.png` small-phone: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+  - Help: did nothing on screen
+- `182.png` small-phone: Settings › About
+  - About: opened About
+  - App version, 0.22.0: did nothing on screen
+  - Core version, 0.33.0: did nothing on screen
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
