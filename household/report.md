@@ -1,0 +1,720 @@
+# Screens check: org.plentysoftware.refuel.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+
+## normal
+
+- `001.png` normal: joining
+- `002.png` normal: first open 1
+- `003.png` normal: first open 2
+- `004.png` normal: first open 3
+- `005.png` normal: main screen
+- `006.png` normal: the Nearby tab
+  - Nearby tab: pictured
+- `007.png` normal: the Saved tab
+  - Saved tab: pictured
+- `008.png` normal: the Trends tab
+  - Trends tab: pictured
+- `009.png` normal: the Fill-ups tab
+  - Fill-ups tab: pictured
+- `010.png` normal: Settings
+- `011.png` normal: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `012.png` normal: Settings › Plenty Connect › Use the server's prices first (switched)
+  - Use the server's prices first: switched on, then back
+- `013.png` normal: Settings › Plenty Connect › Sync now (over the page)
+  - Sync now: changed the page
+- `014.png` normal: Settings › Plenty Connect › Sync in the background, Every 15 minutes (over the page)
+  - Sync in the background, Every 15 minutes: opened a dialog
+  - Encrypted link, On: did nothing on screen
+- `015.png` normal: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `016.png` normal: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `017.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `018.png` normal: Settings › Your data
+  - Your data: opened Your data
+- `019.png` normal: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+- `020.png` normal: Settings › Your data › Choose what to import (over the page)
+  - Choose what to import: opened a dialog
+- `021.png` normal: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: opened another app or Android's own screen
+  - Share: opened another app or Android's own screen
+- `022.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Export fill-ups as CSV: opened another app or Android's own screen
+  - Bring in fill-ups from a CSV: opened another app or Android's own screen
+- `023.png` normal: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `024.png` normal: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+  - Back up now, 3 minutes ago: opened another app or Android's own screen
+- `025.png` normal: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `026.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `027.png` normal: Settings › Your cars
+  - Your cars: opened Your cars
+- `028.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L
+  - Hatchback, Main car. Petrol · U91 · 50 L: opened Hatchback
+- `029.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Runs on, Petrol (over the page)
+  - Runs on, Petrol: opened a dialog
+- `030.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `031.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
+  - Save: closed Hatchback, back to Your cars
+  - (opened Hatchback again to carry on)
+- `032.png` normal: Settings › Your cars › My car. Petrol · U91
+  - My car. Petrol · U91: opened My car
+- `033.png` normal: Settings › Your cars › My car. Petrol · U91 › Runs on, Petrol (over the page)
+  - Runs on, Petrol: opened a dialog
+- `034.png` normal: Settings › Your cars › My car. Petrol · U91 › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `035.png` normal: Settings › Your cars › My car. Petrol · U91 › Save (back to Your cars)
+  - Save: closed My car, back to Your cars
+  - (opened My car again to carry on)
+- `036.png` normal: Settings › Your cars › Add a car
+  - Add a car: opened Add a car
+- `037.png` normal: Settings › Your cars › Add a car › Runs on, Petrol (over the page)
+  - Runs on, Petrol: opened a dialog
+- `038.png` normal: Settings › Your cars › Add a car › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `039.png` normal: Settings › Your cars › Add a car › Save (back to Your cars)
+  - Save: closed Add a car, back to Your cars
+  - (opened Add a car again to carry on)
+- `040.png` normal: Settings › Your cars › Switch cars on Nearby (switched)
+  - Switch cars on Nearby: switched on, then back
+- `041.png` normal: Settings › Fill-ups
+  - Fill-ups: opened Fill-ups
+- `042.png` normal: Settings › Fill-ups › Odometer on each fill-up (switched)
+  - Odometer on each fill-up: switched on, then back
+- `043.png` normal: Settings › Fill-ups › Home electricity price, 30c/kWh (over the page)
+  - Home electricity price, 30c/kWh: opened a dialog
+- `044.png` normal: Settings › Fill-ups › Remind me to log a fill-up (switched)
+  - Remind me to log a fill-up: switched on, then back
+- `045.png` normal: Settings › Discounts
+  - Discounts: opened Discounts
+- `046.png` normal: Settings › Discounts › Add a discount
+  - Add a discount: opened Add a discount
+- `047.png` normal: Settings › Discounts › Add a discount › Once, until used (switched)
+  - Once, until used: switched on, then back
+- `048.png` normal: Settings › Discounts › Add a discount › Save (over the page)
+  - Save: changed the page
+  - (asked whether to save the changes: left without saving)
+- `049.png` normal: Settings › Discounts › Show prices with discounts taken off (switched)
+  - Show prices with discounts taken off: switched on, then back
+  - Fuels and chargers: did nothing on screen
+- `050.png` normal: Settings › Price alerts
+  - Price alerts: opened Price alerts
+- `051.png` normal: Settings › Price alerts › Add an alert
+  - Add an alert: opened Add an alert
+- `052.png` normal: Settings › Price alerts › Add an alert › Fuel (switched)
+  - Fuel: switched (no change shown), then back
+- `053.png` normal: Settings › Price alerts › Add an alert › Charging (switched)
+  - Charging: switched on, then back
+- `054.png` normal: Settings › Price alerts › Add an alert › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `055.png` normal: Settings › Price alerts › Add an alert › Where, Near Home (over the page)
+  - Where, Near Home: opened a dialog
+  - Save: did nothing on screen
+  - (asked whether to save the changes: left without saving)
+- `056.png` normal: Settings › Price alerts › Check every, Every 30 minutes (over the page)
+  - Check every, Every 30 minutes: opened a dialog
+- `057.png` normal: Settings › Price alerts › Quiet hours, 10 pm – 6 am (over the page)
+  - Quiet hours, 10 pm – 6 am: opened a dialog
+- `058.png` normal: Settings › Map and list
+  - Map and list: opened Map and list
+- `059.png` normal: Settings › Map and list › Opens on, Map (over the page)
+  - Opens on, Map: opened a dialog
+- `060.png` normal: Settings › Map and list › Search within, 5 km (over the page)
+  - Search within, 5 km: opened a dialog
+- `061.png` normal: Settings › Map and list › Nearby sorts by, Price (over the page)
+  - Nearby sorts by, Price: opened a dialog
+- `062.png` normal: Settings › Map and list › Map style, Follows the theme (over the page)
+  - Map style, Follows the theme: opened a dialog
+- `063.png` normal: Settings › Map and list › Show closed stations (switched)
+  - Show closed stations: switched on, then back
+- `064.png` normal: Settings › Map and list › Show stations out of your fuel (switched)
+  - Show stations out of your fuel: switched (no change shown), then back
+- `065.png` normal: Settings › Map and list › "Worth the drive?" line (switched)
+  - "Worth the drive?" line: switched on, then back
+- `066.png` normal: Settings › Map and list › Home, Home (over the page)
+  - Home, Home: opened a dialog
+- `067.png` normal: Settings › Map and list › Show in Home Assistant (switched)
+  - Show in Home Assistant: switched on, then back
+- `068.png` normal: Settings › Map and list › Work, Not set (over the page)
+  - Work, Not set: opened a dialog
+- `069.png` normal: Settings › Trends and history
+  - Trends and history: opened Trends and history
+- `070.png` normal: Settings › Trends and history › Keep price history on this phone, 3 months (over the page)
+  - Keep price history on this phone, 3 months: opened a dialog
+- `071.png` normal: Settings › Trends and history › Trends area, Home (over the page)
+  - Trends area, Home: opened a dialog
+- `072.png` normal: Settings › Trends and history › Show WA's tomorrow prices (switched)
+  - Show WA's tomorrow prices: switched on, then back
+  - Fuel data: did nothing on screen
+- `073.png` normal: Settings › Charger maps
+  - Charger maps: opened Charger maps
+- `074.png` normal: Settings › Charger maps › OpenStreetMap. No key needed (switched)
+  - OpenStreetMap. No key needed: switched on, then back
+- `075.png` normal: Settings › Charger maps › OpenStreetMap (switched)
+  - OpenStreetMap: switched on, then back
+- `076.png` normal: Settings › Charger maps › Open Charge Map. Key on this phone · its credit shows on each charger (switched)
+  - Open Charge Map. Key on this phone · its credit shows on each charger: switched on, then back
+- `077.png` normal: Settings › Charger maps › Open Charge Map (switched)
+  - Open Charge Map: switched on, then back
+- `078.png` normal: Settings › Charger maps › Government charger lists. Queensland, New South Wales and Victoria (switched)
+  - Government charger lists. Queensland, New South Wales and Victoria: switched on, then back
+- `079.png` normal: Settings › Charger maps › Government charger lists (switched)
+  - Government charger lists: switched on, then back
+- `080.png` normal: Settings › Charger maps › Charging networks
+  - Charging networks: opened Charging networks
+- `081.png` normal: Settings › Charger maps › Refresh charger lists, Every week (over the page)
+  - Refresh charger lists, Every week: opened a dialog
+- `082.png` normal: Settings › Notifications
+  - Notifications: opened Notifications
+- `083.png` normal: Settings › Notifications › Price alerts (switched)
+  - Price alerts: switched on, then back
+- `084.png` normal: Settings › Notifications › Big changes at saved stations (10c or more) (switched)
+  - Big changes at saved stations (10c or more): switched on, then back
+- `085.png` normal: Settings › Notifications › WA's tomorrow prices (about 2:30 pm, saved WA stations) (switched)
+  - WA's tomorrow prices (about 2:30 pm, saved WA stations): switched on, then back
+- `086.png` normal: Settings › Notifications › A price source stopped working (switched)
+  - A price source stopped working: switched on, then back
+- `087.png` normal: Settings › Notifications › Fill-up reminders (switched)
+  - Fill-up reminders: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `088.png` normal: Settings › Permissions
+  - Permissions: opened Permissions
+  - Location, Allowed: opened another app or Android's own screen
+  - Notifications, Allowed: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `089.png` normal: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Cheapest nearby widget: opened another app or Android's own screen
+  - Add the Saved stations widget: opened another app or Android's own screen
+- `090.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `091.png` normal: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `092.png` normal: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `093.png` normal: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `094.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `095.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `096.png` normal: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `097.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `098.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `099.png` normal: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `100.png` normal: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `101.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `102.png` normal: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `103.png` normal: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `104.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `105.png` normal: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `106.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `107.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `108.png` normal: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `109.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `110.png` normal: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `111.png` normal: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `112.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `113.png` normal: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: did nothing on screen
+- `114.png` normal: Settings › Language and region
+  - Language and region: opened Language and region
+- `115.png` normal: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `116.png` normal: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `117.png` normal: Settings › Language and region › Format
+  - Format: opened Format
+- `118.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `119.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `120.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `121.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `122.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `123.png` normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+- `124.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `125.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `126.png` normal: Settings › Format
+  - Format: opened Format
+- `127.png` normal: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `128.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `129.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `130.png` normal: Settings › Privacy and security › Your Plenty Connect server (switched)
+  - Your Plenty Connect server: switched on, then back
+- `131.png` normal: Settings › Privacy and security › Queensland fuel prices (fuelpricesqld.com.au) (switched)
+  - Queensland fuel prices (fuelpricesqld.com.au): switched on, then back
+- `132.png` normal: Settings › Privacy and security › NSW, ACT and Tasmania fuel prices (api.nsw.gov.au) (switched)
+  - NSW, ACT and Tasmania fuel prices (api.nsw.gov.au): switched on, then back
+- `133.png` normal: Settings › Privacy and security › WA FuelWatch (fuelwatch.wa.gov.au) (switched)
+  - WA FuelWatch (fuelwatch.wa.gov.au): switched on, then back
+- `134.png` normal: Settings › Privacy and security › South Australian fuel prices (switched)
+  - South Australian fuel prices: switched on, then back
+- `135.png` normal: Settings › Privacy and security › Victoria (Service Victoria) (switched)
+  - Victoria (Service Victoria): switched on, then back
+- `136.png` normal: Settings › Privacy and security › Open Charge Map (switched)
+  - Open Charge Map: switched on, then back
+- `137.png` normal: Settings › Privacy and security › OpenStreetMap charger search (switched)
+  - OpenStreetMap charger search: switched on, then back
+- `138.png` normal: Settings › Privacy and security › Map tiles (OpenFreeMap, when your server has no maps) (switched)
+  - Map tiles (OpenFreeMap, when your server has no maps): switched on, then back
+- `139.png` normal: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `140.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `141.png` normal: Settings › Privacy and security › What this app sent. 5 addresses this month
+  - What this app sent. 5 addresses this month: opened What this app sent
+- `142.png` normal: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched (no change shown), then back
+- `143.png` normal: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `144.png` normal: Settings › Help
+  - Help: opened Help
+  - Why are there no prices near me?: did nothing on screen
+  - Does Refuel send my location anywhere?: did nothing on screen
+  - How do I set Home without location?: did nothing on screen
+  - What do the chargers' colours and plugs mean?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `145.png` normal: Settings › About
+  - About: opened About
+  - App version, 0.22.0: did nothing on screen
+  - Core version, 0.33.0: did nothing on screen
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
+
+# After a reinstall, joined again
+# Screens check: org.plentysoftware.refuel.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+
+## normal
+
+- `001.png` normal: joining
+- `002.png` normal: first open 1
+- `003.png` normal: first open 2
+- `004.png` normal: first open 3
+- `005.png` normal: main screen
+- `006.png` normal: the Nearby tab
+  - Nearby tab: pictured
+- `007.png` normal: the Saved tab
+  - Saved tab: pictured
+- `008.png` normal: the Trends tab
+  - Trends tab: pictured
+- `009.png` normal: the Fill-ups tab
+  - Fill-ups tab: pictured
+- `010.png` normal: Settings
+- `011.png` normal: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `012.png` normal: Settings › Plenty Connect › Use the server's prices first (switched)
+  - Use the server's prices first: switched on, then back
+- `013.png` normal: Settings › Plenty Connect › Sync now (over the page)
+  - Sync now: changed the page
+- `014.png` normal: Settings › Plenty Connect › Sync in the background, Every 15 minutes (over the page)
+  - Sync in the background, Every 15 minutes: opened a dialog
+  - Encrypted link, On: did nothing on screen
+- `015.png` normal: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `016.png` normal: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `017.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `018.png` normal: Settings › Your data
+  - Your data: opened Your data
+- `019.png` normal: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+- `020.png` normal: Settings › Your data › Choose what to import (over the page)
+  - Choose what to import: opened a dialog
+- `021.png` normal: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: opened another app or Android's own screen
+  - Share: opened another app or Android's own screen
+- `022.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Export fill-ups as CSV: opened another app or Android's own screen
+  - Bring in fill-ups from a CSV: opened another app or Android's own screen
+- `023.png` normal: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `024.png` normal: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+  - Back up now, 3 minutes ago: opened another app or Android's own screen
+- `025.png` normal: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `026.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `027.png` normal: Settings › Your cars
+  - Your cars: opened Your cars
+- `028.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L
+  - Hatchback, Main car. Petrol · U91 · 50 L: opened Hatchback
+- `029.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Runs on, Petrol (over the page)
+  - Runs on, Petrol: opened a dialog
+- `030.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `031.png` normal: Settings › Your cars › Hatchback, Main car. Petrol · U91 · 50 L › Save (back to Your cars)
+  - Save: closed Hatchback, back to Your cars
+  - (opened Hatchback again to carry on)
+- `032.png` normal: Settings › Your cars › My car. Petrol · U91
+  - My car. Petrol · U91: opened My car
+- `033.png` normal: Settings › Your cars › My car. Petrol · U91 › Runs on, Petrol (over the page)
+  - Runs on, Petrol: opened a dialog
+- `034.png` normal: Settings › Your cars › My car. Petrol · U91 › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `035.png` normal: Settings › Your cars › My car. Petrol · U91 › Save (back to Your cars)
+  - Save: closed My car, back to Your cars
+  - (opened My car again to carry on)
+- `036.png` normal: Settings › Your cars › Add a car
+  - Add a car: opened Add a car
+- `037.png` normal: Settings › Your cars › Add a car › Runs on, Petrol (over the page)
+  - Runs on, Petrol: opened a dialog
+- `038.png` normal: Settings › Your cars › Add a car › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `039.png` normal: Settings › Your cars › Add a car › Save (back to Your cars)
+  - Save: closed Add a car, back to Your cars
+  - (opened Add a car again to carry on)
+- `040.png` normal: Settings › Your cars › Switch cars on Nearby (switched)
+  - Switch cars on Nearby: switched on, then back
+- `041.png` normal: Settings › Fill-ups
+  - Fill-ups: opened Fill-ups
+- `042.png` normal: Settings › Fill-ups › Odometer on each fill-up (switched)
+  - Odometer on each fill-up: switched on, then back
+- `043.png` normal: Settings › Fill-ups › Home electricity price, 30c/kWh (over the page)
+  - Home electricity price, 30c/kWh: opened a dialog
+- `044.png` normal: Settings › Fill-ups › Remind me to log a fill-up (switched)
+  - Remind me to log a fill-up: switched on, then back
+- `045.png` normal: Settings › Discounts
+  - Discounts: opened Discounts
+- `046.png` normal: Settings › Discounts › Add a discount
+  - Add a discount: opened Add a discount
+- `047.png` normal: Settings › Discounts › Add a discount › Once, until used (switched)
+  - Once, until used: switched on, then back
+- `048.png` normal: Settings › Discounts › Add a discount › Save (over the page)
+  - Save: changed the page
+  - (asked whether to save the changes: left without saving)
+- `049.png` normal: Settings › Discounts › Show prices with discounts taken off (switched)
+  - Show prices with discounts taken off: switched on, then back
+- `050.png` normal: Settings › Fuels and chargers
+  - Fuels and chargers: opened Fuels and chargers
+- `051.png` normal: Settings › Fuels and chargers › U91, Not starred (over the page)
+  - U91, Not starred: changed the page
+- `052.png` normal: Settings › Fuels and chargers › U91, Starred (over the page)
+  - U91, Starred: changed the page
+- `053.png` normal: Settings › Fuels and chargers › U95, Not starred (over the page)
+  - U95, Not starred: changed the page
+- `054.png` normal: Settings › Fuels and chargers › U95, Starred (over the page)
+  - U95, Starred: changed the page
+- `055.png` normal: Settings › Fuels and chargers › U98, Not starred (over the page)
+  - U98, Not starred: changed the page
+- `056.png` normal: Settings › Fuels and chargers › U98, Starred (over the page)
+  - U98, Starred: changed the page
+- `057.png` normal: Settings › Fuels and chargers › E10, Not starred (over the page)
+  - E10, Not starred: changed the page
+- `058.png` normal: Settings › Fuels and chargers › E10, Starred (over the page)
+  - E10, Starred: changed the page
+- `059.png` normal: Settings › Fuels and chargers › E85, Not starred (over the page)
+  - E85, Not starred: changed the page
+- `060.png` normal: Settings › Fuels and chargers › E85, Starred (over the page)
+  - E85, Starred: changed the page
+- `061.png` normal: Settings › Fuels and chargers › Diesel, Not starred (over the page)
+  - Diesel, Not starred: changed the page
+- `062.png` normal: Settings › Fuels and chargers › Diesel, Starred (over the page)
+  - Diesel, Starred: changed the page
+- `063.png` normal: Settings › Fuels and chargers › Premium diesel, Not starred (over the page)
+  - Premium diesel, Not starred: changed the page
+- `064.png` normal: Settings › Fuels and chargers › Premium diesel, Starred (over the page)
+  - Premium diesel, Starred: changed the page
+- `065.png` normal: Settings › Fuels and chargers › LPG, Not starred (over the page)
+  - LPG, Not starred: changed the page
+- `066.png` normal: Settings › Fuels and chargers › LPG, Starred (over the page)
+  - LPG, Starred: changed the page
+- `067.png` normal: Settings › Fuels and chargers › Charging, Not starred (over the page)
+  - Charging, Not starred: changed the page
+- `068.png` normal: Settings › Fuels and chargers › Charging, Starred (over the page)
+  - Charging, Starred: changed the page
+  - CCS2 fast, Not starred: did nothing on screen
+- `069.png` normal: Settings › Fuels and chargers › Type 2, Not starred (over the page)
+  - Type 2, Not starred: changed the page
+- `070.png` normal: Settings › Fuels and chargers › Type 2, Starred (over the page)
+  - Type 2, Starred: changed the page
+- `071.png` normal: Settings › Fuels and chargers › CHAdeMO, Not starred (over the page)
+  - CHAdeMO, Not starred: changed the page
+- `072.png` normal: Settings › Fuels and chargers › CHAdeMO, Starred (over the page)
+  - CHAdeMO, Starred: changed the page
+- `073.png` normal: Settings › Fuels and chargers › Star my main car's fuels by itself (switched)
+  - Star my main car's fuels by itself: switched on, then back
+- `074.png` normal: Settings › Price alerts
+  - Price alerts: opened Price alerts
+- `075.png` normal: Settings › Price alerts › Add an alert
+  - Add an alert: opened Add an alert
+- `076.png` normal: Settings › Price alerts › Add an alert › Fuel (switched)
+  - Fuel: switched (no change shown), then back
+- `077.png` normal: Settings › Price alerts › Add an alert › Charging (switched)
+  - Charging: switched on, then back
+- `078.png` normal: Settings › Price alerts › Add an alert › Fuel, U91 (over the page)
+  - Fuel, U91: opened a dialog
+- `079.png` normal: Settings › Price alerts › Add an alert › Where, Near Home (over the page)
+  - Where, Near Home: opened a dialog
+  - Save: did nothing on screen
+  - (asked whether to save the changes: left without saving)
+- `080.png` normal: Settings › Price alerts › Check every, Every 30 minutes (over the page)
+  - Check every, Every 30 minutes: opened a dialog
+- `081.png` normal: Settings › Price alerts › Quiet hours, 10 pm – 6 am (over the page)
+  - Quiet hours, 10 pm – 6 am: opened a dialog
+- `082.png` normal: Settings › Map and list
+  - Map and list: opened Map and list
+- `083.png` normal: Settings › Map and list › Opens on, Map (over the page)
+  - Opens on, Map: opened a dialog
+- `084.png` normal: Settings › Map and list › Search within, 5 km (over the page)
+  - Search within, 5 km: opened a dialog
+- `085.png` normal: Settings › Map and list › Nearby sorts by, Price (over the page)
+  - Nearby sorts by, Price: opened a dialog
+- `086.png` normal: Settings › Map and list › Map style, Follows the theme (over the page)
+  - Map style, Follows the theme: opened a dialog
+- `087.png` normal: Settings › Map and list › Show closed stations (switched)
+  - Show closed stations: switched on, then back
+- `088.png` normal: Settings › Map and list › Show stations out of your fuel (switched)
+  - Show stations out of your fuel: switched (no change shown), then back
+- `089.png` normal: Settings › Map and list › "Worth the drive?" line (switched)
+  - "Worth the drive?" line: switched on, then back
+- `090.png` normal: Settings › Map and list › Home, Home (over the page)
+  - Home, Home: opened a dialog
+- `091.png` normal: Settings › Map and list › Show in Home Assistant (switched)
+  - Show in Home Assistant: switched on, then back
+- `092.png` normal: Settings › Map and list › Work, Not set (over the page)
+  - Work, Not set: opened a dialog
+- `093.png` normal: Settings › Trends and history
+  - Trends and history: opened Trends and history
+- `094.png` normal: Settings › Trends and history › Keep price history on this phone, 3 months (over the page)
+  - Keep price history on this phone, 3 months: opened a dialog
+- `095.png` normal: Settings › Trends and history › Trends area, Home (over the page)
+  - Trends area, Home: opened a dialog
+- `096.png` normal: Settings › Trends and history › Show WA's tomorrow prices (switched)
+  - Show WA's tomorrow prices: switched on, then back
+  - Fuel data: did nothing on screen
+- `097.png` normal: Settings › Charger maps
+  - Charger maps: opened Charger maps
+- `098.png` normal: Settings › Charger maps › OpenStreetMap. No key needed (switched)
+  - OpenStreetMap. No key needed: switched on, then back
+- `099.png` normal: Settings › Charger maps › OpenStreetMap (switched)
+  - OpenStreetMap: switched on, then back
+- `100.png` normal: Settings › Charger maps › Open Charge Map. Key on this phone · its credit shows on each charger (switched)
+  - Open Charge Map. Key on this phone · its credit shows on each charger: switched on, then back
+- `101.png` normal: Settings › Charger maps › Open Charge Map (switched)
+  - Open Charge Map: switched on, then back
+- `102.png` normal: Settings › Charger maps › Government charger lists. Queensland, New South Wales and Victoria (switched)
+  - Government charger lists. Queensland, New South Wales and Victoria: switched on, then back
+- `103.png` normal: Settings › Charger maps › Government charger lists (switched)
+  - Government charger lists: switched on, then back
+- `104.png` normal: Settings › Charger maps › Charging networks
+  - Charging networks: opened Charging networks
+- `105.png` normal: Settings › Charger maps › Refresh charger lists, Every week (over the page)
+  - Refresh charger lists, Every week: opened a dialog
+- `106.png` normal: Settings › Notifications
+  - Notifications: opened Notifications
+- `107.png` normal: Settings › Notifications › Price alerts (switched)
+  - Price alerts: switched on, then back
+- `108.png` normal: Settings › Notifications › Big changes at saved stations (10c or more) (switched)
+  - Big changes at saved stations (10c or more): switched on, then back
+- `109.png` normal: Settings › Notifications › WA's tomorrow prices (about 2:30 pm, saved WA stations) (switched)
+  - WA's tomorrow prices (about 2:30 pm, saved WA stations): switched on, then back
+- `110.png` normal: Settings › Notifications › A price source stopped working (switched)
+  - A price source stopped working: switched on, then back
+- `111.png` normal: Settings › Notifications › Fill-up reminders (switched)
+  - Fill-up reminders: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `112.png` normal: Settings › Permissions
+  - Permissions: opened Permissions
+  - Location, Allowed: opened another app or Android's own screen
+  - Notifications, Allowed: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `113.png` normal: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Cheapest nearby widget: opened another app or Android's own screen
+  - Add the Saved stations widget: opened another app or Android's own screen
+- `114.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `115.png` normal: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `116.png` normal: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `117.png` normal: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `118.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+  - Style, Plenty: did nothing on screen
+- `119.png` normal: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `120.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `121.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `122.png` normal: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `123.png` normal: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `124.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `125.png` normal: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `126.png` normal: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `127.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `128.png` normal: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `129.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `130.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `131.png` normal: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `132.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `133.png` normal: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `134.png` normal: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `135.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `136.png` normal: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: did nothing on screen
+- `137.png` normal: Settings › Language and region
+  - Language and region: opened Language and region
+- `138.png` normal: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `139.png` normal: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `140.png` normal: Settings › Language and region › Format
+  - Format: opened Format
+- `141.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `142.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `143.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `144.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `145.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `146.png` normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+- `147.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `148.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `149.png` normal: Settings › Format
+  - Format: opened Format
+- `150.png` normal: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `151.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `152.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `153.png` normal: Settings › Privacy and security › Your Plenty Connect server (switched)
+  - Your Plenty Connect server: switched on, then back
+- `154.png` normal: Settings › Privacy and security › Queensland fuel prices (fuelpricesqld.com.au) (switched)
+  - Queensland fuel prices (fuelpricesqld.com.au): switched on, then back
+- `155.png` normal: Settings › Privacy and security › NSW, ACT and Tasmania fuel prices (api.nsw.gov.au) (switched)
+  - NSW, ACT and Tasmania fuel prices (api.nsw.gov.au): switched on, then back
+- `156.png` normal: Settings › Privacy and security › WA FuelWatch (fuelwatch.wa.gov.au) (switched)
+  - WA FuelWatch (fuelwatch.wa.gov.au): switched on, then back
+- `157.png` normal: Settings › Privacy and security › South Australian fuel prices (switched)
+  - South Australian fuel prices: switched on, then back
+- `158.png` normal: Settings › Privacy and security › Victoria (Service Victoria) (switched)
+  - Victoria (Service Victoria): switched on, then back
+- `159.png` normal: Settings › Privacy and security › Open Charge Map (switched)
+  - Open Charge Map: switched on, then back
+- `160.png` normal: Settings › Privacy and security › OpenStreetMap charger search (switched)
+  - OpenStreetMap charger search: switched on, then back
+- `161.png` normal: Settings › Privacy and security › Map tiles (OpenFreeMap, when your server has no maps) (switched)
+  - Map tiles (OpenFreeMap, when your server has no maps): switched (no change shown), then back
+- `162.png` normal: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `163.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `164.png` normal: Settings › Privacy and security › What this app sent. 5 addresses this month
+  - What this app sent. 5 addresses this month: opened What this app sent
+- `165.png` normal: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched (no change shown), then back
+- `166.png` normal: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `167.png` normal: Settings › Help
+  - Help: opened Help
+  - Why are there no prices near me?: did nothing on screen
+  - Does Refuel send my location anywhere?: did nothing on screen
+  - How do I set Home without location?: did nothing on screen
+  - What do the chargers' colours and plugs mean?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `168.png` normal: Settings › About
+  - About: opened About
+  - App version, 0.22.0: did nothing on screen
+  - Core version, 0.33.0: did nothing on screen
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: did nothing on screen
+
+## Server log
+```
+listening http://127.0.0.1:18990
+```
