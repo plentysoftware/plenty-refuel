@@ -1,5 +1,13 @@
 # Plenty Refuel: status
 
+## 0.22.0 released (19 Dec 2026)
+
+- **Released:** https://github.com/plentysoftware/plenty-refuel/releases/tag/v0.22.0 (pre-release, beta), from `main` 50e31b6, Release run 50434443390.
+- **Signing:** all three APKs (arm64, armv7, x86_64) checked with `apksigner verify --print-certs`: SHA-256 `1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b`, the family key.
+- **F-Droid:** Refuel's own repo: fdroid-repo.yml 50435625428 green; https://refuel.plentysoftware.org/repo/index-v1.json lists 0.22.0.
+- **Website:** plentysoftware.org/refuel/ still says "Beta · 0.1.0" and "0.1.0 is a beta…": its version is written by hand in the website repo (`public/refuel/index.html`, `tools/make_pages.py`), so it needs a website edit.
+- **Old releases:** none deleted: 0.1.0 kept as the one fallback. Tags kept.
+
 ## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released
 - **On Plenty Core 0.33.0 (19 Dec):** submodule at v0.33.0 (b75dbcd). Join Plenty Connect is Core's one flow (Use Plenty Connect, or Scan and Paste; a plentyconnect://join link opened from outside opens it with the link in its box); Help and Send feedback are Core's pages (Help's More help on the web is plentysoftware.org); the privacy round (offline, proxy or Tor, What this app sent, Is this app genuine?) on at the start, when its switches change and before each background job; ChoiceDialog acts on one tap; the country's map kept on the phone (Settings › Map and list › On this phone, Core's download that carries on, Wi-Fi only); a station or charger beside the list on a tablet or sideways (ListDetail). Household check added (joined, then uninstalled, installed again and joined with a new code; the first walk's problems kept so the second always runs). One debug key in the repo. **All green at 50e31b6:** Build 50375852441, Screens 50375852380, Household 50375852615. Released by the main session (the push to main is the main session's).
 - **Paused (18 Dec, heat):** b4475ee: Build 50245239346 green; Screens 50245239509 was running (dark, large text, tablet green so far). Next: watch it to the end, fix what it finds.
