@@ -5,7 +5,7 @@
 //! ```
 //! use refuel::find::place;
 //! use refuel::prices::Station;
-//! let s = Station { id: "qld:1".into(), state: "QLD".into(), name: "Puma Aitkenvale".into(),
+//! let s = Station { id: "qld:1".into(), state: "QLD".into(), name: "Puma Ross River Road".into(),
 //!     address: "1 Main St, Aitkenvale QLD 4814".into(), lat: -19.25, lon: 146.79, ..Station::default() };
 //! assert_eq!(place("aitkenvale", &[], &[s]).unwrap().name, "Aitkenvale");
 //! ```
@@ -225,21 +225,21 @@ mod tests {
             st(
                 "b",
                 "Shell Kirwan",
-                "2 High Rd, Kirwan QLD 4814",
+                "2 High Rd, Kirwan QLD 4815",
                 -19.26,
                 146.81,
             ),
             st(
                 "c",
                 "BP Kirwan",
-                "9 Low Rd, Kirwan QLD 4814",
+                "9 Low Rd, Kirwan QLD 4815",
                 -19.28,
                 146.83,
             ),
             st(
                 "d",
                 "Ampol Kirwan",
-                "3 Mid Rd, Kirwan QLD 4814",
+                "3 Mid Rd, Kirwan QLD 4815",
                 -19.27,
                 146.82,
             ),
@@ -247,7 +247,7 @@ mod tests {
         assert_eq!(place("home", &saved, &list).unwrap().lat, -27.5);
         let s = place("shell kirwan", &saved, &list).unwrap();
         assert_eq!(s.station.as_deref(), Some("b"));
-        let k = place("4814", &saved, &list).unwrap();
+        let k = place("4815", &saved, &list).unwrap();
         assert_eq!((k.lat, k.station), (-19.27, None));
         assert!(place("Aitkenvale", &saved, &list).is_some());
         assert!(place("x", &saved, &list).is_none(), "too short");

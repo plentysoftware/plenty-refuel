@@ -488,7 +488,7 @@ mod tests {
     }
 
     const NOW: i64 = 1_765_850_000_000;
-    const HERE: (f64, f64) = (-19.26, 146.84);
+    const HERE: (f64, f64) = (-19.21, 146.84);
 
     fn ask<'a>(discounts: &'a [Discount], car: Option<&'a Car>) -> Ask<'a> {
         Ask {
@@ -536,7 +536,7 @@ mod tests {
     fn nearby_list_with_discounts_out_of_stock_and_tags() {
         let stations = vec![
             st("qld:1", "United", "United Condon", -19.22, 146.81, "QLD"),
-            st("qld:2", "Puma", "Puma Aitkenvale", -19.255, 146.835, "QLD"),
+            st("qld:2", "Puma", "Puma Aitkenvale", -19.205, 146.835, "QLD"),
             st(
                 "qld:3",
                 "7-Eleven",
@@ -545,7 +545,7 @@ mod tests {
                 146.83,
                 "QLD",
             ),
-            st("qld:4", "BP", "BP Aitkenvale", -19.24, 146.82, "QLD"),
+            st("qld:4", "BP", "BP Aitkenvale", -19.19, 146.82, "QLD"),
             st("qld:5", "Far", "Far Away", -18.0, 146.0, "QLD"),
         ];
         let prices = vec![
@@ -659,7 +659,7 @@ mod tests {
     fn search_brands_sorts_and_offered() {
         let stations = vec![
             st("q:1", "United", "United Condon", -19.22, 146.81, "QLD"),
-            st("q:2", "Puma", "Puma Aitkenvale", -19.255, 146.835, "QLD"),
+            st("q:2", "Puma", "Puma Aitkenvale", -19.205, 146.835, "QLD"),
         ];
         let prices = vec![
             pr("q:1", 1929, NOW - HOUR, Day::Today, false),
