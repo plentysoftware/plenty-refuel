@@ -8,7 +8,7 @@
 //! use refuel::geo::{km, Square};
 //! let townsville = Square::containing(-19.2590, 146.8169);
 //! assert_eq!(townsville.bbox(), (-19.5, 146.5, -19.0, 147.0));
-//! assert!((km(-19.2590, 146.8169, -19.2700, 146.8200) - 11.2).abs() < 0.2);
+//! assert!((km(-19.2590, 146.8169, -19.2700, 146.8200) - 1.3).abs() < 0.2);
 //! ```
 
 /// Earth's mean radius in km.
