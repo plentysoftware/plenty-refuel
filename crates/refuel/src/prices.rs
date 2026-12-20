@@ -536,14 +536,7 @@ mod tests {
     fn nearby_list_with_discounts_out_of_stock_and_tags() {
         let stations = vec![
             st("qld:1", "United", "United Condon", -19.22, 146.81, "QLD"),
-            st(
-                "qld:2",
-                "Puma",
-                "Puma Aitkenvale",
-                -19.255,
-                146.835,
-                "QLD",
-            ),
+            st("qld:2", "Puma", "Puma Aitkenvale", -19.255, 146.835, "QLD"),
             st(
                 "qld:3",
                 "7-Eleven",
