@@ -1,5 +1,20 @@
 # Plenty Refuel: status
 
+## Engine 0.22.1 (23 Dec 2026): an engine-only release for Plenty Connect's server, branch `engine-0342`
+Plenty Connect's server builds Refuel's engine (`crates/refuel`) by git tag. Engine 0.22.1 is that engine with nothing
+the app does or shows changed; the app stays 0.22.0 on its own Plenty Core 0.33.0 submodule until its next round
+(Refuel is outside the current focus: Plenty Core, Plenty Connect and Plenty Talk first).
+- **Plenty Core 0.34.2:** the engine takes Plenty Core's call budget (`plenty_sync::budget`, the same code since
+  0.31.2) from the Plenty Core release itself by git, not from the app's submodule, so the server shares the one Plenty
+  Core it is built on (p256 0.14, crypto-bigint 0.7: past RUSTSEC-2026-0387).
+- **quick-xml 0.41** (past RUSTSEC-2026-0194 and -0195) for WA's FuelWatch feed. From 0.38 a reference such as `&amp;`
+  is its own event, so the reader no longer trims each piece of text (that would lose the spaces around it); each field
+  is trimmed once it's whole. Test `references_keep_their_spaces` (`&amp;`, `&#38;`, `&#x26;`, `&lt;`, an unknown one
+  left as written).
+- **Version:** the engine crate's own `0.22.1` (the workspace, and so the app, stays 0.22.0).
+- **Release:** the tag `engine-v0.22.1` only: no GitHub release, no APKs and no F-Droid change (a `v*` tag would start
+  the app's release). Decided for Declan: an engine-only tag rather than an app release, so Refuel's users see nothing.
+
 ## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released
 - **Paused (18 Dec, heat):** b4475ee: Build 50245239346 green; Screens 50245239509 was running (dark, large text, tablet green so far). Next: watch it to the end, fix what it finds.
 Refuel is Australia-only with its own F-Droid repo and its own release workflow: **not released by this round's
