@@ -1,5 +1,11 @@
 # Plenty Refuel: status
 
+## Engine 0.22.2 (24 Dec 2026): Plenty Core by its `v0.34.2` tag, branch `engine-0342`
+The engine's `plenty-sync` moves from Plenty Core f60bac8 to the `v0.34.2` tag (862de45), the same Plenty Core Plenty
+Connect's server is built on, so the server has one copy of it again (f60bac8..862de45 changes no Rust crate). Nothing
+else changes; the app stays 0.22.0. The engine crate's own version is 0.22.2, for the tag `engine-v0.22.2` (a tag only, as
+0.22.1: no GitHub release, no APKs, no F-Droid change).
+
 ## Engine 0.22.1 (23 Dec 2026): an engine-only release for Plenty Connect's server, branch `engine-0342`
 Plenty Connect's server builds Refuel's engine (`crates/refuel`) by git tag. Engine 0.22.1 is that engine with nothing
 the app does or shows changed; the app stays 0.22.0 on its own Plenty Core 0.33.0 submodule until its next round

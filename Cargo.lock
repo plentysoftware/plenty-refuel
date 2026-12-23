@@ -988,7 +988,7 @@ dependencies = [
 [[package]]
 name = "plenty-crypto"
 version = "0.34.2"
-source = "git+https://github.com/plentysoftware/plenty-core?rev=f60bac8558960eadf682c5198c0e854fa252eebf#f60bac8558960eadf682c5198c0e854fa252eebf"
+source = "git+https://github.com/plentysoftware/plenty-core?tag=v0.34.2#862de458be4bfeb88a70c4cd3abba91766cb205d"
 dependencies = [
  "aes-gcm",
  "base64",
@@ -1016,7 +1016,7 @@ dependencies = [
 [[package]]
 name = "plenty-model"
 version = "0.34.2"
-source = "git+https://github.com/plentysoftware/plenty-core?rev=f60bac8558960eadf682c5198c0e854fa252eebf#f60bac8558960eadf682c5198c0e854fa252eebf"
+source = "git+https://github.com/plentysoftware/plenty-core?tag=v0.34.2#862de458be4bfeb88a70c4cd3abba91766cb205d"
 dependencies = [
  "serde",
  "serde_json",
@@ -1039,7 +1039,7 @@ dependencies = [
 [[package]]
 name = "plenty-protocol"
 version = "0.34.2"
-source = "git+https://github.com/plentysoftware/plenty-core?rev=f60bac8558960eadf682c5198c0e854fa252eebf#f60bac8558960eadf682c5198c0e854fa252eebf"
+source = "git+https://github.com/plentysoftware/plenty-core?tag=v0.34.2#862de458be4bfeb88a70c4cd3abba91766cb205d"
 dependencies = [
  "serde_json",
 ]
@@ -1074,7 +1074,7 @@ dependencies = [
 [[package]]
 name = "plenty-sync"
 version = "0.34.2"
-source = "git+https://github.com/plentysoftware/plenty-core?rev=f60bac8558960eadf682c5198c0e854fa252eebf#f60bac8558960eadf682c5198c0e854fa252eebf"
+source = "git+https://github.com/plentysoftware/plenty-core?tag=v0.34.2#862de458be4bfeb88a70c4cd3abba91766cb205d"
 dependencies = [
  "base64",
  "p256 0.14.0",
@@ -1255,7 +1255,7 @@ checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
 
 [[package]]
 name = "refuel"
-version = "0.22.1"
+version = "0.22.2"
 dependencies = [
  "csv",
  "jiff",
