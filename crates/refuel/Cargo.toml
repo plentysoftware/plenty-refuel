@@ -1,7 +1,9 @@
 [package]
 name = "refuel"
 description = "Plenty Refuel's engine: fuels and plugs, money in tenths of a cent, fill-up cost, worth the drive, charge time and cost, fill-ups maths, discounts, freshness labels (Victoria's yesterday, WA's tomorrow), chargers merged across sources, the fixed grid squares that keep a person's location on the phone, the NSW call budget, price history and trends, alerts and quiet hours, fill-ups CSV and the export file, every state's source with its parser, settings and the words"
-version.workspace = true
+# The engine has its own version from 0.22.1: an engine-only release (Plenty Connect's server takes it by tag) never
+# changes the app, which keeps the workspace's version
+version = "0.22.2"
 edition.workspace = true
 license.workspace = true
 
@@ -10,8 +12,11 @@ jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bun
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 csv = "1"
-quick-xml = "0.37"
-plenty-sync = { path = "../../plenty-core/crates/plenty-sync", default-features = false }
+quick-xml = "0.41"
+# Plenty Core's call budget only. From engine 0.22.1 it comes from the Plenty Core release itself (0.34.2, p256 0.14), not
+# the app's submodule, so Plenty Connect's server shares the one Plenty Core it is built on; the app keeps its own
+# submodule until its next round
+plenty-sync = { git = "https://github.com/plentysoftware/plenty-core", tag = "v0.34.2", default-features = false }
 
 [lints]
 workspace = true

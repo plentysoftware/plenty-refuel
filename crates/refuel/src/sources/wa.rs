@@ -74,8 +74,9 @@ fn six_am(date: &str) -> Option<i64> {
 
 /// Reads one feed (one fuel, one day) into stations and prices. A bad item is left out, never a crash.
 pub fn read(xml: &str, fuel: Fuel, tomorrow: bool) -> Result<(Vec<Station>, Vec<Price>), String> {
+    // Text isn't trimmed by the reader: from quick-xml 0.38 a reference such as `&amp;` is its own event, and trimming
+    // each piece would lose the spaces around it ("Made Up & Sons"). Each field is trimmed once it's whole.
     let mut r = Reader::from_str(xml);
-    r.config_mut().trim_text(true);
     let mut stations = Vec::new();
     let mut prices = Vec::new();
     let mut in_item = false;
@@ -96,13 +97,17 @@ pub fn read(xml: &str, fuel: Fuel, tomorrow: bool) -> Result<(Vec<Station>, Vec<
                 tag = name;
             }
             Ok(Event::Text(t)) if in_item => {
-                let v = t.unescape().map(|c| c.to_string()).unwrap_or_default();
+                let v = t.xml10_content().map(|c| c.to_string()).unwrap_or_default();
+                f.entry(tag.clone()).or_default().push_str(&v);
+            }
+            Ok(Event::GeneralRef(e)) if in_item => {
+                let v = reference(&e.decode().unwrap_or_default());
                 f.entry(tag.clone()).or_default().push_str(&v);
             }
             Ok(Event::End(e)) => {
                 if e.name().as_ref() == b"item" {
                     in_item = false;
-                    let get = |k: &str| f.get(k).cloned().unwrap_or_default();
+                    let get = |k: &str| f.get(k).map(|v| v.trim().to_string()).unwrap_or_default();
                     let (Ok(lat), Ok(lon), Ok(p)) = (
                         get("latitude").parse::<f64>(),
                         get("longitude").parse::<f64>(),
@@ -154,6 +159,15 @@ pub fn read(xml: &str, fuel: Fuel, tomorrow: bool) -> Result<(Vec<Station>, Vec<
     Ok((stations, prices))
 }
 
+/// What a reference inside text stands for: XML's five (`&amp;` and the rest) and numbered characters (`&#38;`,
+/// `&#x26;`). One that isn't known is left as it was written.
+fn reference(name: &str) -> String {
+    let written = format!("&{name};");
+    quick_xml::escape::unescape(&written)
+        .map(|c| c.into_owned())
+        .unwrap_or(written)
+}
+
 fn title_case(s: &str) -> String {
     s.split_whitespace()
         .map(|w| {
@@ -194,6 +208,19 @@ mod tests {
         .unwrap();
         assert_eq!(t[0].day, Day::Tomorrow);
         assert!(read("<html>nope</html>", Fuel::U91, false).is_err());
+    }
+
+    #[test]
+    fn references_keep_their_spaces() {
+        let xml = "<rss><channel><item><brand> Puma </brand>\
+            <date>2026-12-16</date><price>179.9</price>\
+            <trading-name>Made Up &amp; Sons &#38; Co &#x26; &lt;Perth&gt; &unknown;</trading-name>\
+            <location>PERTH</location><address>2 Made Up St</address>\
+            <latitude>-31.95</latitude><longitude>115.86</longitude></item></channel></rss>";
+        let (s, p) = read(xml, Fuel::U91, false).unwrap();
+        assert_eq!(s[0].name, "Made Up & Sons & Co & <Perth> &unknown;");
+        assert_eq!(s[0].brand, "Puma");
+        assert_eq!(p[0].price, 1799);
     }
 
     #[test]
