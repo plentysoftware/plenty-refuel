@@ -16,7 +16,7 @@ quick-xml = "0.41"
 # Plenty Core's call budget only. From engine 0.22.1 it comes from the Plenty Core release itself (0.34.2, p256 0.14), not
 # the app's submodule, so Plenty Connect's server shares the one Plenty Core it is built on; the app keeps its own
 # submodule until its next round
-plenty-sync = { git = "https://github.com/plentysoftware/plenty-core", rev = "90d4e1e9aa9a2702ef2e65ebbc25f8f450c68c77", default-features = false }
+plenty-sync = { git = "https://github.com/plentysoftware/plenty-core", rev = "f60bac8558960eadf682c5198c0e854fa252eebf", default-features = false }
 
 [lints]
 workspace = true

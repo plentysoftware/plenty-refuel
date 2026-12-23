@@ -11,6 +11,8 @@ the app does or shows changed; the app stays 0.22.0 on its own Plenty Core 0.33.
   is its own event, so the reader no longer trims each piece of text (that would lose the spaces around it); each field
   is trimmed once it's whole. Test `references_keep_their_spaces` (`&amp;`, `&#38;`, `&#x26;`, `&lt;`, an unknown one
   left as written).
+- **Pinned by commit:** Plenty Core `core-0342` f60bac8, the commit Core's `v0.34.2` tag goes on (a tag on the same
+  commit needs no new run; if 0.34.2 needs another fix, the pin moves).
 - **Version:** the engine crate's own `0.22.1` (the workspace, and so the app, stays 0.22.0).
 - **Release:** the tag `engine-v0.22.1` only: no GitHub release, no APKs and no F-Droid change (a `v*` tag would start
   the app's release). Decided for Declan: an engine-only tag rather than an app release, so Refuel's users see nothing.
