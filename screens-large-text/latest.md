@@ -1,133 +1,133 @@
-# screens-large-text: cancelled
+# screens-large-text: success
 
 - commit: 8e64e582a979c46db928c525f7a965ce60cf5a12
 - ref: main
-- run: https://github.com/plentysoftware/plenty-refuel/actions/runs/52193727868
-- time: 2026-12-28T00:46:13Z
+- run: https://github.com/plentysoftware/plenty-refuel/actions/runs/52210579105
+- time: 2026-12-28T03:58:31Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-> Task :app:checkDebugDuplicateClasses
-> Task :shell-map:bundleLibRuntimeToDirDebug
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :shell:writeDebugAarMetadata
-> Task :shell-map:writeDebugAarMetadata
-> Task :app:checkDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-refuel/plenty-refuel/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:108:9-109:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:108 to replace other declarations but no other declaration present
-
-> Task :shell-map:extractDeepLinksDebug
-> Task :shell-map:processDebugManifest
-> Task :app:mergeDebugResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-refuel/plenty-refuel/android/app/src/main/AndroidManifest.xml:23:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-refuel/plenty-refuel/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.ACCESS_BACKGROUND_LOCATION was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-refuel/plenty-refuel/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.READ_CONTACTS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-refuel/plenty-refuel/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.READ_EXTERNAL_STORAGE was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-refuel/plenty-refuel/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :shell:compileDebugLibraryResources
-> Task :shell-map:mapDebugSourceSetPaths
-> Task :app:processDebugManifestForPackage
-> Task :shell-map:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :shell-map:mergeDebugJniLibFolders
-> Task :shell-map:mergeDebugNativeLibs NO-SOURCE
-> Task :shell-map:copyDebugJniLibsProjectOnly
-> Task :app:mergeDebugNativeLibs
-> Task :app:processDebugResources
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libmaplibre.so, libplenty_refuel.so. Run with --info option to learn more.
-
-> Task :app:dexBuilderDebug
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeProjectDexDebug
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:checkDebugAarMetadata
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :shell-map:checkDebugAarMetadata
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-> Task :shell-map:stripDebugDebugSymbols NO-SOURCE
-> Task :shell-map:copyDebugJniLibsProjectAndLocalJars
-> Task :shell-map:extractDebugAnnotations
-> Task :shell-map:extractDeepLinksForAarDebug
-> Task :shell-map:mergeDebugGeneratedProguardFiles
-> Task :shell-map:mergeDebugConsumerProguardFiles
-> Task :shell-map:prepareDebugArtProfile
-> Task :shell-map:prepareLintJarForPublish
-> Task :shell-map:mergeDebugJavaResource
-> Task :shell-map:syncDebugLibJars
-> Task :shell-map:bundleDebugAar
-> Task :shell-map:assembleDebug
-> Task :app:mergeLibDexDebug
-> Task :app:mergeExtDexDebug
-> Task :app:packageDebug
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1798417923035.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-refuel/plenty-refuel/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 29s
-91 actionable tasks: 91 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-made-up person seeded and screenshots allowed (files/rust: 2 files)
-walk: large-text: Settings › Plenty Connect
-walk: large-text: Settings › Plenty Connect › Join Plenty Connect
-walk: large-text: Settings › Other ways to sync
-walk: large-text: Settings › Other ways to sync › Sync with another device, Off
-walk: large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
-walk: large-text: Settings › Your data
-walk: large-text: Settings › Your data › Choose what to export
-walk: large-text: Settings › Your data › Choose what to import
-walk: large-text: Settings › Your data › Transfer between devices
-walk: large-text: Settings › Your data › Transfer between devices › Save to a folder
-walk: large-text: Settings › Your data › Transfer between devices › Share
-walk: large-text: Settings › Your data › Transfer between devices › Send to a device nearby
-walk: large-text: Settings › Your data › Transfer between devices › From a file
-walk: large-text: Settings › Your data › Export fill-ups as CSV
-walk: large-text: Settings › Your data › Bring in fill-ups from a CSV
-walk: large-text: Settings › Your data › What's stored
-walk: large-text: Settings › Backups
-walk: large-text: Settings › Backups › Backup folder, Not chosen
+walk: large-text: Settings › Price alerts › Add an alert › Fuel
+walk: large-text: Settings › Price alerts › Add an alert › Charging
+walk: large-text: Settings › Price alerts › Add an alert › Fuel, U91
+walk: large-text: Settings › Price alerts › Add an alert › Where, Near Home
+walk: large-text: Settings › Price alerts › Add an alert › Save
+walk: large-text: Settings › Price alerts › Check every, Every 30 minutes
+walk: large-text: Settings › Price alerts › Quiet hours, 10 pm – 6 am
+walk: large-text: Settings › Map and list
+walk: large-text: Settings › Map and list › Opens on, Map
+walk: large-text: Settings › Map and list › Search within, 5 km
+walk: large-text: Settings › Map and list › Nearby sorts by, Price
+walk: large-text: Settings › Map and list › Map style, Follows the theme
+walk: large-text: Settings › Map and list › Show closed stations
+walk: large-text: Settings › Map and list › Show stations out of your fuel
+walk: large-text: Settings › Map and list › "Worth the drive?" line
+walk: large-text: Settings › Map and list › Home, Home
+walk: large-text: Settings › Map and list › Show in Home Assistant
+walk: large-text: Settings › Map and list › Work, Not set
+walk: large-text: Settings › Trends and history
+walk: large-text: Settings › Trends and history › Keep price history on this phone, 3 months
+walk: large-text: Settings › Trends and history › Trends area, Home
+walk: large-text: Settings › Trends and history › Show WA's tomorrow prices
+walk: large-text: Settings › Fuel data
+walk: large-text: Settings › Charger maps
+walk: large-text: Settings › Charger maps › OpenStreetMap. No key needed
+walk: large-text: Settings › Charger maps › OpenStreetMap
+walk: large-text: Settings › Charger maps › Open Charge Map. Key on this phone · its credit shows on each charger
+walk: large-text: Settings › Charger maps › Open Charge Map
+walk: large-text: Settings › Charger maps › Government charger lists. Queensland, New South Wales and Victoria
+walk: large-text: Settings › Charger maps › Government charger lists
+walk: large-text: Settings › Charger maps › Charging networks
+walk: large-text: Settings › Charger maps › Refresh charger lists, Every week
+walk: large-text: Settings › Notifications
+walk: large-text: Settings › Notifications › Price alerts
+walk: large-text: Settings › Notifications › Big changes at saved stations (10c or more)
+walk: large-text: Settings › Notifications › WA's tomorrow prices (about 2:30 pm, saved WA stations)
+walk: large-text: Settings › Notifications › A price source stopped working
+walk: large-text: Settings › Notifications › Fill-up reminders
+walk: large-text: Settings › Notifications › Notification settings
+walk: large-text: Settings › Permissions
+walk: large-text: Settings › Permissions › Location, Allowed
+walk: large-text: Settings › Permissions › Notifications, Allowed
+walk: large-text: Settings › Permissions › App permissions
+walk: large-text: Settings › Make it yours
+walk: large-text: Settings › Make it yours › Add the Cheapest nearby widget
+walk: large-text: Settings › Make it yours › Add the Saved stations widget
+walk: large-text: Settings › Make it yours › Widget style, Match the app
+walk: large-text: Settings › Make it yours › Theme, True black
+walk: large-text: Settings › Make it yours › App colour
+walk: large-text: Settings › Make it yours › Accent
+walk: large-text: Settings › Make it yours › Same colours in every Plenty app
+walk: large-text: Settings › Make it yours › Style, Plenty
+walk: large-text: Settings › Make it yours › Corners, Round
+walk: large-text: Settings › Make it yours › Spacing, Normal
+walk: large-text: Settings › Make it yours › Names under the tabs, Always
+walk: large-text: Settings › Accessibility
+walk: large-text: Settings › Accessibility › Text size, Normal
+walk: large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: large-text: Settings › Accessibility › Bold text
+walk: large-text: Settings › Accessibility › High contrast
+walk: large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: large-text: Settings › Accessibility › Easier reading spacing
+walk: large-text: Settings › Accessibility › Show ticks on switches
+walk: large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: large-text: Settings › Accessibility › Bigger buttons
+walk: large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: large-text: Settings › Accessibility › No swiping
+walk: large-text: Settings › Accessibility › Less motion
+walk: large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: large-text: Settings › Accessibility › Messages stay longer
+walk: large-text: Settings › Accessibility › Phone's accessibility settings
+walk: large-text: Settings › Language and region
+walk: large-text: Settings › Language and region › Language, English
+walk: large-text: Settings › Language and region › Region, As the phone: Australia
+walk: large-text: Settings › Language and region › Format
+walk: large-text: Settings › Language and region › Format › Units, Region default: Metric
+walk: large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
+walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 28/12/2026
+walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: large-text: Settings › Format
+walk: large-text: Settings › Privacy and security
+walk: large-text: Settings › Privacy and security › App lock, Off
+walk: large-text: Settings › Privacy and security › Hide from screenshots
+walk: large-text: Settings › Privacy and security › Your Plenty Connect server
+walk: large-text: Settings › Privacy and security › Queensland fuel prices (fuelpricesqld.com.au)
+walk: large-text: Settings › Privacy and security › NSW, ACT and Tasmania fuel prices (api.nsw.gov.au)
+walk: large-text: Settings › Privacy and security › WA FuelWatch (fuelwatch.wa.gov.au)
+walk: large-text: Settings › Privacy and security › South Australian fuel prices
+walk: large-text: Settings › Privacy and security › Victoria (Service Victoria)
+walk: large-text: Settings › Privacy and security › Open Charge Map
+walk: large-text: Settings › Privacy and security › OpenStreetMap charger search
+walk: large-text: Settings › Privacy and security › Map tiles (OpenFreeMap, when your server has no maps)
+walk: large-text: Settings › Privacy and security › Offline mode
+walk: large-text: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: large-text: Settings › Privacy and security › What this app sent. 5 addresses this month
+walk: large-text: Settings › Privacy and security › Share privately
+walk: large-text: Settings › Privacy and security › Plain file names
+walk: large-text: Settings › Help
+walk: large-text: Settings › Help › Why are there no prices near me?
+walk: large-text: Settings › Help › Does Refuel send my location anywhere?
+walk: large-text: Settings › Help › How do I set Home without location?
+walk: large-text: Settings › Help › What do the chargers' colours and plugs mean?
+walk: large-text: Settings › Help › Is it really free? What's the catch?
+walk: large-text: Settings › Help › Do I need a server or an account?
+walk: large-text: Settings › Help › How do I keep my things safe?
+walk: large-text: Settings › Help › How do I get updates?
+walk: large-text: Settings › Help › More help on the web
+walk: large-text: Settings › About
+walk: large-text: Settings › About › App version, 0.22.0
+walk: large-text: Settings › About › Core version, 0.33.0
+walk: large-text: Settings › About › Made by, Plenty Software
+walk: large-text: Settings › About › What's new
+walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: large-text: Settings › About › Privacy
+walk: large-text: Settings › Plenty Software
+167 screenshots, 0 problems: out/report.md
 ```
